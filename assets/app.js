@@ -594,25 +594,87 @@ function renderPagination(totalPages) {
       {wide: true, disabled: state.page >= totalPages, aria: t().nextPage}) +
     `<span class="page-label">${esc(t().pageOf(state.page, totalPages))}</span>`;
 }
+/* ---------- in-app navigation history ----------
+   Every screen change (bottom-nav view, department/filter/search/
+   sort/region/page) pushes the previous state, so the header back
+   arrow returns to exactly where the visitor was, scroll included. */
+let currentView = (location.hash.replace("#/", "") || "browse").split("?")[0];
+const navStack = [];
+let restoringNav = false;   /* route() must not push while restoring */
+let suppressRoutePush = false; /* filter handlers already pushed */
 function isBrowseHome() {
-  const view = (location.hash.replace("#/", "") || "browse").split("?")[0];
-  return view === "browse" && state.department === "all" &&
+  return currentView === "browse" && state.department === "all" &&
     state.subcategory === "all" && state.brand === "all" && !state.query &&
     state.minDiscount === 0 && state.quick === "all" &&
     state.region === "all" && state.page === 1;
 }
+function snapshotState() {
+  return {view: currentView, department: state.department,
+    subcategory: state.subcategory, brand: state.brand, query: state.query,
+    region: state.region, minDiscount: state.minDiscount, sort: state.sort,
+    quick: state.quick, page: state.page, expandedDept: state.expandedDept,
+    scrollY: window.scrollY || 0};
+}
+function sameSnapshot(a, b) {
+  return ["view","department","subcategory","brand","query","region",
+    "minDiscount","sort","quick","page"].every(k => a[k] === b[k]);
+}
+function pushHistory() {
+  const snap = snapshotState();
+  const top = navStack[navStack.length - 1];
+  if (top && sameSnapshot(top, snap)) { top.scrollY = snap.scrollY; return; }
+  navStack.push(snap);
+  if (navStack.length > 50) navStack.shift();
+  updateBackBtn();
+}
 function updateBackBtn() {
   const btn = $("backBtn");
-  if (!btn) return;
-  btn.hidden = isBrowseHome();
-  btn.setAttribute("aria-label", t().back);
-  btn.title = t().back;
+  if (btn) {
+    btn.hidden = navStack.length === 0 && isBrowseHome();
+    btn.setAttribute("aria-label", t().back);
+    btn.title = t().back;
+  }
+  const drawerBack = $("drawerBack");
+  if (drawerBack) {
+    drawerBack.setAttribute("aria-label", t().back);
+    drawerBack.title = t().back;
+  }
+}
+function restoreSnapshot(snap) {
+  restoringNav = true;
+  state.department = snap.department; state.subcategory = snap.subcategory;
+  state.brand = snap.brand; state.query = snap.query;
+  state.region = snap.region; state.minDiscount = snap.minDiscount;
+  state.sort = snap.sort; state.quick = snap.quick; state.page = snap.page;
+  state.expandedDept = snap.expandedDept;
+  $("searchInput").value = state.query;
+  if (!VIEWS.includes(snap.view)) snap.view = "browse";
+  currentView = snap.view;
+  VIEWS.forEach(v => { $("view-" + v).hidden = v !== snap.view; });
+  renderNav(); renderHeading(); renderMenu(); renderBrowse();
+  if (snap.view === "saved") renderSaved();
+  if (snap.view === "alerts") renderAlerts();
+  if (snap.view === "outfits") renderOutfit();
+  updateBackBtn();
+  const targetHash = "#/" + snap.view;
+  if (location.hash !== targetHash) location.hash = targetHash;
+  else restoringNav = false;
+  requestAnimationFrame(() =>
+    window.scrollTo({top: snap.scrollY || 0}));
+}
+function goBack() {
+  const snap = navStack.pop();
+  if (snap) { restoreSnapshot(snap); return; }
+  goHome();
 }
 function goHome() {
-  clearAllFilters();
-  if ((location.hash.replace("#/", "") || "browse") !== "browse")
+  navStack.length = 0;
+  clearAllFilters(false);
+  currentView = "browse";
+  if ((location.hash.replace("#/", "") || "browse") !== "browse") {
+    restoringNav = true;
     location.hash = "#/browse";
-  else updateBackBtn();
+  } else updateBackBtn();
   window.scrollTo({top: 0, behavior: "smooth"});
 }
 
@@ -802,7 +864,8 @@ function renderHeading() {
     (chips.length ? `<button type="button" class="active-chip clear-all"
       data-clear-filter="all">${esc(t().clearFilters)}</button>` : "");
 }
-function clearAllFilters() {
+function clearAllFilters(push = true) {
+  if (push) pushHistory();
   state.department = "all"; state.subcategory = "all"; state.brand = "all";
   state.query = ""; state.region = "all"; state.expandedDept = null;
   state.minDiscount = 0; state.sort = "discount"; state.quick = "all";
@@ -1086,19 +1149,29 @@ const VIEWS = ["browse", "outfits", "saved", "alerts", "me", "blog"];
 function route() {
   let view = (location.hash.replace("#/", "") || "browse").split("?")[0];
   if (!VIEWS.includes(view)) view = "browse";
+  const wasRestoring = restoringNav;
+  restoringNav = false;
+  if (view !== currentView) {
+    if (!wasRestoring && !suppressRoutePush && VIEWS.includes(currentView))
+      pushHistory();
+    currentView = view;
+  }
+  suppressRoutePush = false;
   VIEWS.forEach(v => { $("view-" + v).hidden = v !== view; });
   renderNav();
   if (view === "saved") renderSaved();
   if (view === "alerts") renderAlerts();
   if (view === "outfits") renderOutfit();
   updateBackBtn();
-  window.scrollTo({top: 0});
+  if (!wasRestoring) window.scrollTo({top: 0});
 }
 
 /* ---------- events ---------- */
 function bindEvents() {
   $("searchInput").addEventListener("input", e => {
-    state.query = e.target.value.trim(); state.page = 1;
+    const q = e.target.value.trim();
+    if ((!state.query && q) || (state.query && !q)) pushHistory();
+    state.query = q; state.page = 1;
     renderHeading(); renderBrowse();
   });
   /* side menu (drawer on mobile, persistent sidebar on desktop) */
@@ -1107,6 +1180,7 @@ function bindEvents() {
   const openDrawer = () => {
     if (isDesktop()) return;
     lastFocus = document.activeElement;
+    updateBackBtn();
     document.body.classList.add("drawer-open");
     $("drawerBackdrop").hidden = false;
     $("menuBtn").setAttribute("aria-expanded", "true");
@@ -1122,12 +1196,15 @@ function bindEvents() {
   };
   const closeDrawerIfMobile = () => { if (!isDesktop()) closeDrawer(); };
   const goBrowse = () => {
-    if ((location.hash.replace("#/", "") || "browse") !== "browse")
+    if ((location.hash.replace("#/", "") || "browse") !== "browse") {
+      suppressRoutePush = true;
       location.hash = "#/browse";
+    }
   };
   $("menuBtn").addEventListener("click", openDrawer);
   $("filterBtn").addEventListener("click", openDrawer);
   $("drawerClose").addEventListener("click", closeDrawer);
+  $("drawerBack").addEventListener("click", closeDrawer);
   document.querySelectorAll(".menu-link").forEach(link =>
     link.addEventListener("click", () => {
       closeDrawerIfMobile();
@@ -1153,18 +1230,22 @@ function bindEvents() {
   $("deptMenu").addEventListener("click", e => {
     const sub = e.target.closest("[data-subcategory]");
     if (sub) {
+      pushHistory();
       state.subcategory = sub.dataset.subcategory; state.brand = "all";
       state.page = 1; goBrowse(); renderMenu(); renderBrowse();
       closeDrawerIfMobile(); return;
     }
     const btn = e.target.closest("[data-department]"); if (!btn) return;
     const dept = btn.dataset.department;
+    if (dept !== "all" && state.department === dept &&
+        state.expandedDept === dept) {
+      state.expandedDept = null; /* second tap collapses, keeps filter */
+      renderMenu(); return;
+    }
+    pushHistory();
     if (dept === "all") {
       state.department = "all"; state.subcategory = "all";
       state.expandedDept = null;
-    } else if (state.department === dept && state.expandedDept === dept) {
-      state.expandedDept = null; /* second tap collapses, keeps filter */
-      renderMenu(); return;
     } else {
       state.department = dept; state.subcategory = "all";
       state.expandedDept = dept;
@@ -1175,35 +1256,43 @@ function bindEvents() {
   });
   $("discountMenu").addEventListener("click", e => {
     const btn = e.target.closest("[data-discount-band]"); if (!btn) return;
+    pushHistory();
     state.minDiscount = Number(btn.dataset.discountBand); state.page = 1;
     goBrowse(); renderMenu(); renderBrowse();
   });
+  $("discountRange").addEventListener("pointerdown", pushHistory);
+  $("discountRange").addEventListener("keydown", pushHistory);
   $("discountRange").addEventListener("input", e => {
     state.minDiscount = Number(e.target.value); state.page = 1;
     goBrowse(); renderMenu(); renderBrowse();
   });
   $("budgetMenu").addEventListener("click", e => {
     const btn = e.target.closest("[data-quick]"); if (!btn) return;
+    pushHistory();
     state.quick = state.quick === btn.dataset.quick ? "all" : btn.dataset.quick;
     state.page = 1; goBrowse(); renderMenu(); renderBrowse();
   });
   $("brandMenu").addEventListener("click", e => {
     const btn = e.target.closest("[data-brand]"); if (!btn) return;
+    pushHistory();
     state.brand = state.brand === btn.dataset.brand ? "all" : btn.dataset.brand;
     state.page = 1; goBrowse(); renderMenu(); renderBrowse();
     closeDrawerIfMobile();
   });
   $("regionChips").addEventListener("click", e => {
     const btn = e.target.closest("[data-region]"); if (!btn) return;
+    pushHistory();
     state.region = btn.dataset.region; state.page = 1;
     goBrowse(); renderMenu(); renderBrowse();
   });
   $("sortChips").addEventListener("click", e => {
     const btn = e.target.closest("[data-sort]"); if (!btn) return;
+    pushHistory();
     state.sort = btn.dataset.sort; state.page = 1;
     goBrowse(); renderMenu(); renderBrowse();
   });
   $("showResultsBtn").addEventListener("click", () => {
+    if (currentView !== "browse") pushHistory();
     goBrowse(); closeDrawerIfMobile(); renderBrowse();
   });
   $("drawerClearBtn").addEventListener("click", clearAllFilters);
@@ -1211,6 +1300,7 @@ function bindEvents() {
     const btn = e.target.closest("[data-clear-filter]"); if (!btn) return;
     const key = btn.dataset.clearFilter;
     if (key === "all") { clearAllFilters(); return; }
+    pushHistory();
     if (key === "department") {
       state.department = "all"; state.subcategory = "all";
       state.expandedDept = null;
@@ -1227,20 +1317,13 @@ function bindEvents() {
     if (!btn || btn.disabled) return;
     const target = Number(btn.dataset.page);
     if (!target || target === state.page) return;
+    pushHistory();
     state.page = target;
     renderBrowse();
     const head = document.querySelector(".section-head");
     if (head) head.scrollIntoView({behavior: "smooth", block: "start"});
   });
-  $("backBtn").addEventListener("click", () => {
-    /* Prefer real history when we navigated inside the app, but
-       never trap the user: fall back to Browse home. */
-    if (history.length > 1 && document.referrer &&
-        new URL(document.referrer).origin === location.origin)
-      history.back();
-    else goHome();
-    setTimeout(() => { if (!isBrowseHome()) updateBackBtn(); }, 60);
-  });
+  $("backBtn").addEventListener("click", goBack);
   $("giftWhoChips").addEventListener("click", e => {
     const btn = e.target.closest("[data-gift-who]"); if (!btn) return;
     state.giftWho = btn.dataset.giftWho; renderMenu();

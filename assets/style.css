@@ -312,6 +312,7 @@ input,select{font-family:inherit;font-size:16px}
 .side-menu-head{display:flex;align-items:center;justify-content:space-between;
   padding:2px 2px 10px;border-bottom:1px solid var(--border)}
 .side-menu-head .icon-btn{margin-inline-start:0}
+.side-menu-head .logo{flex:1;text-align:center}
 .menu-title{font-size:.72rem;font-weight:800;letter-spacing:.2em;
   text-transform:uppercase;color:var(--gold);margin:22px 2px 8px}
 .menu-row{display:flex;align-items:center;gap:8px;width:100%;text-align:start;
