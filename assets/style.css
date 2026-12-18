@@ -522,3 +522,18 @@ html[lang="ar"] .deal-title{min-height:3em}
 /* approximate converted price + detail honesty notes */
 .deal-approx{color:var(--muted);font-size:.78rem;font-weight:600;white-space:nowrap}
 .detail-note{color:var(--muted);font-size:.8rem;margin:2px 0 0;line-height:1.5}
+
+/* Pagination + header back button */
+.back-btn{margin-inline-start:0;flex:0 0 auto}
+html[dir="rtl"] .back-btn svg{transform:scaleX(-1)}
+.pagination{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  gap:8px;margin:22px 0 8px}
+.page-btn{min-width:44px;height:44px;padding:0 12px;border-radius:999px;
+  border:1px solid var(--border);background:var(--card);color:var(--text);
+  font-weight:700;font-size:.95rem;display:inline-flex;align-items:center;justify-content:center}
+.page-btn:hover{border-color:var(--gold)}
+.page-btn.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+.page-btn:disabled{opacity:.38;cursor:default}
+.page-btn-wide{padding:0 16px}
+.page-ellipsis{color:var(--muted);padding:0 2px}
+.page-label{flex-basis:100%;text-align:center;color:var(--muted);font-size:.88rem}

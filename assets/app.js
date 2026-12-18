@@ -11,7 +11,7 @@ const I18N = {
     createOutfit:"Create outfit →", allDeals:"All deals",
     results:n=>n+" results", updated:when=>"updated "+when,
     emptyDeals:"No deals match your filters yet. Try another category or region.",
-    clearFilters:"Clear filters", loadMore:"Show more deals",
+    clearFilters:"Clear filters", loadMore:"Show more deals", prevPage:"Previous", nextPage:"Next", pageOf:(x,y)=>"Page "+x+" of "+y, back:"Back",
     welcomeEyebrow:"WELCOME TO SALERADAR", welcomeTitle:"Honest deals. No noise.",
     welcomeText:"Discounts from deal communities across Europe plus selected US offers, refreshed every hour. Prices exactly as the source states them, expired finds removed, affiliate links disclosed.",
     howEyebrow:"HOW IT WORKS", howTitle:"From scroll to saved in three taps",
@@ -89,7 +89,7 @@ const I18N = {
     createOutfit:"أنشئ إطلالة ←", allDeals:"كل الصفقات",
     results:n=>n+" نتيجة", updated:when=>"آخر تحديث "+when,
     emptyDeals:"لا توجد صفقات تطابق فلاترك بعد. جرّب فئة أو منطقة أخرى.",
-    clearFilters:"مسح الفلاتر", loadMore:"عرض المزيد من الصفقات",
+    clearFilters:"مسح الفلاتر", loadMore:"عرض المزيد من الصفقات", prevPage:"السابق", nextPage:"التالي", pageOf:(x,y)=>"صفحة "+x+" من "+y, back:"رجوع",
     welcomeEyebrow:"أهلاً بك في SaleRadar", welcomeTitle:"صفقات صادقة. بدون ضجيج.",
     welcomeText:"تخفيضات من مجتمعات الصفقات في أوروبا، تتحدث كل ساعة. الأسعار كما ذكرها المصدر بالضبط، والصفقات المنتهية تُحذف، وروابط الأفيلييت معلنة بوضوح.",
     howEyebrow:"كيف يعمل", howTitle:"من التصفح إلى الحفظ بثلاث لمسات",
@@ -167,7 +167,7 @@ const I18N = {
     createOutfit:"Skapa outfit →", allDeals:"Alla fynd",
     results:n=>n+" resultat", updated:when=>"uppdaterad "+when,
     emptyDeals:"Inga fynd matchar dina filter ännu. Prova en annan kategori eller region.",
-    clearFilters:"Rensa filter", loadMore:"Visa fler fynd",
+    clearFilters:"Rensa filter", loadMore:"Visa fler fynd", prevPage:"Föregående", nextPage:"Nästa", pageOf:(x,y)=>"Sida "+x+" av "+y, back:"Tillbaka",
     welcomeEyebrow:"VÄLKOMMEN TILL SALERADAR", welcomeTitle:"Ärliga fynd. Inget brus.",
     welcomeText:"Rabatter från fyndgemenskaper i Europa, uppdaterade varje timme. Priser exakt som källan anger dem, utgångna fynd tas bort och affiliatelänkar redovisas öppet.",
     howEyebrow:"SÅ FUNKAR DET", howTitle:"Från scroll till sparat på tre tryck",
@@ -271,7 +271,7 @@ const state = {
   deals: [], generatedAt: null, countries: 0,
   department: "all", subcategory: "all", brand: "all",
   query: "", region: "all", minDiscount: 0, sort: "discount",
-  shown: 24,
+  page: 1,
   saved: new Set(store.get("saved", [])),
   alerts: store.get("alerts", []),
   outfits: store.get("outfits", []),
@@ -527,6 +527,7 @@ function closeDealDetail() {
   detailLastFocus = null;
 }
 
+const PAGE_SIZE = 24;
 function filteredDeals() {
   let list = state.deals.slice();
   if (state.region !== "all") list = list.filter(d => (d.region || (d.country === "US" ? "america" : "europe")) === state.region);
@@ -556,6 +557,65 @@ function filteredDeals() {
   return list;
 }
 
+
+function pageNumbers(current, total) {
+  const wanted = [1, current - 1, current, current + 1, total]
+    .filter((p, i, a) => p >= 1 && p <= total && a.indexOf(p) === i)
+    .sort((a, b) => a - b);
+  const out = [];
+  wanted.forEach((p, i) => {
+    if (i && p - wanted[i - 1] > 1) out.push("…");
+    out.push(p);
+  });
+  return out;
+}
+function renderPagination(totalPages) {
+  const nav = $("pagination");
+  if (!nav) return;
+  nav.hidden = totalPages <= 1;
+  if (totalPages <= 1) { nav.innerHTML = ""; return; }
+  const rtl = state.lang === "ar";
+  const prevArrow = rtl ? "›" : "‹", nextArrow = rtl ? "‹" : "›";
+  const btn = (page, label, opts) => {
+    opts = opts || {};
+    return `<button type="button" class="page-btn${opts.active ? " active" : ""}${opts.wide ? " page-btn-wide" : ""}"
+      data-page="${page}" ${opts.disabled ? "disabled" : ""}
+      ${opts.active ? 'aria-current="page"' : ""}
+      aria-label="${esc(opts.aria || label)}">${label}</button>`;
+  };
+  nav.innerHTML =
+    btn(state.page - 1, prevArrow + " " + esc(t().prevPage),
+      {wide: true, disabled: state.page <= 1, aria: t().prevPage}) +
+    pageNumbers(state.page, totalPages).map(p => p === "…"
+      ? `<span class="page-ellipsis" aria-hidden="true">…</span>`
+      : btn(p, String(p), {active: p === state.page,
+          aria: t().pageOf(p, totalPages)})).join("") +
+    btn(state.page + 1, esc(t().nextPage) + " " + nextArrow,
+      {wide: true, disabled: state.page >= totalPages, aria: t().nextPage}) +
+    `<span class="page-label">${esc(t().pageOf(state.page, totalPages))}</span>`;
+}
+function isBrowseHome() {
+  const view = (location.hash.replace("#/", "") || "browse").split("?")[0];
+  return view === "browse" && state.department === "all" &&
+    state.subcategory === "all" && state.brand === "all" && !state.query &&
+    state.minDiscount === 0 && state.quick === "all" &&
+    state.region === "all" && state.page === 1;
+}
+function updateBackBtn() {
+  const btn = $("backBtn");
+  if (!btn) return;
+  btn.hidden = isBrowseHome();
+  btn.setAttribute("aria-label", t().back);
+  btn.title = t().back;
+}
+function goHome() {
+  clearAllFilters();
+  if ((location.hash.replace("#/", "") || "browse") !== "browse")
+    location.hash = "#/browse";
+  else updateBackBtn();
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
 function renderBrowse() {
   const list = filteredDeals();
   let countText = t().results(list.length);
@@ -566,10 +626,15 @@ function renderBrowse() {
       (navigator.onLine === false ? " • " + t().offlineNote : "");
   }
   $("resultCount").textContent = countText;
-  const visible = list.slice(0, state.shown);
+  const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  if (state.page > totalPages) state.page = totalPages;
+  if (state.page < 1) state.page = 1;
+  const start = (state.page - 1) * PAGE_SIZE;
+  const visible = list.slice(start, start + PAGE_SIZE);
   $("dealGrid").innerHTML = visible.map(dealCard).join("");
   $("emptyState").hidden = list.length > 0;
-  $("loadMoreBtn").hidden = list.length <= state.shown;
+  renderPagination(totalPages);
+  updateBackBtn();
   const noFilters = state.department === "all" && state.subcategory === "all" &&
     state.brand === "all" && !state.query && state.minDiscount === 0 &&
     state.quick === "all" && state.region === "all";
@@ -741,7 +806,7 @@ function clearAllFilters() {
   state.department = "all"; state.subcategory = "all"; state.brand = "all";
   state.query = ""; state.region = "all"; state.expandedDept = null;
   state.minDiscount = 0; state.sort = "discount"; state.quick = "all";
-  state.shown = 24;
+  state.page = 1;
   $("searchInput").value = "";
   renderMenu(); renderBrowse();
 }
@@ -1026,13 +1091,14 @@ function route() {
   if (view === "saved") renderSaved();
   if (view === "alerts") renderAlerts();
   if (view === "outfits") renderOutfit();
+  updateBackBtn();
   window.scrollTo({top: 0});
 }
 
 /* ---------- events ---------- */
 function bindEvents() {
   $("searchInput").addEventListener("input", e => {
-    state.query = e.target.value.trim(); state.shown = 24;
+    state.query = e.target.value.trim(); state.page = 1;
     renderHeading(); renderBrowse();
   });
   /* side menu (drawer on mobile, persistent sidebar on desktop) */
@@ -1088,7 +1154,7 @@ function bindEvents() {
     const sub = e.target.closest("[data-subcategory]");
     if (sub) {
       state.subcategory = sub.dataset.subcategory; state.brand = "all";
-      state.shown = 24; goBrowse(); renderMenu(); renderBrowse();
+      state.page = 1; goBrowse(); renderMenu(); renderBrowse();
       closeDrawerIfMobile(); return;
     }
     const btn = e.target.closest("[data-department]"); if (!btn) return;
@@ -1103,38 +1169,38 @@ function bindEvents() {
       state.department = dept; state.subcategory = "all";
       state.expandedDept = dept;
     }
-    state.brand = "all"; state.shown = 24;
+    state.brand = "all"; state.page = 1;
     goBrowse(); renderMenu(); renderBrowse();
     if (dept === "all") closeDrawerIfMobile();
   });
   $("discountMenu").addEventListener("click", e => {
     const btn = e.target.closest("[data-discount-band]"); if (!btn) return;
-    state.minDiscount = Number(btn.dataset.discountBand); state.shown = 24;
+    state.minDiscount = Number(btn.dataset.discountBand); state.page = 1;
     goBrowse(); renderMenu(); renderBrowse();
   });
   $("discountRange").addEventListener("input", e => {
-    state.minDiscount = Number(e.target.value); state.shown = 24;
+    state.minDiscount = Number(e.target.value); state.page = 1;
     goBrowse(); renderMenu(); renderBrowse();
   });
   $("budgetMenu").addEventListener("click", e => {
     const btn = e.target.closest("[data-quick]"); if (!btn) return;
     state.quick = state.quick === btn.dataset.quick ? "all" : btn.dataset.quick;
-    state.shown = 24; goBrowse(); renderMenu(); renderBrowse();
+    state.page = 1; goBrowse(); renderMenu(); renderBrowse();
   });
   $("brandMenu").addEventListener("click", e => {
     const btn = e.target.closest("[data-brand]"); if (!btn) return;
     state.brand = state.brand === btn.dataset.brand ? "all" : btn.dataset.brand;
-    state.shown = 24; goBrowse(); renderMenu(); renderBrowse();
+    state.page = 1; goBrowse(); renderMenu(); renderBrowse();
     closeDrawerIfMobile();
   });
   $("regionChips").addEventListener("click", e => {
     const btn = e.target.closest("[data-region]"); if (!btn) return;
-    state.region = btn.dataset.region; state.shown = 24;
+    state.region = btn.dataset.region; state.page = 1;
     goBrowse(); renderMenu(); renderBrowse();
   });
   $("sortChips").addEventListener("click", e => {
     const btn = e.target.closest("[data-sort]"); if (!btn) return;
-    state.sort = btn.dataset.sort; state.shown = 24;
+    state.sort = btn.dataset.sort; state.page = 1;
     goBrowse(); renderMenu(); renderBrowse();
   });
   $("showResultsBtn").addEventListener("click", () => {
@@ -1154,9 +1220,27 @@ function bindEvents() {
     if (key === "quick") state.quick = "all";
     if (key === "region") state.region = "all";
     if (key === "query") { state.query = ""; $("searchInput").value = ""; }
-    state.shown = 24; renderMenu(); renderBrowse();
+    state.page = 1; renderMenu(); renderBrowse();
   });
-  $("loadMoreBtn").addEventListener("click", () => { state.shown += 24; renderBrowse(); });
+  $("pagination").addEventListener("click", e => {
+    const btn = e.target.closest("[data-page]");
+    if (!btn || btn.disabled) return;
+    const target = Number(btn.dataset.page);
+    if (!target || target === state.page) return;
+    state.page = target;
+    renderBrowse();
+    const head = document.querySelector(".section-head");
+    if (head) head.scrollIntoView({behavior: "smooth", block: "start"});
+  });
+  $("backBtn").addEventListener("click", () => {
+    /* Prefer real history when we navigated inside the app, but
+       never trap the user: fall back to Browse home. */
+    if (history.length > 1 && document.referrer &&
+        new URL(document.referrer).origin === location.origin)
+      history.back();
+    else goHome();
+    setTimeout(() => { if (!isBrowseHome()) updateBackBtn(); }, 60);
+  });
   $("giftWhoChips").addEventListener("click", e => {
     const btn = e.target.closest("[data-gift-who]"); if (!btn) return;
     state.giftWho = btn.dataset.giftWho; renderMenu();

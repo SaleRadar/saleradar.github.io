@@ -32,6 +32,9 @@
 
 <header class="topbar">
   <div class="topbar-inner">
+    <button class="icon-btn back-btn" id="backBtn" type="button" aria-label="Back" hidden>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
     <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menu"
       aria-haspopup="dialog" aria-controls="sideMenu" aria-expanded="false">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
@@ -124,9 +127,7 @@
       <p data-i18n="emptyDeals">No deals match your filters yet. Try another category or region.</p>
       <button class="btn btn-dark" id="clearFiltersBtn" type="button" data-i18n="clearFilters">Clear filters</button>
     </div>
-    <div class="load-more-wrap">
-      <button class="btn btn-outline" id="loadMoreBtn" type="button" data-i18n="loadMore" hidden>Show more deals</button>
-    </div>
+    <nav class="pagination" id="pagination" aria-label="Pagination" hidden></nav>
 
     <section class="top-deals" id="forYouSection" hidden>
       <div class="section-head"><h2 data-i18n="forYou">For you</h2></div>
