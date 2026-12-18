@@ -1,0 +1,36 @@
+{
+  "name": "SaleRadar — Fashion deals across Europe",
+  "short_name": "SaleRadar",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFFDF9",
+  "theme_color": "#FFFDF9",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "shopping"
+  ],
+  "lang": "en",
+  "dir": "ltr",
+  "description": "Honest fashion, beauty, sports and travel-shopping deals from Europe and selected US offers, refreshed every hour.",
+  "id": "/"
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaleRadar Admin — Owner panel</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FAF3E8">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="index.html">Sale<span>Radar</span></a>
+    <span class="muted" style="margin-inline-start:auto;font-weight:700">Admin</span>
+  </div>
+</header>
+
+<main class="page">
+  <div class="eyebrow" style="margin-top:10px">OWNER PANEL</div>
+  <h1 class="serif-h">Curate your deals</h1>
+  <p class="muted">Hide weak deals or feature the best ones. When you are done,
+    press <strong>Export curation.json</strong> and upload that file to
+    <code>data/curation.json</code> in your GitHub repository — visitors will
+    then see your choices. Your GitHub account is the master admin of this
+    site; never share its password or tokens with anyone.</p>
+
+  <div class="admin-stats" id="adminStats"></div>
+  <p class="muted small" id="importInfo"></p>
+
+  <div class="card">
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-dark" id="exportBtn" type="button">Export curation.json</button>
+      <label class="btn btn-outline" for="importFile" style="cursor:pointer">Import curation.json</label>
+      <input id="importFile" type="file" accept="application/json" hidden>
+      <button class="btn btn-outline" id="resetBtn" type="button">Reset draft</button>
+    </div>
+    <p class="muted small" id="draftNote"></p>
+  </div>
+
+  <div class="search-wrap">
+    <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+    <input id="adminSearch" type="search" placeholder="Search deals to curate…">
+  </div>
+  <div class="chips" id="adminCats"></div>
+
+  <div style="overflow-x:auto">
+    <table class="admin-table">
+      <thead><tr>
+        <th></th><th>Deal</th><th>Category</th><th>Price</th><th>Source</th>
+        <th>Hide</th><th>Feature</th>
+      </tr></thead>
+      <tbody id="adminRows"></tbody>
+    </table>
+  </div>
+  <p class="muted" id="adminEmpty" hidden>No deals match.</p>
+  <p style="margin-top:26px"><a href="index.html">← Back to SaleRadar</a></p>
+</main>
+
+<script src="assets/admin.js"></script>
+</body>
+</html>

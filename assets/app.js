@@ -1,0 +1,1353 @@
+"use strict";
+/* SaleRadar — single-page app. Real deals from data/deals.json,
+   owner curation from data/curation.json, UI in English / العربية / Svenska. */
+
+const I18N = {
+  en: {
+    browse:"Browse", outfits:"Outfits", saved:"Saved", alerts:"Alerts", me:"Me",
+    searchPh:"Search brands, products…", newBadge:"NEW",
+    outfitBannerTitle:"Build a full outfit",
+    outfitBannerText:"Combine today's discounted picks into a complete look — in seconds.",
+    createOutfit:"Create outfit →", allDeals:"All deals",
+    results:n=>n+" results", updated:when=>"updated "+when,
+    emptyDeals:"No deals match your filters yet. Try another category or region.",
+    clearFilters:"Clear filters", loadMore:"Show more deals",
+    welcomeEyebrow:"WELCOME TO SALERADAR", welcomeTitle:"Honest deals. No noise.",
+    welcomeText:"Discounts from deal communities across Europe plus selected US offers, refreshed every hour. Prices exactly as the source states them, expired finds removed, affiliate links disclosed.",
+    howEyebrow:"HOW IT WORKS", howTitle:"From scroll to saved in three taps",
+    how:[
+      ["🏷️","Browse curated deals","Fresh finds in every department, updated hourly."],
+      ["🌐","Compare across regions","See where each deal ships from; compare EUR, GBP, PLN and USD."],
+      ["♥","Save what you love","Tap the heart to keep deals on this device — no account."],
+      ["🛡️","Shop with confidence","You check out with the retailer. Their price is what you pay."]],
+    stats:(deals,countries)=>[[String(deals),"Live deals right now"],[String(countries),"Countries covered"],["Hourly","Automatic refresh"],["100%","Free to use"]],
+    trustEyebrow:"WHY TRUST US", trustTitle:"Built for smart shoppers",
+    trust:["Prices shown exactly as the source states them — never invented",
+      "No fake countdown timers or pressure tactics",
+      "Affiliate links clearly disclosed",
+      "GDPR-friendly — your data stays on your device, never sold"],
+    blogEyebrow:"FROM THE BLOG", blogEyebrow2:"FROM THE BLOG",
+    blogTitle:"Guides, tips & sale calendars", blogTitle2:"Guides, tips & sale calendars",
+    blogCta:"Read the latest articles →",
+    categories:{all:"All",clothing:"Clothing",shoes:"Shoes",bags:"Bags",makeup:"Makeup",perfume:"Perfume"},
+    departments:{all:"All",women:"Women",men:"Men",kids:"Kids",beauty:"Beauty",sports:"Sports",travel:"Travel"},
+    subcategories:{clothing:"Clothing",shoes:"Shoes",bags:"Bags",accessories:"Accessories",makeup:"Makeup",perfume:"Perfume",grooming:"Grooming",toys:"Toys",baby:"Baby",skincare:"Skincare",hair:"Hair","personal-care":"Personal care",devices:"Beauty devices",fitness:"Fitness",outdoor:"Outdoor",cycling:"Cycling",tech:"Sports tech",luggage:"Luggage",backpacks:"Backpacks",organizers:"Organizers"},
+    popularBrands:"Popular brands", menu:"Menu", departmentsTitle:"Departments",
+    discountTitle:"Discount", budgetTitle:"Budget", allDiscounts:"All discounts",
+    off30:"30%+ off", off70:"70%+ off", close:"Close", allBrands:"All brands", topDeals:"Today's top deals", featuredDeal:"Deal of the day", saveDeal:"Save deal",
+    justNow:"just now",
+    addToOutfit:"+ Outfit", share:"Share", copied:"Link copied ✓",
+    suggestedOutfits:"Suggested outfits", outfitBoard:"Your outfit board",
+    slotTop:"Top", slotBottom:"Bottom", slotPerfume:"Perfume / beauty",
+    pickFor:"Pick for", clearBoard:"Clear board", useOutfit:"Use this outfit",
+    boardTotal:"Board total", tapSlot:"Tap a slot to add a piece",
+    noSuggested:"Not enough priced clothing, shoes and accessories right now to build a full outfit — check back after the next hourly update.",
+    quick:{all:"All",under20:"Under €20",under50:"Under €50",off50:"50%+ off",newToday:"New today"},
+    giftEyebrow:"GIFT FINDER", giftTitle:"Find a gift in two taps",
+    giftWho:"Who is it for?", giftBudget:"Budget?", anyBudget:"Any budget",
+    giftEmpty:"No matching gifts right now — try a bigger budget.",
+    forYou:"For you",
+    viewDeal:"View deal", via:"via", featured:"Featured", originalTitle:"Original",
+    filter:"Filter", region:"Region", minDiscount:"Minimum discount",
+    sortBy:"Sort by", showResults:"Show results",
+    regions:{all:"All regions",europe:"Europe",america:"America"},
+    sorts:{newest:"Newest",hottest:"Hottest",priceAsc:"Lowest price",priceDesc:"Price: high to low",discount:"Strongest discount"},
+    outfitsEyebrow:"OUTFITS", outfitsTitle:"Build a full outfit",
+    outfitsText:"We combine real discounted clothing, shoes and a bag from today's deals. Shuffle until you like the combo, then save it.",
+    shuffle:"↻ Shuffle outfit", saveOutfit:"Save outfit", savedOutfits:"Saved outfits",
+    noSavedOutfits:"No saved outfits yet.", outfitTotal:"Outfit total (where prices are known)",
+    slotClothing:"Clothing", slotShoes:"Shoes", slotBag:"Bag / accessory", slotEmpty:"No deal in this slot right now.",
+    savedEyebrow:"SAVED", savedTitle:"Deals you love",
+    savedEmpty:"Nothing saved yet. Tap the heart on any deal and it will wait for you here.",
+    alertsEyebrow:"ALERTS", alertsTitle:"Price-drop alerts",
+    alertsText:"Create an alert for a brand or keyword. For now alerts live on this device and show matching deals instantly — email and push alerts are coming later.",
+    alertPh:"e.g. Nike, Sephora, perfume…", addAlert:"Add alert", allCategories:"All categories",
+    noAlerts:"No alerts yet. Add your first brand or keyword above.",
+    matchesNow:n=>n+" matching deal"+(n===1?"":"s")+" right now",
+    meEyebrow:"ACCOUNT", meTitle:"Profile", yourName:"Your name", yourEmail:"Email",
+    profileNote:"No account needed: this is stored only on your device and never sent anywhere.",
+    saveProfile:"Save on this device", savedTick:"Saved ✓", language:"Language",
+    installTitle:"Install the app",
+    installText:"Add SaleRadar to your home screen for one-tap access, just like a native app.",
+    installBtn:"Install SaleRadar",
+    installIos:"On iPhone: open this site in Safari, tap Share, then “Add to Home Screen”. On Android: tap the browser menu, then “Install app”.",
+    installDone:"SaleRadar is installed on this device ✓",
+    aboutApp:"About the app", contactUs:"Contact us", adminPanel:"Admin panel (owner)",
+    footerText:"Curated deals from trusted EU and global retailers — fashion, beauty, sports and travel shopping.",
+    discoverTitle:"Discover", company:"COMPANY", about:"About", blog:"Blog", privacy:"Privacy",
+    contact:"Contact", disclosure:"Disclosure", terms:"Terms",
+    timeAgo:mins=>mins<60?mins+" min ago":mins<1440?Math.round(mins/60)+" h ago":Math.round(mins/1440)+" d ago",
+    approx:"approx.", approxNote:"Converted price is approximate (ECB reference rates, 18 Dec 2026). The original price above is what the source states.", sourceNote:"“View deal” opens the original deal post, where you continue to the store. Always confirm the final price there.",
+    loadError:"We couldn't load today's deals. Please check your connection and refresh.",
+    offlineNote:"You are offline — showing the last deals saved on this device.",
+  },
+  ar: {
+    browse:"تصفح", outfits:"إطلالات", saved:"المحفوظة", alerts:"التنبيهات", me:"حسابي",
+    searchPh:"ابحث عن ماركات ومنتجات…", newBadge:"جديد",
+    outfitBannerTitle:"ابنِ إطلالة كاملة",
+    outfitBannerText:"اجمع مختارات اليوم المخفضة في إطلالة كاملة — بثوانٍ.",
+    createOutfit:"أنشئ إطلالة ←", allDeals:"كل الصفقات",
+    results:n=>n+" نتيجة", updated:when=>"آخر تحديث "+when,
+    emptyDeals:"لا توجد صفقات تطابق فلاترك بعد. جرّب فئة أو منطقة أخرى.",
+    clearFilters:"مسح الفلاتر", loadMore:"عرض المزيد من الصفقات",
+    welcomeEyebrow:"أهلاً بك في SaleRadar", welcomeTitle:"صفقات صادقة. بدون ضجيج.",
+    welcomeText:"تخفيضات من مجتمعات الصفقات في أوروبا، تتحدث كل ساعة. الأسعار كما ذكرها المصدر بالضبط، والصفقات المنتهية تُحذف، وروابط الأفيلييت معلنة بوضوح.",
+    howEyebrow:"كيف يعمل", howTitle:"من التصفح إلى الحفظ بثلاث لمسات",
+    how:[
+      ["🏷️","تصفح صفقات مختارة","صفقات جديدة في كل الأقسام، تتحدث كل ساعة."],
+      ["🌐","قارن بين المناطق","اعرف بلد الشحن وقارن الأسعار باليورو والجنيه والزلوتي."],
+      ["♥","احفظ ما يعجبك","اضغط القلب لحفظ الصفقات على جهازك — بدون حساب."],
+      ["🛡️","تسوّق بثقة","تكمل الشراء عند المتجر، وسعره هو ما تدفعه."]],
+    stats:(deals,countries)=>[[String(deals),"صفقة متاحة الآن"],[String(countries),"دولة مغطاة"],["كل ساعة","تحديث تلقائي"],["100%","مجاني بالكامل"]],
+    trustEyebrow:"لماذا تثق بنا", trustTitle:"مصمم للمتسوقين الأذكياء",
+    trust:["الأسعار تظهر كما ذكرها المصدر بالضبط — لا نخترعها أبداً",
+      "لا عدّادات وهمية ولا أساليب ضغط",
+      "روابط الأفيلييت معلنة بوضوح",
+      "يحترم الخصوصية — بياناتك تبقى على جهازك ولا تُباع أبداً"],
+    blogEyebrow:"من المدونة", blogEyebrow2:"من المدونة",
+    blogTitle:"أدلة ونصائح وتقاويم التخفيضات", blogTitle2:"أدلة ونصائح وتقاويم التخفيضات",
+    blogCta:"اقرأ أحدث المقالات ←",
+    categories:{all:"الكل",clothing:"ملابس",shoes:"أحذية",bags:"حقائب",makeup:"مكياج",perfume:"عطور"},
+    departments:{all:"الكل",women:"نساء",men:"رجال",kids:"أطفال",beauty:"الجمال",sports:"رياضة",travel:"سفر"},
+    subcategories:{clothing:"ملابس",shoes:"أحذية",bags:"حقائب",accessories:"إكسسوارات",makeup:"مكياج",perfume:"عطور",grooming:"عناية رجالية",toys:"ألعاب",baby:"رضّع",skincare:"عناية بالبشرة",hair:"شعر","personal-care":"عناية شخصية",devices:"أجهزة تجميل",fitness:"لياقة",outdoor:"أنشطة خارجية",cycling:"دراجات",tech:"تقنية رياضية",luggage:"حقائب سفر",backpacks:"حقائب ظهر",organizers:"منظمات"},
+    popularBrands:"ماركات مشهورة", menu:"القائمة", departmentsTitle:"الأقسام",
+    discountTitle:"نسبة الخصم", budgetTitle:"الميزانية", allDiscounts:"كل الخصومات",
+    off30:"خصم 30%+", off70:"خصم 70%+", close:"إغلاق", allBrands:"كل الماركات", topDeals:"أقوى صفقات اليوم", featuredDeal:"صفقة اليوم", saveDeal:"حفظ الصفقة",
+    justNow:"الآن",
+    addToOutfit:"+ إطلالة", share:"مشاركة", copied:"تم نسخ الرابط ✓",
+    suggestedOutfits:"إطلالات مقترحة", outfitBoard:"لوحة إطلالتك",
+    slotTop:"قطعة علوية", slotBottom:"قطعة سفلية", slotPerfume:"عطر / جمال",
+    pickFor:"اختر لـ", clearBoard:"مسح اللوحة", useOutfit:"استخدم هذه الإطلالة",
+    boardTotal:"مجموع اللوحة", tapSlot:"اضغط أي خانة لإضافة قطعة",
+    noSuggested:"لا توجد قطع مسعّرة كافية حالياً لبناء إطلالة كاملة — ارجع بعد التحديث القادم.",
+    quick:{all:"الكل",under20:"أقل من €20",under50:"أقل من €50",off50:"خصم 50%+",newToday:"جديد اليوم"},
+    giftEyebrow:"ابحث عن هدية", giftTitle:"اعثر على هدية بضغطتين",
+    giftWho:"لمن الهدية؟", giftBudget:"الميزانية؟", anyBudget:"أي ميزانية",
+    giftEmpty:"لا هدايا مطابقة حالياً — جرّب ميزانية أكبر.",
+    forYou:"مختار لك",
+    viewDeal:"عرض الصفقة", via:"عبر", featured:"مميزة", originalTitle:"العنوان الأصلي",
+    filter:"فلتر", region:"المنطقة", minDiscount:"أقل نسبة خصم",
+    sortBy:"الترتيب", showResults:"عرض النتائج",
+    regions:{all:"كل المناطق",europe:"أوروبا",america:"أمريكا"},
+    sorts:{newest:"الأحدث",hottest:"الأقوى",priceAsc:"أقل سعر",priceDesc:"السعر: من الأعلى",discount:"أقوى خصم"},
+    outfitsEyebrow:"إطلالات", outfitsTitle:"ابنِ إطلالة كاملة",
+    outfitsText:"نجمع ملابس وأحذية وحقيبة حقيقية مخفضة من صفقات اليوم. بدّل حتى تعجبك المجموعة ثم احفظها.",
+    shuffle:"↻ بدّل الإطلالة", saveOutfit:"حفظ الإطلالة", savedOutfits:"الإطلالات المحفوظة",
+    noSavedOutfits:"لا إطلالات محفوظة بعد.", outfitTotal:"مجموع الإطلالة (حيث الأسعار معروفة)",
+    slotClothing:"ملابس", slotShoes:"أحذية", slotBag:"حقيبة / إكسسوار", slotEmpty:"لا صفقة في هذا القسم حالياً.",
+    savedEyebrow:"المحفوظة", savedTitle:"صفقات تعجبك",
+    savedEmpty:"لا شيء محفوظ بعد. اضغط القلب على أي صفقة وستنتظرك هنا.",
+    alertsEyebrow:"التنبيهات", alertsTitle:"تنبيهات انخفاض الأسعار",
+    alertsText:"أنشئ تنبيهاً لماركة أو كلمة. حالياً التنبيهات تعيش على جهازك وتعرض الصفقات المطابقة فوراً — تنبيهات الإيميل والدفع قادمة لاحقاً.",
+    alertPh:"مثال: Nike، Sephora، عطر…", addAlert:"إضافة تنبيه", allCategories:"كل الفئات",
+    noAlerts:"لا تنبيهات بعد. أضف أول ماركة أو كلمة أعلاه.",
+    matchesNow:n=>n+" صفقة مطابقة الآن",
+    meEyebrow:"الحساب", meTitle:"الملف الشخصي", yourName:"اسمك", yourEmail:"البريد الإلكتروني",
+    profileNote:"لا حاجة لحساب: هذا يُحفظ على جهازك فقط ولا يُرسل لأي مكان.",
+    saveProfile:"حفظ على هذا الجهاز", savedTick:"تم الحفظ ✓", language:"اللغة",
+    installTitle:"ثبّت التطبيق",
+    installText:"أضف SaleRadar إلى شاشتك الرئيسية للوصول بلمسة واحدة، مثل أي تطبيق.",
+    installBtn:"تثبيت SaleRadar",
+    installIos:"على آيفون: افتح الموقع في Safari، اضغط مشاركة، ثم «إضافة إلى الشاشة الرئيسية». على أندرويد: اضغط قائمة المتصفح ثم «تثبيت التطبيق».",
+    installDone:"SaleRadar مثبّت على هذا الجهاز ✓",
+    aboutApp:"عن التطبيق", contactUs:"تواصل معانا", adminPanel:"لوحة الإدارة (المالك)",
+    footerText:"صفقات مختارة من متاجر موثوقة في أوروبا والعالم — أزياء وجمال ورياضة ومستلزمات سفر.",
+    discoverTitle:"اكتشف", company:"الشركة", about:"من نحن", blog:"المدونة", privacy:"الخصوصية",
+    contact:"اتصل بنا", disclosure:"الإفصاح", terms:"الشروط",
+    timeAgo:mins=>mins<60?"قبل "+mins+" دقيقة":mins<1440?"قبل "+Math.round(mins/60)+" ساعة":"قبل "+Math.round(mins/1440)+" يوم",
+    approx:"تقريبي", approxNote:"السعر المحوّل تقريبي (أسعار البنك المركزي الأوروبي المرجعية، 18 ديسمبر 2026). السعر الأصلي أعلاه هو ما ذكره المصدر.", sourceNote:"زر «عرض الصفقة» يفتح منشور الصفقة الأصلي، ومن هناك تكمل إلى المتجر. تأكد دائماً من السعر النهائي هناك.",
+    loadError:"لم نتمكن من تحميل صفقات اليوم. تحقق من اتصالك وحدّث الصفحة.",
+    offlineNote:"أنت غير متصل — نعرض آخر صفقات محفوظة على جهازك.",
+  },
+  sv: {
+    browse:"Bläddra", outfits:"Outfits", saved:"Sparat", alerts:"Aviser", me:"Jag",
+    searchPh:"Sök märken, produkter…", newBadge:"NYTT",
+    outfitBannerTitle:"Bygg en hel outfit",
+    outfitBannerText:"Kombinera dagens rabatterade fynd till en komplett look — på sekunder.",
+    createOutfit:"Skapa outfit →", allDeals:"Alla fynd",
+    results:n=>n+" resultat", updated:when=>"uppdaterad "+when,
+    emptyDeals:"Inga fynd matchar dina filter ännu. Prova en annan kategori eller region.",
+    clearFilters:"Rensa filter", loadMore:"Visa fler fynd",
+    welcomeEyebrow:"VÄLKOMMEN TILL SALERADAR", welcomeTitle:"Ärliga fynd. Inget brus.",
+    welcomeText:"Rabatter från fyndgemenskaper i Europa, uppdaterade varje timme. Priser exakt som källan anger dem, utgångna fynd tas bort och affiliatelänkar redovisas öppet.",
+    howEyebrow:"SÅ FUNKAR DET", howTitle:"Från scroll till sparat på tre tryck",
+    how:[
+      ["🏷️","Bläddra bland utvalda fynd","Färska fynd i alla avdelningar, uppdaterat varje timme."],
+      ["🌐","Jämför mellan regioner","Se varifrån fyndet skickas; jämför EUR, GBP och PLN."],
+      ["♥","Spara det du älskar","Tryck på hjärtat för att spara fynd — inget konto behövs."],
+      ["🛡️","Handla med förtroende","Du betalar hos återförsäljaren. Deras pris gäller."]],
+    stats:(deals,countries)=>[[String(deals),"Aktiva fynd just nu"],[String(countries),"Länder täckta"],["Varje timme","Automatisk uppdatering"],["100%","Gratis att använda"]],
+    trustEyebrow:"VARFÖR LITA PÅ OSS", trustTitle:"Byggt för smarta shoppare",
+    trust:["Priser visas exakt som källan anger dem — aldrig påhittade",
+      "Inga falska nedräkningar eller påtryckningar",
+      "Affiliatelänkar redovisas tydligt",
+      "GDPR-vänligt — din data stannar på enheten, säljs aldrig"],
+    blogEyebrow:"FRÅN BLOGGEN", blogEyebrow2:"FRÅN BLOGGEN",
+    blogTitle:"Guider, tips & reakalendrar", blogTitle2:"Guider, tips & reakalendrar",
+    blogCta:"Läs de senaste artiklarna →",
+    categories:{all:"Alla",clothing:"Kläder",shoes:"Skor",bags:"Väskor",makeup:"Smink",perfume:"Parfym"},
+    departments:{all:"Alla",women:"Dam",men:"Herr",kids:"Barn",beauty:"Skönhet",sports:"Sport",travel:"Resa"},
+    subcategories:{clothing:"Kläder",shoes:"Skor",bags:"Väskor",accessories:"Accessoarer",makeup:"Smink",perfume:"Parfym",grooming:"Herrvård",toys:"Leksaker",baby:"Baby",skincare:"Hudvård",hair:"Hår","personal-care":"Personlig vård",devices:"Skönhetsapparater",fitness:"Träning",outdoor:"Friluftsliv",cycling:"Cykling",tech:"Sportteknik",luggage:"Resväskor",backpacks:"Ryggsäckar",organizers:"Organisatörer"},
+    popularBrands:"Populära märken", menu:"Meny", departmentsTitle:"Avdelningar",
+    discountTitle:"Rabatt", budgetTitle:"Budget", allDiscounts:"All rabatt",
+    off30:"30%+ rabatt", off70:"70%+ rabatt", close:"Stäng", allBrands:"Alla märken", topDeals:"Dagens bästa fynd", featuredDeal:"Dagens fynd", saveDeal:"Spara fynd",
+    justNow:"just nu",
+    addToOutfit:"+ Outfit", share:"Dela", copied:"Länk kopierad ✓",
+    suggestedOutfits:"Föreslagna outfits", outfitBoard:"Din outfit-tavla",
+    slotTop:"Överdel", slotBottom:"Underdel", slotPerfume:"Parfym / skönhet",
+    pickFor:"Välj till", clearBoard:"Rensa tavlan", useOutfit:"Använd den här outfiten",
+    boardTotal:"Tavlan totalt", tapSlot:"Tryck på en ruta för att lägga till en del",
+    noSuggested:"Inte tillräckligt med prissatta kläder, skor och accessoarer just nu för en hel outfit — kolla igen efter nästa timuppdatering.",
+    quick:{all:"Alla",under20:"Under €20",under50:"Under €50",off50:"50%+ rabatt",newToday:"Nytt idag"},
+    giftEyebrow:"PRESENTHJÄLP", giftTitle:"Hitta en present på två tryck",
+    giftWho:"Vem är den till?", giftBudget:"Budget?", anyBudget:"Valfri budget",
+    giftEmpty:"Inga matchande presenter just nu — prova en större budget.",
+    forYou:"För dig",
+    viewDeal:"Visa fynd", via:"via", featured:"Utvalt", originalTitle:"Originaltitel",
+    filter:"Filter", region:"Region", minDiscount:"Minsta rabatt",
+    sortBy:"Sortera", showResults:"Visa resultat",
+    regions:{all:"Alla regioner",europe:"Europa",america:"Amerika"},
+    sorts:{newest:"Nyast",hottest:"Hetast",priceAsc:"Lägsta pris",priceDesc:"Pris: högst först",discount:"Störst rabatt"},
+    outfitsEyebrow:"OUTFITS", outfitsTitle:"Bygg en hel outfit",
+    outfitsText:"Vi kombinerar riktiga rabatterade kläder, skor och en väska från dagens fynd. Blanda tills du gillar kombon och spara den.",
+    shuffle:"↻ Blanda outfit", saveOutfit:"Spara outfit", savedOutfits:"Sparade outfits",
+    noSavedOutfits:"Inga sparade outfits ännu.", outfitTotal:"Outfit totalt (där priser är kända)",
+    slotClothing:"Kläder", slotShoes:"Skor", slotBag:"Väska / accessoar", slotEmpty:"Inget fynd i den här delen just nu.",
+    savedEyebrow:"SPARAT", savedTitle:"Fynd du älskar",
+    savedEmpty:"Inget sparat ännu. Tryck på hjärtat på ett fynd så väntar det här.",
+    alertsEyebrow:"AVISER", alertsTitle:"Prissänkningsaviseringar",
+    alertsText:"Skapa en avisering för ett märke eller nyckelord. Just nu bor aviseringarna på enheten och visar matchande fynd direkt — e-post och push kommer senare.",
+    alertPh:"t.ex. Nike, Sephora, parfym…", addAlert:"Lägg till avisering", allCategories:"Alla kategorier",
+    noAlerts:"Inga aviseringar ännu. Lägg till ditt första märke eller nyckelord ovan.",
+    matchesNow:n=>n+" matchande fynd just nu",
+    meEyebrow:"KONTO", meTitle:"Profil", yourName:"Ditt namn", yourEmail:"E-post",
+    profileNote:"Inget konto behövs: detta sparas bara på din enhet och skickas ingenstans.",
+    saveProfile:"Spara på enheten", savedTick:"Sparat ✓", language:"Språk",
+    installTitle:"Installera appen",
+    installText:"Lägg till SaleRadar på hemskärmen för åtkomst med ett tryck, precis som en riktig app.",
+    installBtn:"Installera SaleRadar",
+    installIos:"På iPhone: öppna sajten i Safari, tryck på Dela och sedan ”Lägg till på hemskärmen”. På Android: tryck på webbläsarmenyn och sedan ”Installera appen”.",
+    installDone:"SaleRadar är installerad på den här enheten ✓",
+    aboutApp:"Om appen", contactUs:"Kontakta oss", adminPanel:"Adminpanel (ägare)",
+    footerText:"Utvalda fynd från betrodda återförsäljare i EU och världen — mode, skönhet, sport och reseshopping.",
+    discoverTitle:"Upptäck", company:"FÖRETAG", about:"Om oss", blog:"Blogg", privacy:"Integritet",
+    contact:"Kontakt", disclosure:"Upplysning", terms:"Villkor",
+    timeAgo:mins=>mins<60?mins+" min sedan":mins<1440?Math.round(mins/60)+" tim sedan":Math.round(mins/1440)+" d sedan",
+    approx:"ca", approxNote:"Det omräknade priset är ungefärligt (ECB:s referenskurser, 18 dec 2026). Originalpriset ovan är det källan anger.", sourceNote:"”Visa fynd” öppnar det ursprungliga fyndinlägget, där du går vidare till butiken. Bekräfta alltid slutpriset där.",
+    loadError:"Kunde inte ladda dagens fynd. Kontrollera anslutningen och uppdatera.",
+    offlineNote:"Du är offline — visar de senaste fynden sparade på enheten.",
+  },
+};
+
+const BLOG = [
+  { eyebrow:"SALE CALENDAR", title:"When Europe's big fashion sales actually happen",
+    body:["Fashion discounts in Europe follow a rhythm. January and July bring the classic seasonal sales in most EU countries, with France running legally defined sale periods (soldes) that retailers plan around months ahead.",
+      "The other two peaks are Black Friday week in late November and the pre-Christmas markdowns from mid-December. Between those, the best finds are usually outlet drops and short brand promotions — exactly the kind of thing deal communities surface first.",
+      "Tip: if an item is only 10–20% off outside sale season, it will very likely be cheaper within a few weeks. Deep cuts of 40% or more on current-season pieces are the ones worth acting on quickly."],
+    bullets:["January & July: seasonal sales across most of the EU","Late November: Black Friday week — biggest online cuts","Mid-December: pre-Christmas markdowns","Year-round: outlets and short brand promos"] },
+  { eyebrow:"BUYING GUIDE", title:"How to spot a fake discount in 30 seconds",
+    body:["A crossed-out price means little on its own. Under the EU Omnibus Directive, retailers must reference the lowest price from the previous 30 days when announcing a reduction — but marketplace sellers and inflated RRPs still slip through.",
+      "Before buying, check three things: what the same item costs at two other retailers, whether the 'old price' was ever really charged, and whether shipping or return fees eat the saving. A €60 jacket with €12 shipping and paid returns can cost more than the €70 one with free delivery.",
+      "SaleRadar shows discount percentages only when the source states them, and prices exactly as published — then links you to the original post so you can verify before you pay."],
+    bullets:["Compare the same item at 2–3 retailers","Question RRPs nobody ever charged","Add shipping + returns to the real total","Screenshot the price before checkout"] },
+  { eyebrow:"SHIPPING & RETURNS", title:"Ordering fashion across EU borders without surprises",
+    body:["Inside the EU there are no customs duties between member states, but shipping costs and return policies vary a lot. Many large retailers offer free returns in their home market and paid returns abroad — check before ordering shoes, where size exchanges are common.",
+      "Ordering from the UK into the EU (or the reverse) can add VAT and handling fees since Brexit, unless the retailer collects them at checkout. If the checkout shows a final total including duties, you are safe; if not, expect a bill on delivery.",
+      "Keep the order confirmation and tracking until the return window closes. EU consumer law gives you at least 14 days to withdraw from an online purchase, and many fashion retailers extend that to 30–100 days."],
+    bullets:["EU-to-EU: no customs, but check return costs","UK orders may add VAT + handling fees","14-day EU withdrawal right minimum","Keep confirmations until returns close"] },
+];
+
+/* ---------- state & storage ---------- */
+const store = {
+  get(k, fallback) {
+    try { const v = localStorage.getItem("saleradar:" + k);
+      return v === null ? fallback : JSON.parse(v); }
+    catch (e) { return fallback; }
+  },
+  set(k, v) { try { localStorage.setItem("saleradar:" + k, JSON.stringify(v)); } catch (e) {} },
+};
+const state = {
+  lang: store.get("lang", "en"),
+  deals: [], generatedAt: null, countries: 0,
+  department: "all", subcategory: "all", brand: "all",
+  query: "", region: "all", minDiscount: 0, sort: "discount",
+  shown: 24,
+  saved: new Set(store.get("saved", [])),
+  alerts: store.get("alerts", []),
+  outfits: store.get("outfits", []),
+  outfit: null,
+  quick: "all", giftWho: null, giftBudget: null, expandedDept: null,
+  board: store.get("board", {}), pickerSlot: null, detailUrl: null,
+};
+if (!I18N[state.lang]) state.lang = "en";
+const t = () => I18N[state.lang];
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g,
+  c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const DEPARTMENTS = ["women", "men", "kids", "beauty", "sports", "travel"];
+const SUBCATEGORIES = {
+  women: ["clothing", "shoes", "bags", "accessories"],
+  men: ["clothing", "shoes", "accessories", "grooming", "perfume"],
+  kids: ["clothing", "shoes", "toys", "baby"],
+  beauty: ["makeup", "perfume", "skincare", "hair", "personal-care", "devices"],
+  sports: ["shoes", "clothing", "fitness", "outdoor", "cycling", "tech"],
+  travel: ["luggage", "backpacks", "accessories", "organizers"],
+};
+const MAIN_SORTS = ["discount", "newest", "priceAsc"];
+const REGIONS = ["all", "europe", "america"];
+const NAV = [
+  ["browse", "browse", '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/>'],
+  ["outfits", "outfits", '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/>'],
+  ["saved", "saved", '<path d="M12 20.5C6 16.5 3 13.3 3 9.6 3 6.9 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 6.9 21 9.6c0 3.7-3 6.9-9 10.9z"/>'],
+  ["alerts", "alerts", '<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/>'],
+  ["me", "me", '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/>'],
+];
+
+function fmtPrice(deal) {
+  if (deal.price == null) return "";
+  const sym = {EUR:"€", GBP:"£", PLN:"zł", USD:"$"}[deal.currency] || deal.currency;
+  const num = Number(deal.price).toLocaleString(state.lang === "ar" ? "ar" : state.lang,
+    {minimumFractionDigits: Number.isInteger(deal.price) ? 0 : 2, maximumFractionDigits: 2});
+  return (deal.currency === "GBP" || deal.currency === "USD") ? sym + num : num + " " + sym;
+}
+function fmtOld(deal) {
+  if (deal.old_price == null) return "";
+  const sym = {EUR:"€", GBP:"£", PLN:"zł", USD:"$"}[deal.currency] || deal.currency;
+  const num = Number(deal.old_price).toLocaleString("en",
+    {minimumFractionDigits: Number.isInteger(deal.old_price) ? 0 : 2, maximumFractionDigits: 2});
+  return (deal.currency === "GBP" || deal.currency === "USD") ? sym + num : num + " " + sym;
+}
+function timeAgo(iso) {
+  if (!iso) return "";
+  const mins = Math.max(1, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+  return t().timeAgo(mins);
+}
+/* ECB euro reference rates, 18 Dec 2026 (units per 1 EUR):
+   USD 1.0704, GBP 0.83648, PLN 4.4383, SEK 11.2830.
+   Used ONLY for clearly-labelled approximate prices and for
+   cross-currency sorting/budget filters; the original price
+   stays primary everywhere. Update these rates occasionally. */
+const FX_PER_EUR = {EUR: 1, USD: 1.0704, GBP: 0.83648, PLN: 4.4383, SEK: 11.2830};
+function eurValue(deal) {
+  if (deal.price == null) return null;
+  const per = FX_PER_EUR[deal.currency];
+  return per ? deal.price / per : deal.price;
+}
+/* Approximate price in the visitor's language currency:
+   Swedish -> SEK, English/Arabic -> EUR. Hidden when the deal
+   is already priced in that currency. */
+function approxPrice(deal) {
+  if (deal.price == null || !FX_PER_EUR[deal.currency]) return "";
+  const target = state.lang === "sv" ? "SEK" : "EUR";
+  if (deal.currency === target) return "";
+  const value = eurValue(deal) * FX_PER_EUR[target];
+  const rounded = value >= 100 ? Math.round(value) : Math.round(value * 2) / 2;
+  const num = rounded.toLocaleString(state.lang === "ar" ? "ar" : state.lang,
+    {maximumFractionDigits: Number.isInteger(rounded) ? 0 : 2});
+  return "≈ " + (target === "SEK" ? num + " kr" : num + " €") + " " + t().approx;
+}
+function isNew(deal) {
+  return deal.published_at &&
+    (Date.now() - new Date(deal.published_at).getTime()) < 24 * 3600 * 1000;
+}
+function outfitSlotFor(deal) {
+  const sub = deal.subcategory;
+  if (sub === "clothing") return isBottom(deal) ? "bottom" : "top";
+  if (sub === "shoes") return "shoes";
+  if (sub === "bags" || sub === "accessories") return "bag";
+  if (["perfume", "makeup", "grooming", "skincare"].includes(sub)) return "perfume";
+  return null;
+}
+const BOTTOM_WORDS = ["jeans", "trousers", "pants", "skirt", "shorts",
+  "leggings", "hose", "pantalon", "pantalón", "broek", "spodnie", "byxor",
+  "jupe", "falda", "rok", "spódnica", "kjol", "chino"];
+function isBottom(deal) {
+  const text = (deal.title + " " + (deal.title_en || "")).toLowerCase();
+  return BOTTOM_WORDS.some(w => text.includes(w));
+}
+function countryLabel(deal) {
+  return state.lang === "ar" ? (deal.country_ar || deal.country_en || deal.country)
+    : (deal.country_en || deal.country);
+}
+/* Deal titles are translated at import time (title_en/title_ar/title_sv);
+   fall back to the original source-language title when a translation
+   is missing (e.g. translation quota ran out — retried next import). */
+function dealTitle(deal) {
+  return deal["title_" + state.lang] || deal.title || "";
+}
+function allTitles(deal) {
+  return [deal.title, deal.title_en, deal.title_ar, deal.title_sv]
+    .filter(Boolean).join(" ");
+}
+
+/* ---------- deal cards ---------- */
+function taxonomyLabel(deal) {
+  const dept = t().departments[deal.department];
+  const sub = t().subcategories[deal.subcategory];
+  if (dept && sub) return dept + " · " + sub;
+  return dept || sub || "";
+}
+const ICON_SHARE = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.3 10.8 15.2 6.7M8.3 13.2l6.9 4.1"/></svg>';
+const ICON_OUTFIT = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg>';
+function cardIcons(deal) {
+  const saved = state.saved.has(deal.url);
+  return `<div class="card-icons">
+    <button type="button" class="card-icon-btn${saved ? " saved" : ""}" data-save="${esc(deal.url)}"
+      aria-label="${esc(t().saveDeal)}" aria-pressed="${saved}">${saved ? "♥" : "♡"}</button>
+    <button type="button" class="card-icon-btn" data-share="${esc(deal.url)}"
+      aria-label="${esc(t().share)}" title="${esc(t().share)}">${ICON_SHARE}</button>
+    ${outfitSlotFor(deal) ? `<button type="button" class="card-icon-btn" data-add-outfit="${esc(deal.url)}"
+      aria-label="${esc(t().addToOutfit)}" title="${esc(t().addToOutfit)}">${ICON_OUTFIT}</button>` : ""}
+  </div>`;
+}
+function metaLine(deal) {
+  const who = [deal.brand || deal.source || "", countryLabel(deal)]
+    .filter(Boolean).join(" · ");
+  const when = deal.published_at ? timeAgo(deal.published_at) : "";
+  const fresh = isNew(deal) ? `<span class="meta-new">● ${esc(t().newBadge)}</span>` : "";
+  return [esc(who), esc(when), fresh].filter(Boolean).join(" · ");
+}
+function imgAttrs(deal, eager) {
+  const src = deal.image || "";
+  const small = src.replace("/re/768x768/qt/80/", "/re/300x300/qt/70/")
+                   .replace("/600x600/", "/300x300/");
+  const srcset = small !== src ? ` srcset="${esc(small)} 300w, ${esc(src)} 768w" sizes="(max-width:700px) 50vw, 320px"` : "";
+  const fb = deal.image_original && deal.image_original !== src
+    ? ` onerror="this.onerror=null;this.removeAttribute('srcset');this.src='${esc(deal.image_original)}'"` : ` onerror="this.remove()"`;
+  return `src="${esc(src)}"${srcset} alt="" loading="${eager ? "eager" : "lazy"}" decoding="async" referrerpolicy="no-referrer"${fb}`;
+}
+function dealCard(deal, compact) {
+  const price = fmtPrice(deal), old = fmtOld(deal);
+  return `<article class="deal-card${compact ? " compact" : ""}${deal.featured ? " featured" : ""}">
+    <div class="deal-media" data-open-deal="${esc(deal.url)}" role="button" tabindex="0"
+      aria-label="${esc(dealTitle(deal))}">
+      ${deal.image ? `<img ${imgAttrs(deal)}>` : ""}
+      ${deal.discount_pct ? `<span class="badge-discount">-${deal.discount_pct}%</span>` : ""}
+      ${cardIcons(deal)}
+    </div>
+    <div class="deal-body">
+      <h3 class="deal-title" data-open-deal="${esc(deal.url)}" role="button" tabindex="0"
+        dir="${state.lang === "ar" ? "rtl" : "ltr"}">${esc(dealTitle(deal))}</h3>
+      <div class="deal-price-row">
+        ${price ? `<span class="deal-price${deal.discount_pct ? " discounted" : ""}">${esc(price)}</span>` : ""}
+        ${old ? `<span class="deal-old">${esc(old)}</span>` : ""}
+        ${approxPrice(deal) ? `<span class="deal-approx">${esc(approxPrice(deal))}</span>` : ""}
+      </div>
+      <div class="deal-meta">${metaLine(deal)}</div>
+      <a class="btn btn-dark deal-cta" href="${esc(deal.url)}" target="_blank" rel="noopener nofollow">${esc(t().viewDeal)}</a>
+    </div>
+  </article>`;
+}
+
+/* One featured deal instead of a top-deals strip: the strongest
+   verified discount (known-brand boost, then recency) as a single
+   announcement card, so the grid starts right below it. */
+function featuredDeal() {
+  const pool = state.deals.filter(d => d.image && d.price != null);
+  if (!pool.length) return null;
+  return pool.slice().sort((a, b) =>
+    (b.discount_pct || 0) - (a.discount_pct || 0) ||
+    (b.brand ? 1 : 0) - (a.brand ? 1 : 0) ||
+    (b.published_at || "").localeCompare(a.published_at || ""))[0];
+}
+function featuredCard(deal) {
+  const price = fmtPrice(deal), old = fmtOld(deal);
+  return `<article class="featured-card${deal.featured ? " featured" : ""}">
+    <div class="featured-media" data-open-deal="${esc(deal.url)}" role="button" tabindex="0"
+      aria-label="${esc(dealTitle(deal))}">
+      <img ${imgAttrs(deal, true)}>
+      ${deal.discount_pct ? `<span class="badge-discount">-${deal.discount_pct}%</span>` : ""}
+      ${cardIcons(deal)}
+    </div>
+    <div class="featured-body">
+      <div class="banner-eyebrow">${esc(t().featuredDeal)}</div>
+      <h3 class="featured-title" data-open-deal="${esc(deal.url)}" role="button" tabindex="0"
+        dir="${state.lang === "ar" ? "rtl" : "ltr"}">${esc(dealTitle(deal))}</h3>
+      <div class="deal-price-row">
+        ${price ? `<span class="deal-price${deal.discount_pct ? " discounted" : ""}">${esc(price)}</span>` : ""}
+        ${old ? `<span class="deal-old">${esc(old)}</span>` : ""}
+        ${approxPrice(deal) ? `<span class="deal-approx">${esc(approxPrice(deal))}</span>` : ""}
+      </div>
+      <div class="deal-meta">${metaLine(deal)}</div>
+      <a class="btn btn-dark deal-cta" href="${esc(deal.url)}" target="_blank" rel="noopener nofollow">${esc(t().viewDeal)}</a>
+    </div>
+  </article>`;
+}
+
+/* ---------- deal detail sheet ---------- */
+let detailLastFocus = null;
+function openDealDetail(url) {
+  const deal = state.deals.find(d => d.url === url);
+  if (!deal) return;
+  state.detailUrl = url;
+  const price = fmtPrice(deal), old = fmtOld(deal);
+  const label = taxonomyLabel(deal);
+  const saved = state.saved.has(deal.url);
+  $("detailContent").innerHTML = `
+    <div class="detail-media">
+      ${deal.image ? `<img ${imgAttrs(deal, true)}>` : ""}
+      ${deal.discount_pct ? `<span class="badge-discount">-${deal.discount_pct}%</span>` : ""}
+    </div>
+    <div class="detail-body">
+      ${label || deal.brand ? `<div class="detail-eyebrow">${esc([label, deal.brand].filter(Boolean).join(" · "))}</div>` : ""}
+      <h2 class="detail-title" id="detailTitle" dir="${state.lang === "ar" ? "rtl" : "ltr"}">${esc(dealTitle(deal))}</h2>
+      ${dealTitle(deal) !== deal.title
+        ? `<p class="detail-original" dir="auto"><span>${esc(t().originalTitle)}:</span> ${esc(deal.title)}</p>` : ""}
+      <div class="deal-price-row">
+        ${price ? `<span class="deal-price${deal.discount_pct ? " discounted" : ""}">${esc(price)}</span>` : ""}
+        ${old ? `<span class="deal-old">${esc(old)}</span>` : ""}
+        ${deal.discount_pct ? `<span class="detail-off">-${deal.discount_pct}%</span>` : ""}
+        ${approxPrice(deal) ? `<span class="deal-approx">${esc(approxPrice(deal))}</span>` : ""}
+      </div>
+      ${approxPrice(deal) ? `<p class="detail-note">${esc(t().approxNote)}</p>` : ""}
+      <div class="deal-meta">${esc(deal.source)} · ${esc(countryLabel(deal))}${deal.published_at ? " · " + esc(timeAgo(deal.published_at)) : ""}${isNew(deal) ? ` · <span class="meta-new">● ${esc(t().newBadge)}</span>` : ""}</div>
+      ${deal.excerpt ? `<p class="detail-excerpt" dir="auto">${esc(deal.excerpt)}</p>` : ""}
+      <p class="detail-note">${esc(t().sourceNote)}</p>
+      <a class="btn btn-dark deal-cta" href="${esc(deal.url)}" target="_blank" rel="noopener nofollow">${esc(t().viewDeal)}</a>
+      <div class="detail-actions">
+        <button type="button" class="mini-btn" data-save="${esc(deal.url)}" aria-pressed="${saved}">${saved ? "♥" : "♡"} ${esc(t().saveDeal)}</button>
+        <button type="button" class="mini-btn" data-share="${esc(deal.url)}">${esc(t().share)}</button>
+        ${outfitSlotFor(deal) ? `<button type="button" class="mini-btn" data-add-outfit="${esc(deal.url)}">${esc(t().addToOutfit)}</button>` : ""}
+      </div>
+    </div>`;
+  const backdrop = $("detailBackdrop");
+  if (backdrop.hidden) {
+    detailLastFocus = document.activeElement;
+    backdrop.hidden = false;
+    document.body.classList.add("detail-open");
+    $("detailClose").focus();
+  }
+}
+function closeDealDetail() {
+  state.detailUrl = null;
+  $("detailBackdrop").hidden = true;
+  document.body.classList.remove("detail-open");
+  if (detailLastFocus && detailLastFocus.focus) detailLastFocus.focus();
+  detailLastFocus = null;
+}
+
+function filteredDeals() {
+  let list = state.deals.slice();
+  if (state.region !== "all") list = list.filter(d => (d.region || (d.country === "US" ? "america" : "europe")) === state.region);
+  if (state.department !== "all") list = list.filter(d => d.department === state.department);
+  if (state.subcategory !== "all") list = list.filter(d => d.subcategory === state.subcategory);
+  if (state.brand !== "all") list = list.filter(d => d.brand === state.brand);
+  if (state.quick === "under20") list = list.filter(d => eurValue(d) != null && eurValue(d) < 20);
+  if (state.quick === "under50") list = list.filter(d => eurValue(d) != null && eurValue(d) < 50);
+  if (state.quick === "off50") list = list.filter(d => (d.discount_pct || 0) >= 50);
+  if (state.quick === "newToday") list = list.filter(isNew);
+  if (state.minDiscount > 0)
+    list = list.filter(d => (d.discount_pct || 0) >= state.minDiscount);
+  if (state.query) {
+    const q = state.query.toLowerCase();
+    list = list.filter(d => (allTitles(d) + " " + (d.excerpt || "") + " " + d.source + " " + (d.brand || ""))
+      .toLowerCase().includes(q));
+  }
+  const by = {
+    newest: (a, b) => (b.published_at || "").localeCompare(a.published_at || ""),
+    hottest: (a, b) => (b.heat || 0) - (a.heat || 0),
+    priceAsc: (a, b) => (eurValue(a) == null ? 1e12 : eurValue(a)) - (eurValue(b) == null ? 1e12 : eurValue(b)),
+    priceDesc: (a, b) => (eurValue(b) == null ? -1 : eurValue(b)) - (eurValue(a) == null ? -1 : eurValue(a)),
+    discount: (a, b) => (b.discount_pct || 0) - (a.discount_pct || 0),
+  }[state.sort];
+  list.sort(by);
+  list.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+  return list;
+}
+
+function renderBrowse() {
+  const list = filteredDeals();
+  let countText = t().results(list.length);
+  if (state.generatedAt) {
+    const mins = Math.round((Date.now() - new Date(state.generatedAt).getTime()) / 60000);
+    const ago = mins < 2 ? t().justNow : timeAgo(state.generatedAt);
+    countText += " · " + t().updated(ago) +
+      (navigator.onLine === false ? " • " + t().offlineNote : "");
+  }
+  $("resultCount").textContent = countText;
+  const visible = list.slice(0, state.shown);
+  $("dealGrid").innerHTML = visible.map(dealCard).join("");
+  $("emptyState").hidden = list.length > 0;
+  $("loadMoreBtn").hidden = list.length <= state.shown;
+  const noFilters = state.department === "all" && state.subcategory === "all" &&
+    state.brand === "all" && !state.query && state.minDiscount === 0 &&
+    state.quick === "all" && state.region === "all";
+  const feat = noFilters ? featuredDeal() : null;
+  $("topDealsSection").hidden = !feat;
+  $("featuredDeal").innerHTML = feat ? featuredCard(feat) : "";
+  const savedDeals = state.deals.filter(d => state.saved.has(d.url));
+  let forYou = [];
+  if (savedDeals.length && noFilters) {
+    const depts = new Set(savedDeals.map(d => d.department));
+    const brands = new Set(savedDeals.map(d => d.brand).filter(Boolean));
+    forYou = state.deals
+      .filter(d => !state.saved.has(d.url) && d.image &&
+        (brands.has(d.brand) || depts.has(d.department)))
+      .sort((a, b) => (brands.has(b.brand) ? 1 : 0) - (brands.has(a.brand) ? 1 : 0) ||
+        (b.discount_pct || 0) - (a.discount_pct || 0) ||
+        (b.published_at || "").localeCompare(a.published_at || ""))
+      .slice(0, 10);
+  }
+  $("forYouSection").hidden = forYou.length === 0;
+  $("forYouStrip").innerHTML = forYou.map(d => dealCard(d, true)).join("");
+  if ($("statsRow")) $("statsRow").innerHTML = t().stats(state.deals.length, state.countries)
+    .map(([num, label]) => `<div><div class="stat-num">${esc(num)}</div>
+      <div class="stat-label">${esc(label)}</div></div>`).join("");
+}
+
+function countBy(list, key) {
+  const counts = {};
+  list.forEach(d => { const k = d[key]; if (k) counts[k] = (counts[k] || 0) + 1; });
+  return counts;
+}
+function chipBtn(active, dataAttr, value, label, count) {
+  return `<button type="button" role="tab" class="chip${active ? " active" : ""}"
+    data-${dataAttr}="${esc(value)}">${esc(label)}${count != null ? ` <span class="chip-count">${count}</span>` : ""}</button>`;
+}
+function menuRow(active, dataAttr, value, label, count, extra) {
+  return `<button type="button" class="menu-row${active ? " active" : ""}${extra || ""}"
+    data-${dataAttr}="${esc(value)}" aria-pressed="${active}">
+    <span class="menu-row-label">${esc(label)}</span>
+    ${count != null ? `<span class="menu-count">${count}</span>` : ""}</button>`;
+}
+function poolExcept(except) {
+  let list = state.deals;
+  if (except !== "department" && state.department !== "all")
+    list = list.filter(d => d.department === state.department);
+  if (except !== "department" && state.subcategory !== "all")
+    list = list.filter(d => d.subcategory === state.subcategory);
+  if (except !== "brand" && state.brand !== "all")
+    list = list.filter(d => d.brand === state.brand);
+  return list;
+}
+function renderMenu() {
+  const deptCounts = countBy(state.deals, "department");
+  /* Departments accordion: expandable to subcategories, counts real,
+     empty departments/subcategories hidden. */
+  let deptHtml = menuRow(state.department === "all", "department", "all",
+    t().allDeals, state.deals.length);
+  DEPARTMENTS.filter(d => deptCounts[d] > 0).forEach(d => {
+    const expanded = state.expandedDept === d;
+    deptHtml += `<div class="dept-group">
+      <button type="button" class="menu-row dept-row${state.department === d ? " active" : ""}"
+        data-department="${d}" aria-pressed="${state.department === d}"
+        aria-expanded="${expanded}">
+        <span class="menu-row-label">${esc(t().departments[d])}</span>
+        <span class="menu-count">${deptCounts[d]}</span>
+        <span class="dept-chevron${expanded ? " open" : ""}" aria-hidden="true">›</span>
+      </button>`;
+    if (expanded) {
+      const inDept = state.deals.filter(x => x.department === d);
+      const subCounts = countBy(inDept, "subcategory");
+      deptHtml += `<div class="dept-subs">` +
+        menuRow(state.department === d && state.subcategory === "all",
+          "subcategory", "all", t().departments.all, inDept.length, " sub-row") +
+        (SUBCATEGORIES[d] || []).filter(sc => subCounts[sc] > 0)
+          .map(sc => menuRow(state.department === d && state.subcategory === sc,
+            "subcategory", sc, t().subcategories[sc] || sc, subCounts[sc],
+            " sub-row")).join("") +
+        `</div>`;
+    }
+    deptHtml += `</div>`;
+  });
+  $("deptMenu").innerHTML = deptHtml;
+
+  /* Discount % divisions (verified discount_pct only) */
+  const discPool = poolExcept("discount");
+  const bandCount = band => discPool.filter(d => (d.discount_pct || 0) >= band).length;
+  const bands = [[0, t().allDiscounts], [30, t().off30], [50, t().quick.off50],
+    [70, t().off70]];
+  $("discountMenu").innerHTML = bands
+    .filter(([band]) => band === 0 || bandCount(band) > 0)
+    .map(([band, label]) => menuRow(state.minDiscount === band, "discount-band",
+      band, label, band === 0 ? discPool.length : bandCount(band))).join("");
+  $("discountVal").textContent = state.minDiscount + "%";
+  const range = $("discountRange");
+  if (document.activeElement !== range) range.value = state.minDiscount;
+
+  /* Budget */
+  const budgetPool = poolExcept("budget");
+  const budgetCount = q => budgetPool.filter(d =>
+    q === "newToday" ? isNew(d)
+      : eurValue(d) != null && eurValue(d) < (q === "under20" ? 20 : 50)).length;
+  $("budgetMenu").innerHTML = ["under20", "under50", "newToday"]
+    .filter(q => budgetCount(q) > 0)
+    .map(q => menuRow(state.quick === q, "quick", q, t().quick[q],
+      budgetCount(q))).join("");
+
+  /* Popular brands: only brands that actually have deals (within the
+     selected department/subcategory), most deals first. */
+  const brandCounts = countBy(poolExcept("brand"), "brand");
+  const brands = Object.keys(brandCounts)
+    .sort((a, b) => brandCounts[b] - brandCounts[a] || a.localeCompare(b))
+    .slice(0, 16);
+  $("brandMenu").innerHTML =
+    menuRow(state.brand === "all", "brand", "all", t().allBrands, null) +
+    brands.map(b => menuRow(state.brand === b, "brand", b, b,
+      brandCounts[b])).join("");
+
+  $("regionChips").innerHTML = REGIONS.map(r => {
+    const n = r === "all" ? state.deals.length
+      : state.deals.filter(d => (d.region || (d.country === "US" ? "america" : "europe")) === r).length;
+    return `<button type="button" class="chip${state.region === r ? " active" : ""}"
+      data-region="${r}">${esc(t().regions[r])} <span class="chip-count">${n}</span></button>`;
+  }).join("");
+  $("sortChips").innerHTML = MAIN_SORTS.map(so =>
+    `<button type="button" class="chip${state.sort === so ? " active" : ""}"
+      data-sort="${so}">${esc(t().sorts[so])}</button>`).join("");
+  $("giftWhoChips").innerHTML = ["women", "men", "kids", "beauty"]
+    .map(w => chipBtn(state.giftWho === w, "gift-who", w, t().departments[w], null)).join("");
+  $("giftBudgetChips").innerHTML =
+    [[20, "€20"], [50, "€50"], [100, "€100"], ["any", t().anyBudget]]
+    .map(([v, label]) => chipBtn(String(state.giftBudget) === String(v),
+      "gift-budget", v, label, null)).join("");
+  renderGift();
+  const alertSel = $("alertCategory");
+  const prevAlert = alertSel.value || "all";
+  alertSel.innerHTML =
+    `<option value="all">${esc(t().allCategories)}</option>` +
+    DEPARTMENTS.filter(d => deptCounts[d] > 0)
+      .map(d => `<option value="${d}">${esc(t().departments[d])}</option>`).join("");
+  alertSel.value = [...alertSel.options].some(o => o.value === prevAlert)
+    ? prevAlert : "all";
+  renderHeading();
+}
+function renderHeading() {
+  let title = t().allDeals;
+  if (state.department !== "all") {
+    title = t().departments[state.department] || title;
+    if (state.subcategory !== "all")
+      title += " · " + (t().subcategories[state.subcategory] || state.subcategory);
+  }
+  $("browseTitle").textContent = title;
+  const chips = [];
+  if (state.department !== "all")
+    chips.push(["department", title]);
+  if (state.brand !== "all") chips.push(["brand", state.brand]);
+  if (state.minDiscount > 0) chips.push(["discount", state.minDiscount + "%+"]);
+  if (state.quick !== "all") chips.push(["quick", t().quick[state.quick]]);
+  if (state.region !== "all") chips.push(["region", t().regions[state.region]]);
+  if (state.query) chips.push(["query", "“" + state.query + "”"]);
+  const box = $("activeFilters");
+  box.hidden = chips.length === 0;
+  box.innerHTML = chips.map(([key, label]) =>
+    `<button type="button" class="active-chip" data-clear-filter="${key}"
+      aria-label="${esc(t().clearFilters)}: ${esc(label)}">${esc(label)} <span aria-hidden="true">✕</span></button>`).join("") +
+    (chips.length ? `<button type="button" class="active-chip clear-all"
+      data-clear-filter="all">${esc(t().clearFilters)}</button>` : "");
+}
+function clearAllFilters() {
+  state.department = "all"; state.subcategory = "all"; state.brand = "all";
+  state.query = ""; state.region = "all"; state.expandedDept = null;
+  state.minDiscount = 0; state.sort = "discount"; state.quick = "all";
+  state.shown = 24;
+  $("searchInput").value = "";
+  renderMenu(); renderBrowse();
+}
+
+function renderGift() {
+  const box = $("giftResults"), empty = $("giftEmpty");
+  if (!box) return;
+  if (!state.giftWho || !state.giftBudget) {
+    box.hidden = true; empty.hidden = true; return;
+  }
+  const cap = state.giftBudget === "any" ? Infinity : Number(state.giftBudget);
+  const list = state.deals
+    .filter(d => d.department === state.giftWho && d.image &&
+      eurValue(d) != null && eurValue(d) <= cap)
+    .sort((a, b) => (b.discount_pct || 0) - (a.discount_pct || 0) ||
+      (b.published_at || "").localeCompare(a.published_at || ""))
+    .slice(0, 8);
+  box.hidden = list.length === 0;
+  empty.hidden = list.length > 0;
+  box.innerHTML = list.map(d => dealCard(d, true)).join("");
+}
+async function shareText(title, text, url, btn) {
+  const payload = {title, text, url};
+  try {
+    if (navigator.share) { await navigator.share(payload); return; }
+    throw new Error("no web share");
+  } catch (e) {
+    if (e && e.name === "AbortError") return;
+    try {
+      await navigator.clipboard.writeText(text + " " + url);
+    } catch (e2) {
+      const ta = document.createElement("textarea");
+      ta.value = text + " " + url; document.body.appendChild(ta);
+      ta.select(); document.execCommand("copy"); ta.remove();
+    }
+    if (btn) {
+      const old = btn.innerHTML;
+      btn.innerHTML = "✓";
+      btn.title = t().copied;
+      setTimeout(() => { btn.innerHTML = old; }, 2000);
+    }
+  }
+}
+function renderStatic() {
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const v = t()[el.dataset.i18n];
+    if (typeof v === "string") el.textContent = v;
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+    const v = t()[el.dataset.i18nPh];
+    if (typeof v === "string") el.placeholder = v;
+  });
+  if ($("howCards")) $("howCards").innerHTML = t().how.map(([icon, title, text]) =>
+    `<div class="how-card"><div class="how-icon">${icon}</div>
+     <div><h3>${esc(title)}</h3><p>${esc(text)}</p></div></div>`).join("");
+  if ($("trustList")) $("trustList").innerHTML = t().trust.map(item =>
+    `<li><span class="trust-check">✓</span><span>${esc(item)}</span></li>`).join("");
+  $("blogArticles").innerHTML = BLOG.map(a =>
+    `<article class="article"><div class="eyebrow" style="margin-top:0">${esc(a.eyebrow)}</div>
+     <h3>${esc(a.title)}</h3>${a.body.map(p => `<p>${esc(p)}</p>`).join("")}
+     <ul>${a.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul></article>`).join("");
+  document.querySelectorAll(".lang-box").forEach(b =>
+    b.classList.toggle("active", b.dataset.lang === state.lang));
+  $("menuBtn").setAttribute("aria-label", t().menu);
+  $("filterBtn").setAttribute("aria-label", t().filter);
+  $("sideMenu").setAttribute("aria-label", t().menu);
+  $("drawerClose").setAttribute("aria-label", t().close);
+  $("detailClose").setAttribute("aria-label", t().close);
+}
+
+function renderNav() {
+  const current = (location.hash.replace("#/", "") || "browse").split("?")[0];
+  const link = ([view, key, paths], withIcon) =>
+    `<a href="#/${view}" class="${current === view ? "active" : ""}">
+       ${withIcon ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>` : ""}
+       <span>${esc(t()[key])}</span></a>`;
+  $("bottomNav").innerHTML = NAV.map(n => link(n, true)).join("");
+  $("topnav").innerHTML = NAV.map(n => link(n, false)).join("");
+}
+
+/* ---------- outfits: suggestions + builder board ---------- */
+const BOARD_SLOTS = ["top", "bottom", "shoes", "bag", "perfume"];
+function slotLabel(slot) {
+  return {top: t().slotTop, bottom: t().slotBottom, shoes: t().slotShoes,
+    bag: t().slotBag, perfume: t().slotPerfume}[slot];
+}
+function pricedPool(filter) {
+  return state.deals.filter(d => d.price != null && d.image && filter(d))
+    .sort((a, b) => (b.discount_pct || 0) - (a.discount_pct || 0) ||
+      (b.published_at || "").localeCompare(a.published_at || ""));
+}
+function totalsByCurrency(items) {
+  const totals = {};
+  items.forEach(d => {
+    if (d.price != null) totals[d.currency] = (totals[d.currency] || 0) + d.price;
+  });
+  return Object.entries(totals)
+    .map(([cur, sum]) => fmtPrice({price: Math.round(sum * 100) / 100, currency: cur}))
+    .join(" + ");
+}
+/* Suggested outfits: only complete sets of real priced deals,
+   same currency so the total is honest. */
+function suggestedOutfits() {
+  const out = [];
+  const used = new Set();
+  for (const gender of ["women", "men"]) {
+    for (const currency of ["EUR", "GBP", "PLN"]) {
+      const clothing = pricedPool(d => d.department === gender &&
+        d.subcategory === "clothing" && d.currency === currency);
+      const shoes = pricedPool(d => d.department === gender &&
+        d.subcategory === "shoes" && d.currency === currency);
+      const extra = pricedPool(d => d.currency === currency &&
+        ((d.department === gender &&
+          ["bags", "accessories", "perfume", "grooming"].includes(d.subcategory)) ||
+         (gender === "women" && d.department === "beauty" &&
+          d.subcategory === "perfume")));
+      const rounds = Math.min(clothing.length, shoes.length, extra.length, 2);
+      for (let i = 0; i < rounds && out.length < 6; i++) {
+        const items = [clothing[i], shoes[i], extra[i]];
+        if (items.some(d => used.has(d.url))) continue;
+        items.forEach(d => used.add(d.url));
+        out.push({gender, items});
+      }
+    }
+  }
+  return out;
+}
+function renderSuggested() {
+  const list = suggestedOutfits();
+  $("noSuggested").hidden = list.length > 0;
+  $("suggestedOutfits").innerHTML = list.map((o, i) => `
+    <article class="suggested-card">
+      <div class="collage">${o.items.map(d =>
+        `<a href="${esc(d.url)}" target="_blank" rel="noopener nofollow">
+           <img src="${esc(d.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></a>`).join("")}
+      </div>
+      <div class="suggested-body">
+        <span class="deal-badge">${esc(t().departments[o.gender])}</span>
+        <ul>${o.items.map(d => `<li><a href="${esc(d.url)}" target="_blank"
+          rel="noopener nofollow">${esc(dealTitle(d))}</a> — ${esc(fmtPrice(d))}</li>`).join("")}</ul>
+        <div class="deal-price-row"><span class="deal-price">${esc(totalsByCurrency(o.items))}</span>
+          <span class="muted small">${esc(t().outfitTotal)}</span></div>
+        <button type="button" class="btn btn-dark deal-cta" data-use-outfit="${i}">${esc(t().useOutfit)}</button>
+      </div>
+    </article>`).join("");
+  state._suggested = list;
+}
+function boardDeal(slot) {
+  const url = state.board[slot];
+  return url ? state.deals.find(d => d.url === url) || null : null;
+}
+function setBoard(slot, deal) {
+  if (deal) state.board[slot] = deal.url; else delete state.board[slot];
+  store.set("board", state.board);
+  renderBoard();
+}
+function renderBoard() {
+  $("outfitBoard").innerHTML = BOARD_SLOTS.map(slot => {
+    const deal = boardDeal(slot);
+    return `<div class="board-slot slot-${slot}${deal ? " filled" : ""}"
+        data-slot="${slot}" role="button" tabindex="0"
+        aria-label="${esc(slotLabel(slot))}">
+      <span class="board-slot-label">${esc(slotLabel(slot))}</span>
+      ${deal ? `<img src="${esc(deal.image || "")}" alt="" loading="lazy"
+          referrerpolicy="no-referrer" onerror="this.remove()">
+        <span class="board-slot-title">${esc(dealTitle(deal))}</span>
+        <span class="board-slot-price">${esc(fmtPrice(deal))}</span>
+        <button type="button" class="board-remove" data-remove-slot="${slot}"
+          aria-label="Remove">✕</button>`
+      : `<span class="board-slot-empty">＋</span>`}
+    </div>`;
+  }).join("");
+  const items = BOARD_SLOTS.map(boardDeal).filter(Boolean);
+  $("boardTotal").textContent = items.length
+    ? t().boardTotal + ": " + totalsByCurrency(items)
+    : t().tapSlot;
+}
+function pickerPool(slot) {
+  const match = {
+    top: d => d.subcategory === "clothing" && !isBottom(d),
+    bottom: d => d.subcategory === "clothing" && isBottom(d),
+    shoes: d => d.subcategory === "shoes",
+    bag: d => ["bags", "accessories"].includes(d.subcategory),
+    perfume: d => ["perfume", "makeup", "grooming", "skincare"].includes(d.subcategory),
+  }[slot];
+  let pool = pricedPool(d => match(d) &&
+    ["women", "men", "beauty"].includes(d.department));
+  if (!pool.length && slot === "bottom")
+    pool = pricedPool(d => d.subcategory === "clothing");
+  return pool.slice(0, 12);
+}
+function openPicker(slot) {
+  state.pickerSlot = slot;
+  $("slotPickerTitle").textContent = t().pickFor + " " + slotLabel(slot);
+  $("slotPickerList").innerHTML = pickerPool(slot).map(d => `
+    <button type="button" class="picker-item" data-pick="${esc(d.url)}">
+      <img src="${esc(d.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+      <span class="picker-title">${esc(dealTitle(d))}</span>
+      <span class="picker-price">${esc(fmtPrice(d))}</span>
+    </button>`).join("");
+  $("slotPicker").hidden = false;
+}
+function shuffleBoard() {
+  BOARD_SLOTS.forEach(slot => {
+    const pool = pickerPool(slot);
+    if (pool.length) state.board[slot] =
+      pool[Math.floor(Math.random() * Math.min(pool.length, 6))].url;
+  });
+  store.set("board", state.board);
+  renderBoard();
+}
+function renderOutfit() {
+  renderSuggested();
+  renderBoard();
+  renderSavedOutfits();
+}
+function renderSavedOutfits() {
+  const box = $("savedOutfits");
+  if (!state.outfits.length) {
+    box.innerHTML = `<p class="muted">${esc(t().noSavedOutfits)}</p>`; return;
+  }
+  box.innerHTML = state.outfits.map((o, i) => {
+    const items = o.items || [];
+    return `<div class="saved-outfit"><strong>#${i + 1}</strong>
+      <span class="muted"> • ${esc(t().outfitTotal)}: ${esc(totalsByCurrency(items) || "—")}</span>
+      <button type="button" class="mini-btn" data-share-outfit="${i}">${esc(t().share)}</button>
+      <ul>${items.map(d => `<li><a href="${esc(d.url)}" target="_blank" rel="noopener nofollow">${esc(dealTitle(d))}</a>
+        ${d.price != null ? " — " + esc(fmtPrice(d)) : ""}</li>`).join("")}</ul></div>`;
+  }).join("");
+}
+
+/* ---------- saved & alerts ---------- */
+function renderSaved() {
+  const list = state.deals.filter(d => state.saved.has(d.url));
+  $("savedGrid").innerHTML = list.map(dealCard).join("");
+  $("savedEmpty").hidden = list.length > 0;
+}
+function alertMatches(alert) {
+  const q = (alert.keyword || "").toLowerCase();
+  return state.deals.filter(d =>
+    (alert.category === "all" || d.department === alert.category ||
+      d.subcategory === alert.category || d.brand === alert.keyword) &&
+    (!q || (allTitles(d) + " " + (d.excerpt || "") + " " + (d.brand || ""))
+      .toLowerCase().includes(q)));
+}
+function renderAlerts() {
+  const box = $("alertList");
+  if (!state.alerts.length) {
+    box.innerHTML = `<div class="empty-state"><p>${esc(t().noAlerts)}</p></div>`; return;
+  }
+  box.innerHTML = state.alerts.map((a, i) => {
+    const matches = alertMatches(a);
+    return `<div class="alert-item">
+      <div class="alert-item-head"><strong>${esc(a.keyword || t().departments[a.category] || t().subcategories[a.category] || "")}</strong>
+        <span class="alert-match">${esc(t().matchesNow(matches.length))}</span>
+        <button type="button" class="alert-remove" data-remove-alert="${i}" aria-label="Remove alert">✕</button></div>
+      ${matches.length ? `<ul class="alert-deals">${matches.slice(0, 3).map(d =>
+        `<li><a href="${esc(d.url)}" target="_blank" rel="noopener nofollow">${esc(dealTitle(d))}</a>
+         ${d.price != null ? " — " + esc(fmtPrice(d)) : ""}</li>`).join("")}</ul>` : ""}
+    </div>`;
+  }).join("");
+}
+
+/* ---------- language ---------- */
+function applyLanguage(lang) {
+  state.lang = I18N[lang] ? lang : "en";
+  store.set("lang", state.lang);
+  document.documentElement.lang = state.lang;
+  document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+  renderStatic(); renderMenu(); renderNav(); renderBrowse();
+  renderSaved(); renderAlerts(); renderOutfit();
+  if (state.detailUrl) openDealDetail(state.detailUrl);
+}
+
+/* ---------- routing ---------- */
+const VIEWS = ["browse", "outfits", "saved", "alerts", "me", "blog"];
+function route() {
+  let view = (location.hash.replace("#/", "") || "browse").split("?")[0];
+  if (!VIEWS.includes(view)) view = "browse";
+  VIEWS.forEach(v => { $("view-" + v).hidden = v !== view; });
+  renderNav();
+  if (view === "saved") renderSaved();
+  if (view === "alerts") renderAlerts();
+  if (view === "outfits") renderOutfit();
+  window.scrollTo({top: 0});
+}
+
+/* ---------- events ---------- */
+function bindEvents() {
+  $("searchInput").addEventListener("input", e => {
+    state.query = e.target.value.trim(); state.shown = 24;
+    renderHeading(); renderBrowse();
+  });
+  /* side menu (drawer on mobile, persistent sidebar on desktop) */
+  const isDesktop = () => window.matchMedia("(min-width:1024px)").matches;
+  let lastFocus = null;
+  const openDrawer = () => {
+    if (isDesktop()) return;
+    lastFocus = document.activeElement;
+    document.body.classList.add("drawer-open");
+    $("drawerBackdrop").hidden = false;
+    $("menuBtn").setAttribute("aria-expanded", "true");
+    $("filterBtn").setAttribute("aria-expanded", "true");
+    $("drawerClose").focus();
+  };
+  const closeDrawer = () => {
+    document.body.classList.remove("drawer-open");
+    $("drawerBackdrop").hidden = true;
+    $("menuBtn").setAttribute("aria-expanded", "false");
+    $("filterBtn").setAttribute("aria-expanded", "false");
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  };
+  const closeDrawerIfMobile = () => { if (!isDesktop()) closeDrawer(); };
+  const goBrowse = () => {
+    if ((location.hash.replace("#/", "") || "browse") !== "browse")
+      location.hash = "#/browse";
+  };
+  $("menuBtn").addEventListener("click", openDrawer);
+  $("filterBtn").addEventListener("click", openDrawer);
+  $("drawerClose").addEventListener("click", closeDrawer);
+  document.querySelectorAll(".menu-link").forEach(link =>
+    link.addEventListener("click", () => {
+      closeDrawerIfMobile();
+      if (link.dataset.scrollGift)
+        setTimeout(() => $("giftFinder")?.scrollIntoView({behavior: "smooth"}), 80);
+    }));
+  $("drawerBackdrop").addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && state.detailUrl) { closeDealDetail(); return; }
+    if (e.key === "Escape" && document.body.classList.contains("drawer-open"))
+      closeDrawer();
+    if ((e.key === "Enter" || e.key === " ") &&
+        e.target.closest && e.target.closest("[data-open-deal]") &&
+        !e.target.closest("button, a")) {
+      e.preventDefault();
+      openDealDetail(e.target.closest("[data-open-deal]").dataset.openDeal);
+    }
+  });
+  $("detailClose").addEventListener("click", closeDealDetail);
+  $("detailBackdrop").addEventListener("click", e => {
+    if (e.target === $("detailBackdrop")) closeDealDetail();
+  });
+  $("deptMenu").addEventListener("click", e => {
+    const sub = e.target.closest("[data-subcategory]");
+    if (sub) {
+      state.subcategory = sub.dataset.subcategory; state.brand = "all";
+      state.shown = 24; goBrowse(); renderMenu(); renderBrowse();
+      closeDrawerIfMobile(); return;
+    }
+    const btn = e.target.closest("[data-department]"); if (!btn) return;
+    const dept = btn.dataset.department;
+    if (dept === "all") {
+      state.department = "all"; state.subcategory = "all";
+      state.expandedDept = null;
+    } else if (state.department === dept && state.expandedDept === dept) {
+      state.expandedDept = null; /* second tap collapses, keeps filter */
+      renderMenu(); return;
+    } else {
+      state.department = dept; state.subcategory = "all";
+      state.expandedDept = dept;
+    }
+    state.brand = "all"; state.shown = 24;
+    goBrowse(); renderMenu(); renderBrowse();
+    if (dept === "all") closeDrawerIfMobile();
+  });
+  $("discountMenu").addEventListener("click", e => {
+    const btn = e.target.closest("[data-discount-band]"); if (!btn) return;
+    state.minDiscount = Number(btn.dataset.discountBand); state.shown = 24;
+    goBrowse(); renderMenu(); renderBrowse();
+  });
+  $("discountRange").addEventListener("input", e => {
+    state.minDiscount = Number(e.target.value); state.shown = 24;
+    goBrowse(); renderMenu(); renderBrowse();
+  });
+  $("budgetMenu").addEventListener("click", e => {
+    const btn = e.target.closest("[data-quick]"); if (!btn) return;
+    state.quick = state.quick === btn.dataset.quick ? "all" : btn.dataset.quick;
+    state.shown = 24; goBrowse(); renderMenu(); renderBrowse();
+  });
+  $("brandMenu").addEventListener("click", e => {
+    const btn = e.target.closest("[data-brand]"); if (!btn) return;
+    state.brand = state.brand === btn.dataset.brand ? "all" : btn.dataset.brand;
+    state.shown = 24; goBrowse(); renderMenu(); renderBrowse();
+    closeDrawerIfMobile();
+  });
+  $("regionChips").addEventListener("click", e => {
+    const btn = e.target.closest("[data-region]"); if (!btn) return;
+    state.region = btn.dataset.region; state.shown = 24;
+    goBrowse(); renderMenu(); renderBrowse();
+  });
+  $("sortChips").addEventListener("click", e => {
+    const btn = e.target.closest("[data-sort]"); if (!btn) return;
+    state.sort = btn.dataset.sort; state.shown = 24;
+    goBrowse(); renderMenu(); renderBrowse();
+  });
+  $("showResultsBtn").addEventListener("click", () => {
+    goBrowse(); closeDrawerIfMobile(); renderBrowse();
+  });
+  $("drawerClearBtn").addEventListener("click", clearAllFilters);
+  $("activeFilters").addEventListener("click", e => {
+    const btn = e.target.closest("[data-clear-filter]"); if (!btn) return;
+    const key = btn.dataset.clearFilter;
+    if (key === "all") { clearAllFilters(); return; }
+    if (key === "department") {
+      state.department = "all"; state.subcategory = "all";
+      state.expandedDept = null;
+    }
+    if (key === "brand") state.brand = "all";
+    if (key === "discount") state.minDiscount = 0;
+    if (key === "quick") state.quick = "all";
+    if (key === "region") state.region = "all";
+    if (key === "query") { state.query = ""; $("searchInput").value = ""; }
+    state.shown = 24; renderMenu(); renderBrowse();
+  });
+  $("loadMoreBtn").addEventListener("click", () => { state.shown += 24; renderBrowse(); });
+  $("giftWhoChips").addEventListener("click", e => {
+    const btn = e.target.closest("[data-gift-who]"); if (!btn) return;
+    state.giftWho = btn.dataset.giftWho; renderMenu();
+  });
+  $("giftBudgetChips").addEventListener("click", e => {
+    const btn = e.target.closest("[data-gift-budget]"); if (!btn) return;
+    state.giftBudget = btn.dataset.giftBudget; renderMenu();
+  });
+  $("clearFiltersBtn").addEventListener("click", clearAllFilters);
+  document.addEventListener("click", e => {
+    const heart = e.target.closest("[data-save]");
+    if (heart) {
+      const url = heart.dataset.save;
+      state.saved.has(url) ? state.saved.delete(url) : state.saved.add(url);
+      store.set("saved", [...state.saved]);
+      renderBrowse(); renderSaved(); renderOutfit();
+      if (state.detailUrl) openDealDetail(state.detailUrl);
+      return;
+    }
+    const shareBtn = e.target.closest("[data-share]");
+    if (shareBtn) {
+      const deal = state.deals.find(d => d.url === shareBtn.dataset.share);
+      if (deal) shareText("SaleRadar",
+        dealTitle(deal) + (deal.price != null ? " — " + fmtPrice(deal) : "") +
+        " · SaleRadar", deal.url, shareBtn);
+      return;
+    }
+    const addBtn = e.target.closest("[data-add-outfit]");
+    if (addBtn) {
+      const deal = state.deals.find(d => d.url === addBtn.dataset.addOutfit);
+      if (deal) {
+        let slot = outfitSlotFor(deal);
+        if (slot === "top" && boardDeal("top") && !boardDeal("bottom"))
+          slot = "bottom";
+        if (slot) setBoard(slot, deal);
+        closeDealDetail();
+        location.hash = "#/outfits";
+      }
+      return;
+    }
+    const useBtn = e.target.closest("[data-use-outfit]");
+    if (useBtn) {
+      const outfit = (state._suggested || [])[Number(useBtn.dataset.useOutfit)];
+      if (outfit) {
+        state.board = {};
+        outfit.items.forEach(d => {
+          const slot = outfitSlotFor(d);
+          if (slot && !state.board[slot]) state.board[slot] = d.url;
+        });
+        store.set("board", state.board); renderBoard();
+        $("outfitBoard").scrollIntoView({behavior: "smooth", block: "center"});
+      }
+      return;
+    }
+    const shareOutfit = e.target.closest("[data-share-outfit]");
+    if (shareOutfit) {
+      const outfit = state.outfits[Number(shareOutfit.dataset.shareOutfit)];
+      if (outfit) shareText("SaleRadar",
+        outfit.items.map(d => dealTitle(d)).join(" + ") +
+        " — " + totalsByCurrency(outfit.items) + " · SaleRadar",
+        location.href.split("#")[0] + "#/outfits", shareOutfit);
+      return;
+    }
+    const removeSlot = e.target.closest("[data-remove-slot]");
+    if (removeSlot) { setBoard(removeSlot.dataset.removeSlot, null); return; }
+    const pick = e.target.closest("[data-pick]");
+    if (pick && state.pickerSlot) {
+      const deal = state.deals.find(d => d.url === pick.dataset.pick);
+      if (deal) setBoard(state.pickerSlot, deal);
+      $("slotPicker").hidden = true; state.pickerSlot = null;
+      return;
+    }
+    const slotEl = e.target.closest("[data-slot]");
+    if (slotEl) { openPicker(slotEl.dataset.slot); return; }
+    const remove = e.target.closest("[data-remove-alert]");
+    if (remove) {
+      state.alerts.splice(Number(remove.dataset.removeAlert), 1);
+      store.set("alerts", state.alerts); renderAlerts();
+      return;
+    }
+    const opener = e.target.closest("[data-open-deal]");
+    if (opener && !e.target.closest("button, a"))
+      openDealDetail(opener.dataset.openDeal);
+  });
+  /* outfits */
+  $("shuffleOutfitBtn").addEventListener("click", shuffleBoard);
+  $("clearBoardBtn").addEventListener("click", () => {
+    state.board = {}; store.set("board", state.board);
+    $("slotPicker").hidden = true; renderBoard();
+  });
+  $("slotPickerClose").addEventListener("click", () => {
+    $("slotPicker").hidden = true; state.pickerSlot = null;
+  });
+  $("saveOutfitBtn").addEventListener("click", () => {
+    const items = BOARD_SLOTS.map(boardDeal).filter(Boolean)
+      .map(d => ({title: d.title, title_en: d.title_en, title_ar: d.title_ar,
+        title_sv: d.title_sv, url: d.url, price: d.price, currency: d.currency}));
+    if (!items.length) return;
+    state.outfits.unshift({items, saved_at: new Date().toISOString()});
+    store.set("outfits", state.outfits); renderSavedOutfits();
+  });
+  /* alerts */
+  $("alertForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const keyword = $("alertKeyword").value.trim();
+    const category = $("alertCategory").value;
+    if (!keyword && category === "all") return;
+    state.alerts.unshift({keyword, category});
+    store.set("alerts", state.alerts);
+    $("alertKeyword").value = ""; renderAlerts();
+  });
+  /* me */
+  document.querySelectorAll(".lang-box").forEach(b =>
+    b.addEventListener("click", () => applyLanguage(b.dataset.lang)));
+  const profile = store.get("profile", {});
+  $("profileName").value = profile.name || "";
+  $("profileEmail").value = profile.email || "";
+  $("saveProfileBtn").addEventListener("click", () => {
+    store.set("profile", {name: $("profileName").value.trim(),
+      email: $("profileEmail").value.trim()});
+    $("profileSaved").hidden = false;
+    setTimeout(() => { $("profileSaved").hidden = true; }, 2500);
+  });
+  window.addEventListener("hashchange", route);
+  window.addEventListener("online", renderBrowse);
+  window.addEventListener("offline", renderBrowse);
+}
+
+/* ---------- PWA install ---------- */
+let deferredInstall = null;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault(); deferredInstall = e;
+  const btn = $("installBtn"); if (btn) btn.hidden = false;
+});
+window.addEventListener("appinstalled", () => {
+  deferredInstall = null;
+  if ($("installBtn")) $("installBtn").hidden = true;
+  if ($("installDone")) $("installDone").hidden = false;
+});
+function bindInstall() {
+  if (window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone) {
+    $("installDone").hidden = false; $("installIos").hidden = true;
+  }
+  $("installBtn").addEventListener("click", async () => {
+    if (!deferredInstall) return;
+    deferredInstall.prompt();
+    await deferredInstall.userChoice.catch(() => null);
+    deferredInstall = null; $("installBtn").hidden = true;
+  });
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+}
+
+/* ---------- data ---------- */
+async function loadData() {
+  let payload = null, curation = {hidden: [], featured: []};
+  if (window.__DEALS__) {           /* single-file preview */
+    payload = window.__DEALS__;
+  } else {
+    const [dealsRes, curRes] = await Promise.allSettled([
+      fetch("data/deals.json", {cache: "no-cache"}),
+      fetch("data/curation.json", {cache: "no-cache"}),
+    ]);
+    if (dealsRes.status === "fulfilled" && dealsRes.value.ok)
+      payload = await dealsRes.value.json();
+    if (curRes.status === "fulfilled" && curRes.value.ok)
+      curation = await curRes.value.json().catch(() => curation);
+  }
+  if (!payload || !Array.isArray(payload.deals)) {
+    $("dealGrid").innerHTML = "";
+    $("emptyState").hidden = false;
+    $("emptyState").querySelector("p").textContent = t().loadError;
+    return;
+  }
+  const hidden = new Set([...(curation.hidden || [])]);
+  const featured = new Set([...(curation.featured || [])]);
+  state.deals = payload.deals
+    .filter(d => !hidden.has(d.id) && !hidden.has(d.url))
+    .map(d => ({...d, featured: featured.has(d.id) || featured.has(d.url)}));
+  state.generatedAt = payload.generated_at || null;
+  state.countries = new Set(state.deals.map(d => d.country)).size;
+  renderMenu(); renderBrowse(); renderSaved(); renderAlerts();
+  renderOutfit();
+}
+
+/* ---------- init ---------- */
+document.addEventListener("DOMContentLoaded", () => {
+  bindEvents(); bindInstall();
+  applyLanguage(state.lang);
+  route();
+  loadData();
+});

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SaleRadar — Strongest deals: fashion, beauty, sports &amp; travel shopping</title>
+<meta name="description" content="Honest deals from Europe and selected US offers, refreshed every hour. Women, men, kids, beauty, sports and travel shopping — no fake sales, no expired offers.">
+<link rel="canonical" href="https://saleradar.github.io/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SaleRadar">
+<meta property="og:title" content="SaleRadar — Strongest deals: fashion, beauty, sports &amp; travel shopping">
+<meta property="og:description" content="Honest deals from Europe and selected US offers, refreshed every hour. Women, men, kids, beauty, sports and travel shopping.">
+<meta property="og:url" content="https://saleradar.github.io/">
+<meta property="og:image" content="https://saleradar.github.io/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SaleRadar — Strongest deals">
+<meta name="twitter:description" content="Honest fashion, beauty, sports and travel-shopping deals from Europe and selected US offers, refreshed every hour.">
+<meta name="twitter:image" content="https://saleradar.github.io/icons/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"SaleRadar","url":"https://saleradar.github.io/","inLanguage":["en","ar","sv"]}</script>
+<meta name="theme-color" content="#FFFDF9">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="SaleRadar">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menu"
+      aria-haspopup="dialog" aria-controls="sideMenu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+    <a class="logo" href="#/browse" aria-label="SaleRadar home">Sale<span>Radar</span></a>
+    <nav class="topnav" id="topnav" aria-label="Primary"></nav>
+    <button class="icon-btn" id="filterBtn" type="button" aria-label="Filters" aria-haspopup="dialog" aria-controls="sideMenu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.2" fill="var(--card)"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2.2" fill="var(--card)"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="7" cy="17" r="2.2" fill="var(--card)"/></svg>
+    </button>
+  </div>
+</header>
+
+
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<div class="layout">
+<aside class="side-menu" id="sideMenu" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="side-menu-head">
+    <span class="logo small-logo">Sale<span>Radar</span></span>
+    <button class="icon-btn small-btn" id="drawerClose" type="button" aria-label="Close">✕</button>
+  </div>
+  <nav class="side-menu-body" aria-label="Departments and filters">
+    <h4 class="menu-title" data-i18n="departmentsTitle">Departments</h4>
+    <div id="deptMenu"></div>
+
+    <h4 class="menu-title" data-i18n="discountTitle">Discount</h4>
+    <div id="discountMenu"></div>
+    <div class="menu-slider">
+      <span data-i18n="minDiscount">Minimum discount</span>
+      <span class="slider-val" id="discountVal">0%</span>
+    </div>
+    <input type="range" id="discountRange" min="0" max="80" step="5" value="0"
+      aria-label="Minimum discount">
+
+    <h4 class="menu-title" data-i18n="budgetTitle">Budget</h4>
+    <div id="budgetMenu"></div>
+
+    <h4 class="menu-title" data-i18n="popularBrands">Popular brands</h4>
+    <div id="brandMenu"></div>
+
+    <h4 class="menu-title" data-i18n="region">Region</h4>
+    <div class="chips wrap" id="regionChips"></div>
+
+    <h4 class="menu-title" data-i18n="sortBy">Sort by</h4>
+    <div class="chips wrap" id="sortChips"></div>
+
+    <h4 class="menu-title" data-i18n="discoverTitle">Discover</h4>
+    <a class="menu-row menu-link" href="#/outfits"><span class="menu-row-label" data-i18n="outfits">Outfits</span><span class="dept-chevron">›</span></a>
+    <a class="menu-row menu-link" href="#/outfits" data-scroll-gift="1"><span class="menu-row-label" data-i18n="giftTitle">Find a gift in two taps</span><span class="dept-chevron">›</span></a>
+    <a class="menu-row menu-link" href="#/blog"><span class="menu-row-label" data-i18n="blog">Blog</span><span class="dept-chevron">›</span></a>
+
+    <h4 class="menu-title" data-i18n="company">COMPANY</h4>
+    <a class="menu-row menu-link" href="about.html"><span class="menu-row-label" data-i18n="about">About</span></a>
+    <a class="menu-row menu-link" href="contact.html"><span class="menu-row-label" data-i18n="contact">Contact</span></a>
+    <a class="menu-row menu-link" href="privacy.html"><span class="menu-row-label" data-i18n="privacy">Privacy</span></a>
+    <a class="menu-row menu-link" href="terms.html"><span class="menu-row-label" data-i18n="terms">Terms</span></a>
+    <a class="menu-row menu-link" href="disclosure.html"><span class="menu-row-label" data-i18n="disclosure">Disclosure</span></a>
+
+    <button class="btn btn-dark btn-block" id="showResultsBtn" type="button" data-i18n="showResults">Show results</button>
+    <button class="btn btn-outline btn-block menu-clear" id="drawerClearBtn" type="button" data-i18n="clearFilters">Clear filters</button>
+  </nav>
+</aside>
+
+<main class="page" id="app">
+
+  <!-- ============ BROWSE ============ -->
+  <section class="view" id="view-browse">
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+      <input id="searchInput" type="search" autocomplete="off" data-i18n-ph="searchPh" placeholder="Search brands, products…">
+    </div>
+
+
+
+
+    <section class="featured-wrap" id="topDealsSection" hidden>
+      <div id="featuredDeal"></div>
+    </section>
+
+
+
+    <div class="section-head">
+      <h2 id="browseTitle">All deals</h2>
+      <span class="result-count" id="resultCount"></span>
+    </div>
+    <div class="active-filters" id="activeFilters" hidden></div>
+
+    <div class="deal-grid" id="dealGrid" aria-live="polite"></div>
+    <div class="empty-state" id="emptyState" hidden>
+      <p data-i18n="emptyDeals">No deals match your filters yet. Try another category or region.</p>
+      <button class="btn btn-dark" id="clearFiltersBtn" type="button" data-i18n="clearFilters">Clear filters</button>
+    </div>
+    <div class="load-more-wrap">
+      <button class="btn btn-outline" id="loadMoreBtn" type="button" data-i18n="loadMore" hidden>Show more deals</button>
+    </div>
+
+    <section class="top-deals" id="forYouSection" hidden>
+      <div class="section-head"><h2 data-i18n="forYou">For you</h2></div>
+      <div class="top-strip" id="forYouStrip"></div>
+    </section>
+
+
+
+
+
+
+  </section>
+
+  <!-- ============ OUTFITS ============ -->
+  <section class="view" id="view-outfits" hidden>
+    <div class="eyebrow" data-i18n="outfitsEyebrow">OUTFITS</div>
+    <h2 class="serif-h" data-i18n="outfitsTitle">Build a full outfit</h2>
+    <p class="muted" data-i18n="outfitsText">We combine real discounted clothing, shoes and a bag from today's deals. Shuffle until you like the combo, then save it.</p>
+
+    <h3 class="serif-h small" data-i18n="suggestedOutfits">Suggested outfits</h3>
+    <div class="suggested-grid" id="suggestedOutfits"></div>
+    <p class="muted" id="noSuggested" hidden data-i18n="noSuggested">Not enough priced clothing, shoes and accessories right now to build a full outfit — check back after the next hourly update.</p>
+
+    <h3 class="serif-h small" data-i18n="outfitBoard">Your outfit board</h3>
+    <div class="outfit-board" id="outfitBoard"></div>
+    <div class="slot-picker" id="slotPicker" hidden>
+      <div class="slot-picker-head">
+        <strong id="slotPickerTitle"></strong>
+        <button type="button" class="icon-btn small-btn" id="slotPickerClose" aria-label="Close">✕</button>
+      </div>
+      <div class="slot-picker-list" id="slotPickerList"></div>
+    </div>
+    <p class="board-total" id="boardTotal"></p>
+    <div class="outfit-actions">
+      <button class="btn btn-dark" id="shuffleOutfitBtn" type="button" data-i18n="shuffle">↻ Shuffle outfit</button>
+      <button class="btn btn-outline" id="clearBoardBtn" type="button" data-i18n="clearBoard">Clear board</button>
+      <button class="btn btn-outline" id="saveOutfitBtn" type="button" data-i18n="saveOutfit">Save outfit</button>
+    </div>
+<section class="gift-card" id="giftFinder">
+      <div class="eyebrow" style="margin-top:0" data-i18n="giftEyebrow">GIFT FINDER</div>
+      <h2 class="serif-h small" data-i18n="giftTitle">Find a gift in two taps</h2>
+      <p class="gift-q" data-i18n="giftWho">Who is it for?</p>
+      <div class="chips" id="giftWhoChips"></div>
+      <p class="gift-q" data-i18n="giftBudget">Budget?</p>
+      <div class="chips" id="giftBudgetChips"></div>
+      <div class="top-strip" id="giftResults" hidden></div>
+      <p class="muted small" id="giftEmpty" hidden data-i18n="giftEmpty">No matching gifts right now — try a bigger budget.</p>
+    </section>
+    <h3 class="serif-h small" data-i18n="savedOutfits">Saved outfits</h3>
+    <div id="savedOutfits"></div>
+  </section>
+
+  <!-- ============ SAVED ============ -->
+  <section class="view" id="view-saved" hidden>
+    <div class="eyebrow" data-i18n="savedEyebrow">SAVED</div>
+    <h2 class="serif-h" data-i18n="savedTitle">Deals you love</h2>
+    <div class="deal-grid" id="savedGrid"></div>
+    <div class="empty-state" id="savedEmpty" hidden>
+      <p data-i18n="savedEmpty">Nothing saved yet. Tap the heart on any deal and it will wait for you here.</p>
+    </div>
+  </section>
+
+  <!-- ============ ALERTS ============ -->
+  <section class="view" id="view-alerts" hidden>
+    <div class="eyebrow" data-i18n="alertsEyebrow">ALERTS</div>
+    <h2 class="serif-h" data-i18n="alertsTitle">Price-drop alerts</h2>
+    <p class="muted" data-i18n="alertsText">Create an alert for a brand or keyword. For now alerts live on this device and show matching deals instantly — email and push alerts are coming later.</p>
+    <form class="alert-form" id="alertForm">
+      <input id="alertKeyword" type="text" autocomplete="off" data-i18n-ph="alertPh" placeholder="e.g. Nike, Sephora, perfume…">
+      <select id="alertCategory" aria-label="Category"></select>
+      <button class="btn btn-dark" type="submit" data-i18n="addAlert">Add alert</button>
+    </form>
+    <div id="alertList"></div>
+  </section>
+
+  <!-- ============ ME ============ -->
+  <section class="view" id="view-me" hidden>
+    <div class="eyebrow" data-i18n="meEyebrow">ACCOUNT</div>
+    <h2 class="serif-h" data-i18n="meTitle">Profile</h2>
+
+    <div class="card profile-card">
+      <label><span data-i18n="yourName">Your name</span>
+        <input id="profileName" type="text" autocomplete="name" placeholder="—">
+      </label>
+      <label><span data-i18n="yourEmail">Email</span>
+        <input id="profileEmail" type="email" autocomplete="email" placeholder="you@example.com">
+      </label>
+      <p class="muted small" data-i18n="profileNote">No account needed: this is stored only on your device and never sent anywhere.</p>
+      <button class="btn btn-dark" id="saveProfileBtn" type="button" data-i18n="saveProfile">Save on this device</button>
+      <span class="saved-note" id="profileSaved" hidden data-i18n="savedTick">Saved ✓</span>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title" data-i18n="language">Language</h3>
+      <div class="lang-row" id="langRow">
+        <button type="button" class="lang-box" data-lang="en"><span class="flag">🇪🇺</span><span>English</span></button>
+        <button type="button" class="lang-box" data-lang="ar"><span class="flag">🇦🇪</span><span>العربية</span></button>
+        <button type="button" class="lang-box" data-lang="sv"><span class="flag">🇸🇪</span><span>Svenska</span></button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title" data-i18n="installTitle">Install the app</h3>
+      <p class="muted" data-i18n="installText">Add SaleRadar to your home screen for one-tap access, just like a native app.</p>
+      <button class="btn btn-dark" id="installBtn" type="button" data-i18n="installBtn" hidden>Install SaleRadar</button>
+      <p class="muted small" id="installIos" data-i18n="installIos">On iPhone: open this site in Safari, tap Share, then “Add to Home Screen”. On Android: tap the browser menu, then “Install app”.</p>
+      <p class="muted small" id="installDone" hidden data-i18n="installDone">SaleRadar is installed on this device ✓</p>
+    </div>
+
+    <div class="card link-card">
+      <a href="about.html" data-i18n="aboutApp">About the app</a>
+      <a href="contact.html" data-i18n="contactUs">Contact us</a>
+      <a href="admin.html" data-i18n="adminPanel">Admin panel (owner)</a>
+    </div>
+  </section>
+
+  <!-- ============ BLOG ============ -->
+  <section class="view" id="view-blog" hidden>
+    <div class="eyebrow" data-i18n="blogEyebrow2">FROM THE BLOG</div>
+    <h2 class="serif-h" data-i18n="blogTitle2">Guides, tips &amp; sale calendars</h2>
+    <div id="blogArticles"></div>
+  </section>
+
+</main>
+</div>
+
+<footer class="footer"><p class="footer-small">© 2026 SaleRadar. Prices and availability may change. SaleRadar may earn a commission on qualifying purchases.</p></footer>
+
+<div class="detail-backdrop" id="detailBackdrop" hidden>
+  <div class="detail-sheet" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <button class="icon-btn small-btn detail-close" id="detailClose" type="button" aria-label="Close">✕</button>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<nav class="bottom-nav" id="bottomNav" aria-label="Primary"></nav>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
