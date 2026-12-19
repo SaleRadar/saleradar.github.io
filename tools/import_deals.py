@@ -1161,10 +1161,10 @@ def parse_date(raw):
         return None
     try:
         dt = parsedate_to_datetime(raw)
-    except (TypeError, ValueError):
+    except Exception:
         try:
             dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
-        except ValueError:
+        except Exception:
             return None
     if dt is None:
         return None
@@ -1370,8 +1370,8 @@ def import_source(source):
         try:
             found = parse_feed(fetch_feed(url), source)
             return found, f"{url}: {len(found)} classified"
-        except (urllib.error.URLError, ET.ParseError, TimeoutError, OSError) as exc:
-            return [], f"{url}: FAILED {exc}"
+        except Exception as exc:  # one bad feed never breaks the import
+            return [], f"{url}: FAILED {type(exc).__name__}: {exc}"
     deals, notes = [], []
     with ThreadPoolExecutor(max_workers=6) as pool:
         for found, note in pool.map(one, source["urls"]):
@@ -1443,7 +1443,9 @@ def mymemory_translate(text, src, tgt):
     try:
         with urllib.request.urlopen(request, timeout=20) as response:
             payload = json.loads(response.read().decode("utf-8", "replace"))
-    except (urllib.error.URLError, TimeoutError, OSError, ValueError):
+    except Exception:
+        return None
+    if not isinstance(payload, dict):
         return None
     if payload.get("quotaFinished"):
         raise TranslationQuota()
@@ -1513,6 +1515,8 @@ def apply_translations(deals, dry_run=False):
                     deal["title"], deal.get("source_lang", "en"), tgt)
             except TranslationQuota:
                 return deal, tgt, "QUOTA"
+            except Exception:
+                return deal, tgt, None
 
         with ThreadPoolExecutor(max_workers=4) as pool:
             for deal, tgt, result in pool.map(work, jobs):
