@@ -74,7 +74,8 @@ const I18N = {
     installDone:"SaleRadar is installed on this device ✓",
     aboutApp:"About the app", contactUs:"Contact us", adminPanel:"Admin panel (owner)",
     footerText:"Curated deals from trusted EU and global retailers — fashion, beauty, sports and travel shopping.",
-    discoverTitle:"Discover", company:"COMPANY", about:"About", blog:"Blog", privacy:"Privacy",
+    discoverTitle:"Discover", partnerStores:"Partner stores",
+    partnerNote:"SaleRadar may earn a commission when you buy through these links — at no extra cost to you.", company:"COMPANY", about:"About", blog:"Blog", privacy:"Privacy",
     contact:"Contact", disclosure:"Disclosure", terms:"Terms", faq:"FAQ",
     timeAgo:mins=>mins<60?mins+" min ago":mins<1440?Math.round(mins/60)+" h ago":Math.round(mins/1440)+" d ago",
     approx:"approx.", approxNote:"Converted price is approximate (ECB reference rates, 18 Dec 2026). The original price above is what the source states.", sourceNote:"“View deal” opens the original deal post, where you continue to the store. Always confirm the final price there.",
@@ -152,7 +153,8 @@ const I18N = {
     installDone:"SaleRadar مثبّت على هذا الجهاز ✓",
     aboutApp:"عن التطبيق", contactUs:"تواصل معانا", adminPanel:"لوحة الإدارة (المالك)",
     footerText:"صفقات مختارة من متاجر موثوقة في أوروبا والعالم — أزياء وجمال ورياضة ومستلزمات سفر.",
-    discoverTitle:"اكتشف", company:"الشركة", about:"من نحن", blog:"المدونة", privacy:"الخصوصية",
+    discoverTitle:"اكتشف", partnerStores:"متاجر شريكة",
+    partnerNote:"قد يحصل SaleRadar على عمولة عند الشراء عبر هذه الروابط — دون أي تكلفة إضافية عليك.", company:"الشركة", about:"من نحن", blog:"المدونة", privacy:"الخصوصية",
     contact:"اتصل بنا", disclosure:"الإفصاح", terms:"الشروط", faq:"الأسئلة الشائعة",
     timeAgo:mins=>mins<60?"قبل "+mins+" دقيقة":mins<1440?"قبل "+Math.round(mins/60)+" ساعة":"قبل "+Math.round(mins/1440)+" يوم",
     approx:"تقريبي", approxNote:"السعر المحوّل تقريبي (أسعار البنك المركزي الأوروبي المرجعية، 18 ديسمبر 2026). السعر الأصلي أعلاه هو ما ذكره المصدر.", sourceNote:"زر «عرض الصفقة» يفتح منشور الصفقة الأصلي، ومن هناك تكمل إلى المتجر. تأكد دائماً من السعر النهائي هناك.",
@@ -230,7 +232,8 @@ const I18N = {
     installDone:"SaleRadar är installerad på den här enheten ✓",
     aboutApp:"Om appen", contactUs:"Kontakta oss", adminPanel:"Adminpanel (ägare)",
     footerText:"Utvalda fynd från betrodda återförsäljare i EU och världen — mode, skönhet, sport och reseshopping.",
-    discoverTitle:"Upptäck", company:"FÖRETAG", about:"Om oss", blog:"Blogg", privacy:"Integritet",
+    discoverTitle:"Upptäck", partnerStores:"Partnerbutiker",
+    partnerNote:"SaleRadar kan få provision när du handlar via dessa länkar — utan extra kostnad för dig.", company:"FÖRETAG", about:"Om oss", blog:"Blogg", privacy:"Integritet",
     contact:"Kontakt", disclosure:"Upplysning", terms:"Villkor", faq:"Vanliga frågor",
     timeAgo:mins=>mins<60?mins+" min sedan":mins<1440?Math.round(mins/60)+" tim sedan":Math.round(mins/1440)+" d sedan",
     approx:"ca", approxNote:"Det omräknade priset är ungefärligt (ECB:s referenskurser, 18 dec 2026). Originalpriset ovan är det källan anger.", sourceNote:"”Visa fynd” öppnar det ursprungliga fyndinlägget, där du går vidare till butiken. Bekräfta alltid slutpriset där.",
@@ -268,7 +271,7 @@ const store = {
 };
 const state = {
   lang: store.get("lang", "en"),
-  deals: [], generatedAt: null, countries: 0,
+  deals: [], generatedAt: null, countries: 0, affiliates: [],
   department: "all", subcategory: "all", brand: "all",
   query: "", region: "all", minDiscount: 0, sort: "discount",
   page: 1,
@@ -748,7 +751,24 @@ function poolExcept(except) {
     list = list.filter(d => d.brand === state.brand);
   return list;
 }
+/* Partner stores (data/affiliates.json): side menu only, affiliate
+   links open in a new tab. Add a store by editing that JSON only. */
+function renderPartnerStores() {
+  const wrap = $("partnerStores"), list = $("partnerStoreList");
+  if (!wrap || !list) return;
+  const stores = (state.affiliates || []).filter(x => x && x.name && x.url);
+  wrap.hidden = !stores.length;
+  list.innerHTML = stores.map(x => {
+    const tag = (x.tagline && (x.tagline[state.lang] || x.tagline.en)) || "";
+    return `<a class="menu-row menu-link partner-row" href="${esc(x.url)}"
+      target="_blank" rel="sponsored nofollow noopener">
+      <span class="menu-row-label"><span class="partner-name">${esc(x.name)}</span>
+      ${tag ? `<span class="partner-tag">${esc(tag)}</span>` : ""}</span>
+      <span class="dept-chevron" aria-hidden="true">↗</span></a>`;
+  }).join("");
+}
 function renderMenu() {
+  renderPartnerStores();
   const deptCounts = countBy(state.deals, "department");
   /* Departments accordion: expandable to subcategories, counts real,
      empty departments/subcategories hidden. */
@@ -1485,10 +1505,15 @@ async function loadData() {
   if (window.__DEALS__) {           /* single-file preview */
     payload = window.__DEALS__;
   } else {
-    const [dealsRes, curRes] = await Promise.allSettled([
+    const [dealsRes, curRes, affRes] = await Promise.allSettled([
       fetch("data/deals.json", {cache: "no-cache"}),
       fetch("data/curation.json", {cache: "no-cache"}),
+      fetch("data/affiliates.json", {cache: "no-cache"}),
     ]);
+    if (affRes.status === "fulfilled" && affRes.value.ok) {
+      const aff = await affRes.value.json().catch(() => null);
+      if (aff && Array.isArray(aff.stores)) state.affiliates = aff.stores;
+    }
     if (dealsRes.status === "fulfilled" && dealsRes.value.ok)
       payload = await dealsRes.value.json();
     if (curRes.status === "fulfilled" && curRes.value.ok)

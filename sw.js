@@ -31,7 +31,8 @@ self.addEventListener("fetch", event => {
 
   /* Deals data: fresh first, cached copy when offline. */
   if (url.pathname.endsWith("/data/deals.json") ||
-      url.pathname.endsWith("/data/curation.json")) {
+      url.pathname.endsWith("/data/curation.json") ||
+      url.pathname.endsWith("/data/affiliates.json")) {
     event.respondWith(
       fetch(event.request)
         .then(res => {

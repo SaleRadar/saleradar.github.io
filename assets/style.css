@@ -538,3 +538,9 @@ html[dir="rtl"] .back-btn svg{transform:scaleX(-1)}
 .page-btn-wide{padding:0 16px}
 .page-ellipsis{color:var(--muted);padding:0 2px}
 .page-label{flex-basis:100%;text-align:center;color:var(--muted);font-size:.88rem}
+
+/* Partner stores (side menu only) */
+.partner-row{align-items:center}
+.partner-name{display:block;font-weight:700}
+.partner-tag{display:block;color:var(--muted);font-size:.82rem;line-height:1.4;margin-top:1px}
+.partner-note{color:var(--muted);font-size:.76rem;line-height:1.5;margin:6px 2px 0}
