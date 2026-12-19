@@ -13,16 +13,16 @@ const I18N = {
     emptyDeals:"No deals match your filters yet. Try another category or region.",
     clearFilters:"Clear filters", loadMore:"Show more deals", prevPage:"Previous", nextPage:"Next", pageOf:(x,y)=>"Page "+x+" of "+y, back:"Back",
     welcomeEyebrow:"WELCOME TO SALERADAR", welcomeTitle:"Honest deals. No noise.",
-    welcomeText:"Discounts from deal communities across Europe plus selected US offers, refreshed every hour. Prices exactly as the source states them, expired finds removed, affiliate links disclosed.",
+    welcomeText:"Discounts from deal communities across Europe plus selected US offers, refreshed every hour. Prices shown in euros with the original currency beside them, expired finds removed, affiliate links disclosed.",
     howEyebrow:"HOW IT WORKS", howTitle:"From scroll to saved in three taps",
     how:[
       ["🏷️","Browse curated deals","Fresh finds in every department, updated hourly."],
-      ["🌐","Compare across regions","See where each deal ships from; compare EUR, GBP, PLN and USD."],
+      ["🌐","Compare across regions","See where each deal ships from; every price shown in euros."],
       ["♥","Save what you love","Tap the heart to keep deals on this device — no account."],
       ["🛡️","Shop with confidence","You check out with the retailer. Their price is what you pay."]],
     stats:(deals,countries)=>[[String(deals),"Live deals right now"],[String(countries),"Countries covered"],["Hourly","Automatic refresh"],["100%","Free to use"]],
     trustEyebrow:"WHY TRUST US", trustTitle:"Built for smart shoppers",
-    trust:["Prices shown exactly as the source states them — never invented",
+    trust:["Prices in euros, original currency shown beside — never invented",
       "No fake countdown timers or pressure tactics",
       "Affiliate links clearly disclosed",
       "GDPR-friendly — your data stays on your device, never sold"],
@@ -78,7 +78,7 @@ const I18N = {
     partnerNote:"SaleRadar may earn a commission when you buy through these links — at no extra cost to you.", company:"COMPANY", about:"About", blog:"Blog", privacy:"Privacy",
     contact:"Contact", disclosure:"Disclosure", terms:"Terms", faq:"FAQ",
     timeAgo:mins=>mins<60?mins+" min ago":mins<1440?Math.round(mins/60)+" h ago":Math.round(mins/1440)+" d ago",
-    approx:"approx.", approxNote:"Converted price is approximate (ECB reference rates, 18 Dec 2026). The original price above is what the source states.", sourceNote:"“View deal” opens the original deal post, where you continue to the store. Always confirm the final price there.",
+    approx:"approx.", approxNote:"The euro price is approximate (ECB reference rates, 18 Dec 2026). The original-currency price beside it is what the source states; always confirm the final price at the store.", sourceNote:"“View deal” opens the original deal post, where you continue to the store. Always confirm the final price there.",
     loadError:"We couldn't load today's deals. Please check your connection and refresh.",
     offlineNote:"You are offline — showing the last deals saved on this device.",
   },
@@ -92,16 +92,16 @@ const I18N = {
     emptyDeals:"لا توجد صفقات تطابق فلاترك بعد. جرّب فئة أو منطقة أخرى.",
     clearFilters:"مسح الفلاتر", loadMore:"عرض المزيد من الصفقات", prevPage:"السابق", nextPage:"التالي", pageOf:(x,y)=>"صفحة "+x+" من "+y, back:"رجوع",
     welcomeEyebrow:"أهلاً بك في SaleRadar", welcomeTitle:"صفقات صادقة. بدون ضجيج.",
-    welcomeText:"تخفيضات من مجتمعات الصفقات في أوروبا، تتحدث كل ساعة. الأسعار كما ذكرها المصدر بالضبط، والصفقات المنتهية تُحذف، وروابط الأفيلييت معلنة بوضوح.",
+    welcomeText:"تخفيضات من مجتمعات الصفقات في أوروبا، تتحدث كل ساعة. الأسعار باليورو مع العملة الأصلية بجانبها، والصفقات المنتهية تُحذف، وروابط الأفيلييت معلنة بوضوح.",
     howEyebrow:"كيف يعمل", howTitle:"من التصفح إلى الحفظ بثلاث لمسات",
     how:[
       ["🏷️","تصفح صفقات مختارة","صفقات جديدة في كل الأقسام، تتحدث كل ساعة."],
-      ["🌐","قارن بين المناطق","اعرف بلد الشحن وقارن الأسعار باليورو والجنيه والزلوتي."],
+      ["🌐","قارن بين المناطق","اعرف بلد الشحن، وكل الأسعار معروضة باليورو."],
       ["♥","احفظ ما يعجبك","اضغط القلب لحفظ الصفقات على جهازك — بدون حساب."],
       ["🛡️","تسوّق بثقة","تكمل الشراء عند المتجر، وسعره هو ما تدفعه."]],
     stats:(deals,countries)=>[[String(deals),"صفقة متاحة الآن"],[String(countries),"دولة مغطاة"],["كل ساعة","تحديث تلقائي"],["100%","مجاني بالكامل"]],
     trustEyebrow:"لماذا تثق بنا", trustTitle:"مصمم للمتسوقين الأذكياء",
-    trust:["الأسعار تظهر كما ذكرها المصدر بالضبط — لا نخترعها أبداً",
+    trust:["الأسعار باليورو والعملة الأصلية بجانبها — لا نخترعها أبداً",
       "لا عدّادات وهمية ولا أساليب ضغط",
       "روابط الأفيلييت معلنة بوضوح",
       "يحترم الخصوصية — بياناتك تبقى على جهازك ولا تُباع أبداً"],
@@ -157,7 +157,7 @@ const I18N = {
     partnerNote:"قد يحصل SaleRadar على عمولة عند الشراء عبر هذه الروابط — دون أي تكلفة إضافية عليك.", company:"الشركة", about:"من نحن", blog:"المدونة", privacy:"الخصوصية",
     contact:"اتصل بنا", disclosure:"الإفصاح", terms:"الشروط", faq:"الأسئلة الشائعة",
     timeAgo:mins=>mins<60?"قبل "+mins+" دقيقة":mins<1440?"قبل "+Math.round(mins/60)+" ساعة":"قبل "+Math.round(mins/1440)+" يوم",
-    approx:"تقريبي", approxNote:"السعر المحوّل تقريبي (أسعار البنك المركزي الأوروبي المرجعية، 18 ديسمبر 2026). السعر الأصلي أعلاه هو ما ذكره المصدر.", sourceNote:"زر «عرض الصفقة» يفتح منشور الصفقة الأصلي، ومن هناك تكمل إلى المتجر. تأكد دائماً من السعر النهائي هناك.",
+    approx:"تقريبي", approxNote:"سعر اليورو تقريبي (أسعار البنك المركزي الأوروبي المرجعية، 18 ديسمبر 2026). السعر بالعملة الأصلية بجانبه هو ما ذكره المصدر؛ تأكد دائماً من السعر النهائي عند المتجر.", sourceNote:"زر «عرض الصفقة» يفتح منشور الصفقة الأصلي، ومن هناك تكمل إلى المتجر. تأكد دائماً من السعر النهائي هناك.",
     loadError:"لم نتمكن من تحميل صفقات اليوم. تحقق من اتصالك وحدّث الصفحة.",
     offlineNote:"أنت غير متصل — نعرض آخر صفقات محفوظة على جهازك.",
   },
@@ -171,16 +171,16 @@ const I18N = {
     emptyDeals:"Inga fynd matchar dina filter ännu. Prova en annan kategori eller region.",
     clearFilters:"Rensa filter", loadMore:"Visa fler fynd", prevPage:"Föregående", nextPage:"Nästa", pageOf:(x,y)=>"Sida "+x+" av "+y, back:"Tillbaka",
     welcomeEyebrow:"VÄLKOMMEN TILL SALERADAR", welcomeTitle:"Ärliga fynd. Inget brus.",
-    welcomeText:"Rabatter från fyndgemenskaper i Europa, uppdaterade varje timme. Priser exakt som källan anger dem, utgångna fynd tas bort och affiliatelänkar redovisas öppet.",
+    welcomeText:"Rabatter från fyndgemenskaper i Europa, uppdaterade varje timme. Priser i euro med originalvalutan bredvid, utgångna fynd tas bort och affiliatelänkar redovisas öppet.",
     howEyebrow:"SÅ FUNKAR DET", howTitle:"Från scroll till sparat på tre tryck",
     how:[
       ["🏷️","Bläddra bland utvalda fynd","Färska fynd i alla avdelningar, uppdaterat varje timme."],
-      ["🌐","Jämför mellan regioner","Se varifrån fyndet skickas; jämför EUR, GBP och PLN."],
+      ["🌐","Jämför mellan regioner","Se varifrån fyndet skickas; alla priser visas i euro."],
       ["♥","Spara det du älskar","Tryck på hjärtat för att spara fynd — inget konto behövs."],
       ["🛡️","Handla med förtroende","Du betalar hos återförsäljaren. Deras pris gäller."]],
     stats:(deals,countries)=>[[String(deals),"Aktiva fynd just nu"],[String(countries),"Länder täckta"],["Varje timme","Automatisk uppdatering"],["100%","Gratis att använda"]],
     trustEyebrow:"VARFÖR LITA PÅ OSS", trustTitle:"Byggt för smarta shoppare",
-    trust:["Priser visas exakt som källan anger dem — aldrig påhittade",
+    trust:["Priser i euro, originalvalutan visas bredvid — aldrig påhittade",
       "Inga falska nedräkningar eller påtryckningar",
       "Affiliatelänkar redovisas tydligt",
       "GDPR-vänligt — din data stannar på enheten, säljs aldrig"],
@@ -236,7 +236,7 @@ const I18N = {
     partnerNote:"SaleRadar kan få provision när du handlar via dessa länkar — utan extra kostnad för dig.", company:"FÖRETAG", about:"Om oss", blog:"Blogg", privacy:"Integritet",
     contact:"Kontakt", disclosure:"Upplysning", terms:"Villkor", faq:"Vanliga frågor",
     timeAgo:mins=>mins<60?mins+" min sedan":mins<1440?Math.round(mins/60)+" tim sedan":Math.round(mins/1440)+" d sedan",
-    approx:"ca", approxNote:"Det omräknade priset är ungefärligt (ECB:s referenskurser, 18 dec 2026). Originalpriset ovan är det källan anger.", sourceNote:"”Visa fynd” öppnar det ursprungliga fyndinlägget, där du går vidare till butiken. Bekräfta alltid slutpriset där.",
+    approx:"ca", approxNote:"Europriset är ungefärligt (ECB:s referenskurser, 18 dec 2026). Priset i originalvaluta bredvid är det källan anger; bekräfta alltid slutpriset hos butiken.", sourceNote:"”Visa fynd” öppnar det ursprungliga fyndinlägget, där du går vidare till butiken. Bekräfta alltid slutpriset där.",
     loadError:"Kunde inte ladda dagens fynd. Kontrollera anslutningen och uppdatera.",
     offlineNote:"Du är offline — visar de senaste fynden sparade på enheten.",
   },
@@ -307,48 +307,59 @@ const NAV = [
   ["me", "me", '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/>'],
 ];
 
-function fmtPrice(deal) {
-  if (deal.price == null) return "";
-  const sym = {EUR:"€", GBP:"£", PLN:"zł", USD:"$"}[deal.currency] || deal.currency;
-  const num = Number(deal.price).toLocaleString(state.lang === "ar" ? "ar" : state.lang,
-    {minimumFractionDigits: Number.isInteger(deal.price) ? 0 : 2, maximumFractionDigits: 2});
-  return (deal.currency === "GBP" || deal.currency === "USD") ? sym + num : num + " " + sym;
-}
-function fmtOld(deal) {
-  if (deal.old_price == null) return "";
-  const sym = {EUR:"€", GBP:"£", PLN:"zł", USD:"$"}[deal.currency] || deal.currency;
-  const num = Number(deal.old_price).toLocaleString("en",
-    {minimumFractionDigits: Number.isInteger(deal.old_price) ? 0 : 2, maximumFractionDigits: 2});
-  return (deal.currency === "GBP" || deal.currency === "USD") ? sym + num : num + " " + sym;
-}
-function timeAgo(iso) {
-  if (!iso) return "";
-  const mins = Math.max(1, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
-  return t().timeAgo(mins);
-}
 /* ECB euro reference rates, 18 Dec 2026 (units per 1 EUR):
    USD 1.0704, GBP 0.83648, PLN 4.4383, SEK 11.2830.
-   Used ONLY for clearly-labelled approximate prices and for
-   cross-currency sorting/budget filters; the original price
-   stays primary everywhere. Update these rates occasionally. */
+   Prices display primarily in EUR everywhere: converted prices
+   are approximate and marked ≈, with the exact original-currency
+   price shown smaller beside them. The same rates drive
+   cross-currency sorting and budget filters.
+   Update these rates occasionally. */
 const FX_PER_EUR = {EUR: 1, USD: 1.0704, GBP: 0.83648, PLN: 4.4383, SEK: 11.2830};
+function fmtAmount(value, currency) {
+  const sym = {EUR:"\u20ac", GBP:"\u00a3", PLN:"z\u0142", USD:"$", SEK:"kr"}[currency] || currency;
+  const num = Number(value).toLocaleString(state.lang === "ar" ? "ar" : state.lang,
+    {minimumFractionDigits: Number.isInteger(value) ? 0 : 2, maximumFractionDigits: 2});
+  return (currency === "GBP" || currency === "USD") ? sym + num : num + " " + sym;
+}
 function eurValue(deal) {
   if (deal.price == null) return null;
   const per = FX_PER_EUR[deal.currency];
-  return per ? deal.price / per : deal.price;
+  return per ? deal.price / per : null;
 }
-/* Approximate price in the visitor's language currency:
-   Swedish -> SEK, English/Arabic -> EUR. Hidden when the deal
-   is already priced in that currency. */
-function approxPrice(deal) {
-  if (deal.price == null || !FX_PER_EUR[deal.currency]) return "";
-  const target = state.lang === "sv" ? "SEK" : "EUR";
-  if (deal.currency === target) return "";
-  const value = eurValue(deal) * FX_PER_EUR[target];
-  const rounded = value >= 100 ? Math.round(value) : Math.round(value * 2) / 2;
-  const num = rounded.toLocaleString(state.lang === "ar" ? "ar" : state.lang,
-    {maximumFractionDigits: Number.isInteger(rounded) ? 0 : 2});
-  return "≈ " + (target === "SEK" ? num + " kr" : num + " €") + " " + t().approx;
+function isConverted(deal) {
+  return deal.price != null && deal.currency !== "EUR" && !!FX_PER_EUR[deal.currency];
+}
+/* Converted EUR amounts are rounded coarsely (nearest €0.50, whole
+   euros from €100) so the ≈ never looks more precise than it is. */
+function fmtEur(value, approx) {
+  const rounded = approx
+    ? (value >= 100 ? Math.round(value) : Math.round(value * 2) / 2)
+    : Math.round(value * 100) / 100;
+  return (approx ? "\u2248 " : "") + fmtAmount(rounded, "EUR");
+}
+function fmtPrice(deal) {
+  if (deal.price == null) return "";
+  if (isConverted(deal)) return fmtEur(eurValue(deal), true);
+  return fmtAmount(deal.price, deal.currency);
+}
+function fmtOld(deal) {
+  if (deal.old_price == null) return "";
+  if (deal.currency !== "EUR" && FX_PER_EUR[deal.currency])
+    return fmtEur(deal.old_price / FX_PER_EUR[deal.currency], true);
+  return fmtAmount(deal.old_price, deal.currency);
+}
+/* Exact original-currency price, shown smaller beside the EUR price. */
+function originalPrice(deal) {
+  return isConverted(deal) ? "(" + fmtAmount(deal.price, deal.currency) + ")" : "";
+}
+function priceLabel(deal) {
+  const orig = originalPrice(deal);
+  return fmtPrice(deal) + (orig ? " " + orig : "");
+}
+function priceHtml(deal) {
+  const orig = originalPrice(deal);
+  return esc(fmtPrice(deal)) +
+    (orig ? ` <span class="deal-approx">${esc(orig)}</span>` : "");
 }
 function isNew(deal) {
   return deal.published_at &&
@@ -435,7 +446,7 @@ function dealCard(deal, compact) {
       <div class="deal-price-row">
         ${price ? `<span class="deal-price${deal.discount_pct ? " discounted" : ""}">${esc(price)}</span>` : ""}
         ${old ? `<span class="deal-old">${esc(old)}</span>` : ""}
-        ${approxPrice(deal) ? `<span class="deal-approx">${esc(approxPrice(deal))}</span>` : ""}
+        ${originalPrice(deal) ? `<span class="deal-approx">${esc(originalPrice(deal))}</span>` : ""}
       </div>
       <div class="deal-meta">${metaLine(deal)}</div>
       <a class="btn btn-dark deal-cta" href="${esc(deal.url)}" target="_blank" rel="noopener nofollow">${esc(t().viewDeal)}</a>
@@ -470,7 +481,7 @@ function featuredCard(deal) {
       <div class="deal-price-row">
         ${price ? `<span class="deal-price${deal.discount_pct ? " discounted" : ""}">${esc(price)}</span>` : ""}
         ${old ? `<span class="deal-old">${esc(old)}</span>` : ""}
-        ${approxPrice(deal) ? `<span class="deal-approx">${esc(approxPrice(deal))}</span>` : ""}
+        ${originalPrice(deal) ? `<span class="deal-approx">${esc(originalPrice(deal))}</span>` : ""}
       </div>
       <div class="deal-meta">${metaLine(deal)}</div>
       <a class="btn btn-dark deal-cta" href="${esc(deal.url)}" target="_blank" rel="noopener nofollow">${esc(t().viewDeal)}</a>
@@ -501,9 +512,9 @@ function openDealDetail(url) {
         ${price ? `<span class="deal-price${deal.discount_pct ? " discounted" : ""}">${esc(price)}</span>` : ""}
         ${old ? `<span class="deal-old">${esc(old)}</span>` : ""}
         ${deal.discount_pct ? `<span class="detail-off">-${deal.discount_pct}%</span>` : ""}
-        ${approxPrice(deal) ? `<span class="deal-approx">${esc(approxPrice(deal))}</span>` : ""}
+        ${originalPrice(deal) ? `<span class="deal-approx">${esc(originalPrice(deal))}</span>` : ""}
       </div>
-      ${approxPrice(deal) ? `<p class="detail-note">${esc(t().approxNote)}</p>` : ""}
+      ${isConverted(deal) ? `<p class="detail-note">${esc(t().approxNote)}</p>` : ""}
       <div class="deal-meta">${esc(deal.source)} · ${esc(countryLabel(deal))}${deal.published_at ? " · " + esc(timeAgo(deal.published_at)) : ""}${isNew(deal) ? ` · <span class="meta-new">● ${esc(t().newBadge)}</span>` : ""}</div>
       ${deal.excerpt ? `<p class="detail-excerpt" dir="auto">${esc(deal.excerpt)}</p>` : ""}
       <p class="detail-note">${esc(t().sourceNote)}</p>
@@ -981,17 +992,27 @@ function pricedPool(filter) {
     .sort((a, b) => (b.discount_pct || 0) - (a.discount_pct || 0) ||
       (b.published_at || "").localeCompare(a.published_at || ""));
 }
+/* One EUR total for any mix of currencies (≈ when any item was
+   converted); currencies without a known rate stay separate. */
 function totalsByCurrency(items) {
-  const totals = {};
+  let eur = 0, converted = false, priced = false;
+  const unknown = {};
   items.forEach(d => {
-    if (d.price != null) totals[d.currency] = (totals[d.currency] || 0) + d.price;
+    if (d.price == null) return;
+    priced = true;
+    const v = eurValue(d);
+    if (v == null) unknown[d.currency] = (unknown[d.currency] || 0) + d.price;
+    else { eur += v; if (d.currency !== "EUR") converted = true; }
   });
-  return Object.entries(totals)
-    .map(([cur, sum]) => fmtPrice({price: Math.round(sum * 100) / 100, currency: cur}))
-    .join(" + ");
+  if (!priced) return "";
+  const parts = [];
+  if (eur > 0 || !Object.keys(unknown).length) parts.push(fmtEur(eur, converted));
+  Object.entries(unknown).forEach(([cur, sum]) =>
+    parts.push(fmtAmount(Math.round(sum * 100) / 100, cur)));
+  return parts.join(" + ");
 }
 /* Suggested outfits: only complete sets of real priced deals,
-   same currency so the total is honest. */
+   same currency; the total displays in EUR like everywhere else. */
 function suggestedOutfits() {
   const out = [];
   const used = new Set();
@@ -1029,7 +1050,7 @@ function renderSuggested() {
       <div class="suggested-body">
         <span class="deal-badge">${esc(t().departments[o.gender])}</span>
         <ul>${o.items.map(d => `<li><a href="${esc(d.url)}" target="_blank"
-          rel="noopener nofollow">${esc(dealTitle(d))}</a> — ${esc(fmtPrice(d))}</li>`).join("")}</ul>
+          rel="noopener nofollow">${esc(dealTitle(d))}</a> — ${priceHtml(d)}</li>`).join("")}</ul>
         <div class="deal-price-row"><span class="deal-price">${esc(totalsByCurrency(o.items))}</span>
           <span class="muted small">${esc(t().outfitTotal)}</span></div>
         <button type="button" class="btn btn-dark deal-cta" data-use-outfit="${i}">${esc(t().useOutfit)}</button>
@@ -1056,7 +1077,7 @@ function renderBoard() {
       ${deal ? `<img src="${esc(deal.image || "")}" alt="" loading="lazy"
           referrerpolicy="no-referrer" onerror="this.remove()">
         <span class="board-slot-title">${esc(dealTitle(deal))}</span>
-        <span class="board-slot-price">${esc(fmtPrice(deal))}</span>
+        <span class="board-slot-price">${priceHtml(deal)}</span>
         <button type="button" class="board-remove" data-remove-slot="${slot}"
           aria-label="Remove">✕</button>`
       : `<span class="board-slot-empty">＋</span>`}
@@ -1088,7 +1109,7 @@ function openPicker(slot) {
     <button type="button" class="picker-item" data-pick="${esc(d.url)}">
       <img src="${esc(d.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
       <span class="picker-title">${esc(dealTitle(d))}</span>
-      <span class="picker-price">${esc(fmtPrice(d))}</span>
+      <span class="picker-price">${priceHtml(d)}</span>
     </button>`).join("");
   $("slotPicker").hidden = false;
 }
@@ -1117,7 +1138,7 @@ function renderSavedOutfits() {
       <span class="muted"> • ${esc(t().outfitTotal)}: ${esc(totalsByCurrency(items) || "—")}</span>
       <button type="button" class="mini-btn" data-share-outfit="${i}">${esc(t().share)}</button>
       <ul>${items.map(d => `<li><a href="${esc(d.url)}" target="_blank" rel="noopener nofollow">${esc(dealTitle(d))}</a>
-        ${d.price != null ? " — " + esc(fmtPrice(d)) : ""}</li>`).join("")}</ul></div>`;
+        ${d.price != null ? " — " + priceHtml(d) : ""}</li>`).join("")}</ul></div>`;
   }).join("");
 }
 
@@ -1148,7 +1169,7 @@ function renderAlerts() {
         <button type="button" class="alert-remove" data-remove-alert="${i}" aria-label="Remove alert">✕</button></div>
       ${matches.length ? `<ul class="alert-deals">${matches.slice(0, 3).map(d =>
         `<li><a href="${esc(d.url)}" target="_blank" rel="noopener nofollow">${esc(dealTitle(d))}</a>
-         ${d.price != null ? " — " + esc(fmtPrice(d)) : ""}</li>`).join("")}</ul>` : ""}
+         ${d.price != null ? " — " + priceHtml(d) : ""}</li>`).join("")}</ul>` : ""}
     </div>`;
   }).join("");
 }
@@ -1367,7 +1388,7 @@ function bindEvents() {
     if (shareBtn) {
       const deal = state.deals.find(d => d.url === shareBtn.dataset.share);
       if (deal) shareText("SaleRadar",
-        dealTitle(deal) + (deal.price != null ? " — " + fmtPrice(deal) : "") +
+        dealTitle(deal) + (deal.price != null ? " — " + priceLabel(deal) : "") +
         " · SaleRadar", deal.url, shareBtn);
       return;
     }
