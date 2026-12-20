@@ -603,3 +603,5 @@ html[dir="rtl"] .back-btn svg{transform:scaleX(-1)}
 .install-steps li::before{content:counter(install-step);flex:0 0 auto;width:30px;height:30px;
   border-radius:50%;background:var(--beige);color:var(--gold);font-weight:800;
   display:flex;align-items:center;justify-content:center}
+
+.country-select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text);font:inherit;margin-bottom:14px}

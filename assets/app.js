@@ -14,16 +14,16 @@ const I18N = {
     emptyDeals:"No deals match your filters yet. Try another category or region.",
     clearFilters:"Clear filters", loadMore:"Show more deals", prevPage:"Previous", nextPage:"Next", pageOf:(x,y)=>"Page "+x+" of "+y, back:"Back",
     welcomeEyebrow:"WELCOME TO SALERADAR", welcomeTitle:"Honest deals. No noise.",
-    welcomeText:"Discounts from deal communities across Europe plus selected US offers, refreshed every hour. Prices shown in euros with the original currency beside them, expired finds removed, affiliate links disclosed.",
+    welcomeText:"Discounts from deal communities across Europe plus selected US offers, refreshed every hour. Prices shown in your country's currency with the original currency beside them, expired finds removed, affiliate links disclosed.",
     howEyebrow:"HOW IT WORKS", howTitle:"From scroll to saved in three taps",
     how:[
       ["🏷️","Browse curated deals","Fresh finds in every department, updated hourly."],
-      ["🌐","Compare across regions","See where each deal ships from; every price shown in euros."],
+      ["🌐","Compare across regions","See where each deal ships from; every price shown in your currency."],
       ["♥","Save what you love","Tap the heart to keep deals on this device — no account."],
       ["🛡️","Shop with confidence","You check out with the retailer. Their price is what you pay."]],
     stats:(deals,countries)=>[[String(deals),"Live deals right now"],[String(countries),"Countries covered"],["Hourly","Automatic refresh"],["100%","Free to use"]],
     trustEyebrow:"WHY TRUST US", trustTitle:"Built for smart shoppers",
-    trust:["Prices in euros, original currency shown beside — never invented",
+    trust:["Prices in your currency, original currency shown beside — never invented",
       "No fake countdown timers or pressure tactics",
       "Affiliate links clearly disclosed",
       "GDPR-friendly — your data stays on your device, never sold"],
@@ -68,6 +68,8 @@ const I18N = {
     meEyebrow:"ACCOUNT", meTitle:"Profile", yourName:"Your name", yourEmail:"Email",
     profileNote:"No account needed: this is stored only on your device and never sent anywhere.",
     saveProfile:"Save on this device", savedTick:"Saved ✓", language:"Language",
+    country:"Delivery country", countryNote:"Prices are shown in your country's currency (approximate when converted); the exact original price stays beside them.",
+    countries:{SE:"Sweden (kr)",EU:"Eurozone (€)",GB:"United Kingdom (£)",PL:"Poland (zł)",DK:"Denmark (kr)",NO:"Norway (kr)",CH:"Switzerland (CHF)",US:"United States ($)"}, underLabel:v=>"Under "+v,
     installTitle:"Install the app",
     installText:"Add SaleRadar to your home screen for one-tap access, just like a native app.",
     installBtn:"Install SaleRadar",
@@ -89,7 +91,7 @@ const I18N = {
     partnerNote:"SaleRadar may earn a commission when you buy through these links — at no extra cost to you.", company:"COMPANY", about:"About", blog:"Blog", privacy:"Privacy",
     contact:"Contact", disclosure:"Disclosure", terms:"Terms", faq:"FAQ",
     timeAgo:mins=>mins<60?mins+" min ago":mins<1440?Math.round(mins/60)+" h ago":Math.round(mins/1440)+" d ago",
-    approx:"approx.", approxNote:"The euro price is approximate (ECB reference rates, 18 Dec 2026). The original-currency price beside it is what the source states; always confirm the final price at the store.", sourceNote:"“View deal” opens the original deal post, where you continue to the store. Always confirm the final price there.",
+    approx:"approx.", approxNote:"The converted price is approximate (ECB reference rates, 18 Dec 2026). The original-currency price beside it is what the source states; always confirm the final price at the store.", sourceNote:"“View deal” opens the original deal post, where you continue to the store. Always confirm the final price there.",
     loadError:"We couldn't load today's deals. Please check your connection and refresh.",
     offlineNote:"You are offline — showing the last deals saved on this device.",
   },
@@ -104,16 +106,16 @@ const I18N = {
     emptyDeals:"لا توجد صفقات تطابق فلاترك بعد. جرّب فئة أو منطقة أخرى.",
     clearFilters:"مسح الفلاتر", loadMore:"عرض المزيد من الصفقات", prevPage:"السابق", nextPage:"التالي", pageOf:(x,y)=>"صفحة "+x+" من "+y, back:"رجوع",
     welcomeEyebrow:"أهلاً بك في SaleRadar", welcomeTitle:"صفقات صادقة. بدون ضجيج.",
-    welcomeText:"تخفيضات من مجتمعات الصفقات في أوروبا، تتحدث كل ساعة. الأسعار باليورو مع العملة الأصلية بجانبها، والصفقات المنتهية تُحذف، وروابط الأفيلييت معلنة بوضوح.",
+    welcomeText:"تخفيضات من مجتمعات الصفقات في أوروبا، تتحدث كل ساعة. الأسعار بعملة بلدك مع العملة الأصلية بجانبها، والصفقات المنتهية تُحذف، وروابط الأفيلييت معلنة بوضوح.",
     howEyebrow:"كيف يعمل", howTitle:"من التصفح إلى الحفظ بثلاث لمسات",
     how:[
       ["🏷️","تصفح صفقات مختارة","صفقات جديدة في كل الأقسام، تتحدث كل ساعة."],
-      ["🌐","قارن بين المناطق","اعرف بلد الشحن، وكل الأسعار معروضة باليورو."],
+      ["🌐","قارن بين المناطق","اعرف بلد الشحن، وكل الأسعار معروضة بعملة بلدك."],
       ["♥","احفظ ما يعجبك","اضغط القلب لحفظ الصفقات على جهازك — بدون حساب."],
       ["🛡️","تسوّق بثقة","تكمل الشراء عند المتجر، وسعره هو ما تدفعه."]],
     stats:(deals,countries)=>[[String(deals),"صفقة متاحة الآن"],[String(countries),"دولة مغطاة"],["كل ساعة","تحديث تلقائي"],["100%","مجاني بالكامل"]],
     trustEyebrow:"لماذا تثق بنا", trustTitle:"مصمم للمتسوقين الأذكياء",
-    trust:["الأسعار باليورو والعملة الأصلية بجانبها — لا نخترعها أبداً",
+    trust:["الأسعار بعملة بلدك والعملة الأصلية بجانبها — لا نخترعها أبداً",
       "لا عدّادات وهمية ولا أساليب ضغط",
       "روابط الأفيلييت معلنة بوضوح",
       "يحترم الخصوصية — بياناتك تبقى على جهازك ولا تُباع أبداً"],
@@ -158,6 +160,8 @@ const I18N = {
     meEyebrow:"الحساب", meTitle:"الملف الشخصي", yourName:"اسمك", yourEmail:"البريد الإلكتروني",
     profileNote:"لا حاجة لحساب: هذا يُحفظ على جهازك فقط ولا يُرسل لأي مكان.",
     saveProfile:"حفظ على هذا الجهاز", savedTick:"تم الحفظ ✓", language:"اللغة",
+    country:"بلد التوصيل", countryNote:"تُعرض الأسعار بعملة بلدك (تقريبية عند التحويل)، والسعر الأصلي الدقيق يبقى بجانبها.",
+    countries:{SE:"السويد (kr)",EU:"منطقة اليورو (€)",GB:"بريطانيا (£)",PL:"بولندا (zł)",DK:"الدنمارك (kr)",NO:"النرويج (kr)",CH:"سويسرا (CHF)",US:"أمريكا ($)"}, underLabel:v=>"أقل من "+v,
     installTitle:"ثبّت التطبيق",
     installText:"أضف SaleRadar إلى شاشتك الرئيسية للوصول بلمسة واحدة، مثل أي تطبيق.",
     installBtn:"تثبيت SaleRadar",
@@ -179,7 +183,7 @@ const I18N = {
     partnerNote:"قد يحصل SaleRadar على عمولة عند الشراء عبر هذه الروابط — دون أي تكلفة إضافية عليك.", company:"الشركة", about:"من نحن", blog:"المدونة", privacy:"الخصوصية",
     contact:"اتصل بنا", disclosure:"الإفصاح", terms:"الشروط", faq:"الأسئلة الشائعة",
     timeAgo:mins=>mins<60?"قبل "+mins+" دقيقة":mins<1440?"قبل "+Math.round(mins/60)+" ساعة":"قبل "+Math.round(mins/1440)+" يوم",
-    approx:"تقريبي", approxNote:"سعر اليورو تقريبي (أسعار البنك المركزي الأوروبي المرجعية، 18 ديسمبر 2026). السعر بالعملة الأصلية بجانبه هو ما ذكره المصدر؛ تأكد دائماً من السعر النهائي عند المتجر.", sourceNote:"زر «عرض الصفقة» يفتح منشور الصفقة الأصلي، ومن هناك تكمل إلى المتجر. تأكد دائماً من السعر النهائي هناك.",
+    approx:"تقريبي", approxNote:"السعر المحوّل تقريبي (أسعار البنك المركزي الأوروبي المرجعية، 18 ديسمبر 2026). السعر بالعملة الأصلية بجانبه هو ما ذكره المصدر؛ تأكد دائماً من السعر النهائي عند المتجر.", sourceNote:"زر «عرض الصفقة» يفتح منشور الصفقة الأصلي، ومن هناك تكمل إلى المتجر. تأكد دائماً من السعر النهائي هناك.",
     loadError:"لم نتمكن من تحميل صفقات اليوم. تحقق من اتصالك وحدّث الصفحة.",
     offlineNote:"أنت غير متصل — نعرض آخر صفقات محفوظة على جهازك.",
   },
@@ -194,16 +198,16 @@ const I18N = {
     emptyDeals:"Inga fynd matchar dina filter ännu. Prova en annan kategori eller region.",
     clearFilters:"Rensa filter", loadMore:"Visa fler fynd", prevPage:"Föregående", nextPage:"Nästa", pageOf:(x,y)=>"Sida "+x+" av "+y, back:"Tillbaka",
     welcomeEyebrow:"VÄLKOMMEN TILL SALERADAR", welcomeTitle:"Ärliga fynd. Inget brus.",
-    welcomeText:"Rabatter från fyndgemenskaper i Europa, uppdaterade varje timme. Priser i euro med originalvalutan bredvid, utgångna fynd tas bort och affiliatelänkar redovisas öppet.",
+    welcomeText:"Rabatter från fyndgemenskaper i Europa, uppdaterade varje timme. Priser i din valuta med originalvalutan bredvid, utgångna fynd tas bort och affiliatelänkar redovisas öppet.",
     howEyebrow:"SÅ FUNKAR DET", howTitle:"Från scroll till sparat på tre tryck",
     how:[
       ["🏷️","Bläddra bland utvalda fynd","Färska fynd i alla avdelningar, uppdaterat varje timme."],
-      ["🌐","Jämför mellan regioner","Se varifrån fyndet skickas; alla priser visas i euro."],
+      ["🌐","Jämför mellan regioner","Se varifrån fyndet skickas; alla priser visas i din valuta."],
       ["♥","Spara det du älskar","Tryck på hjärtat för att spara fynd — inget konto behövs."],
       ["🛡️","Handla med förtroende","Du betalar hos återförsäljaren. Deras pris gäller."]],
     stats:(deals,countries)=>[[String(deals),"Aktiva fynd just nu"],[String(countries),"Länder täckta"],["Varje timme","Automatisk uppdatering"],["100%","Gratis att använda"]],
     trustEyebrow:"VARFÖR LITA PÅ OSS", trustTitle:"Byggt för smarta shoppare",
-    trust:["Priser i euro, originalvalutan visas bredvid — aldrig påhittade",
+    trust:["Priser i din valuta, originalvalutan visas bredvid — aldrig påhittade",
       "Inga falska nedräkningar eller påtryckningar",
       "Affiliatelänkar redovisas tydligt",
       "GDPR-vänligt — din data stannar på enheten, säljs aldrig"],
@@ -248,6 +252,8 @@ const I18N = {
     meEyebrow:"KONTO", meTitle:"Profil", yourName:"Ditt namn", yourEmail:"E-post",
     profileNote:"Inget konto behövs: detta sparas bara på din enhet och skickas ingenstans.",
     saveProfile:"Spara på enheten", savedTick:"Sparat ✓", language:"Språk",
+    country:"Leveransland", countryNote:"Priser visas i ditt lands valuta (ungefärliga vid omräkning); det exakta originalpriset står bredvid.",
+    countries:{SE:"Sverige (kr)",EU:"Euroområdet (€)",GB:"Storbritannien (£)",PL:"Polen (zł)",DK:"Danmark (kr)",NO:"Norge (kr)",CH:"Schweiz (CHF)",US:"USA ($)"}, underLabel:v=>"Under "+v,
     installTitle:"Installera appen",
     installText:"Lägg till SaleRadar på hemskärmen för åtkomst med ett tryck, precis som en riktig app.",
     installBtn:"Installera SaleRadar",
@@ -269,7 +275,7 @@ const I18N = {
     partnerNote:"SaleRadar kan få provision när du handlar via dessa länkar — utan extra kostnad för dig.", company:"FÖRETAG", about:"Om oss", blog:"Blogg", privacy:"Integritet",
     contact:"Kontakt", disclosure:"Upplysning", terms:"Villkor", faq:"Vanliga frågor",
     timeAgo:mins=>mins<60?mins+" min sedan":mins<1440?Math.round(mins/60)+" tim sedan":Math.round(mins/1440)+" d sedan",
-    approx:"ca", approxNote:"Europriset är ungefärligt (ECB:s referenskurser, 18 dec 2026). Priset i originalvaluta bredvid är det källan anger; bekräfta alltid slutpriset hos butiken.", sourceNote:"”Visa fynd” öppnar det ursprungliga fyndinlägget, där du går vidare till butiken. Bekräfta alltid slutpriset där.",
+    approx:"ca", approxNote:"Det omräknade priset är ungefärligt (ECB:s referenskurser, 18 dec 2026). Priset i originalvaluta bredvid är det källan anger; bekräfta alltid slutpriset hos butiken.", sourceNote:"”Visa fynd” öppnar det ursprungliga fyndinlägget, där du går vidare till butiken. Bekräfta alltid slutpriset där.",
     loadError:"Kunde inte ladda dagens fynd. Kontrollera anslutningen och uppdatera.",
     offlineNote:"Du är offline — visar de senaste fynden sparade på enheten.",
   },
@@ -335,6 +341,7 @@ const store = {
 };
 const state = {
   lang: store.get("lang", "en"),
+  country: store.get("country", null),
   deals: [], generatedAt: null, countries: 0, affiliates: [],
   department: "all", subcategory: "all", brand: "all",
   query: "", region: "all", minDiscount: 0, sort: "discount",
@@ -378,9 +385,11 @@ const NAV = [
    price shown smaller beside them. The same rates drive
    cross-currency sorting and budget filters.
    Update these rates occasionally. */
-const FX_PER_EUR = {EUR: 1, USD: 1.0704, GBP: 0.83648, PLN: 4.4383, SEK: 11.2830};
+const FX_PER_EUR = {EUR: 1, USD: 1.0704, GBP: 0.83648, PLN: 4.4383, SEK: 11.2830, DKK: 7.459, NOK: 11.85, CHF: 0.935};
+const COUNTRY_CURRENCY = {SE:"SEK", EU:"EUR", GB:"GBP", PL:"PLN", DK:"DKK", NO:"NOK", CH:"CHF", US:"USD"};
+function displayCurrency(){ const c=state.country||(state.lang==="sv"?"SE":"EU"); return COUNTRY_CURRENCY[c]||"EUR"; }
 function fmtAmount(value, currency) {
-  const sym = {EUR:"\u20ac", GBP:"\u00a3", PLN:"z\u0142", USD:"$", SEK:"kr"}[currency] || currency;
+  const sym = {EUR:"\u20ac", GBP:"\u00a3", PLN:"z\u0142", USD:"$", SEK:"kr", DKK:"kr", NOK:"kr", CHF:"CHF"}[currency] || currency;
   const num = Number(value).toLocaleString(state.lang === "ar" ? "ar" : state.lang,
     {minimumFractionDigits: Number.isInteger(value) ? 0 : 2, maximumFractionDigits: 2});
   return (currency === "GBP" || currency === "USD") ? sym + num : num + " " + sym;
@@ -391,30 +400,47 @@ function eurValue(deal) {
   return per ? deal.price / per : null;
 }
 function isConverted(deal) {
-  return deal.price != null && deal.currency !== "EUR" && !!FX_PER_EUR[deal.currency];
+  return deal.price != null && deal.currency !== displayCurrency() && !!FX_PER_EUR[deal.currency];
 }
-/* Converted EUR amounts are rounded coarsely (nearest €0.50, whole
-   euros from €100) so the ≈ never looks more precise than it is. */
-function fmtEur(value, approx) {
-  const rounded = approx
-    ? (value >= 100 ? Math.round(value) : Math.round(value * 2) / 2)
-    : Math.round(value * 100) / 100;
-  return (approx ? "\u2248 " : "") + fmtAmount(rounded, "EUR");
+/* Converted amounts are rounded coarsely so the \u2248 never looks
+   more precise than it is. */
+function roundApprox(value, currency) {
+  if (["SEK","NOK","DKK","PLN"].includes(currency))
+    return value >= 500 ? Math.round(value/10)*10 : Math.round(value/5)*5;
+  return value >= 100 ? Math.round(value) : Math.round(value*2)/2;
+}
+function fmtConverted(eurAmount) {
+  const cur = displayCurrency();
+  return "\u2248 " + fmtAmount(roundApprox(eurAmount * FX_PER_EUR[cur], cur), cur);
+}
+function fmtEur(value, approx) { /* totals: display currency */
+  const cur = displayCurrency();
+  if (!approx && cur === "EUR") return fmtAmount(Math.round(value*100)/100, "EUR");
+  return fmtConverted(value);
 }
 function fmtPrice(deal) {
   if (deal.price == null) return "";
-  if (isConverted(deal)) return fmtEur(eurValue(deal), true);
+  if (isConverted(deal)) return fmtConverted(eurValue(deal));
   return fmtAmount(deal.price, deal.currency);
 }
 function fmtOld(deal) {
   if (deal.old_price == null) return "";
-  if (deal.currency !== "EUR" && FX_PER_EUR[deal.currency])
-    return fmtEur(deal.old_price / FX_PER_EUR[deal.currency], true);
+  if (deal.currency !== displayCurrency() && FX_PER_EUR[deal.currency])
+    return fmtConverted(deal.old_price / FX_PER_EUR[deal.currency]);
   return fmtAmount(deal.old_price, deal.currency);
 }
-/* Exact original-currency price, shown smaller beside the EUR price. */
+/* Exact original-currency price, shown smaller beside converted price. */
 function originalPrice(deal) {
   return isConverted(deal) ? "(" + fmtAmount(deal.price, deal.currency) + ")" : "";
+}
+function budgetLabel(eurCap) {
+  const cur = displayCurrency();
+  return fmtAmount(roundApprox(eurCap * FX_PER_EUR[cur], cur), cur);
+}
+function quickLabel(q) {
+  if (q === "under20") return t().underLabel(budgetLabel(20));
+  if (q === "under50") return t().underLabel(budgetLabel(50));
+  return t().quick[q];
 }
 function priceLabel(deal) {
   const orig = originalPrice(deal);
@@ -939,7 +965,7 @@ function renderMenu() {
       : eurValue(d) != null && eurValue(d) < (q === "under20" ? 20 : 50)).length;
   $("budgetMenu").innerHTML = ["under20", "under50", "newToday"]
     .filter(q => budgetCount(q) > 0)
-    .map(q => menuRow(state.quick === q, "quick", q, t().quick[q],
+    .map(q => menuRow(state.quick === q, "quick", q, quickLabel(q),
       budgetCount(q))).join("");
 
   /* Popular brands: only brands that actually have deals (within the
@@ -965,7 +991,7 @@ function renderMenu() {
   $("giftWhoChips").innerHTML = ["women", "men", "kids", "beauty"]
     .map(w => chipBtn(state.giftWho === w, "gift-who", w, t().departments[w], null)).join("");
   $("giftBudgetChips").innerHTML =
-    [[20, "€20"], [50, "€50"], [100, "€100"], ["any", t().anyBudget]]
+    [[20, budgetLabel(20)], [50, budgetLabel(50)], [100, budgetLabel(100)], ["any", t().anyBudget]]
     .map(([v, label]) => chipBtn(String(state.giftBudget) === String(v),
       "gift-budget", v, label, null)).join("");
   renderGift();
@@ -991,7 +1017,7 @@ function renderHeading() {
   /* Department is shown by the chip row + heading — no duplicate pill. */
   if (state.brand !== "all") chips.push(["brand", state.brand]);
   if (state.minDiscount > 0) chips.push(["discount", state.minDiscount + "%+"]);
-  if (state.quick !== "all") chips.push(["quick", t().quick[state.quick]]);
+  if (state.quick !== "all") chips.push(["quick", quickLabel(state.quick)]);
   if (state.region !== "all") chips.push(["region", t().regions[state.region]]);
   if (state.query) chips.push(["query", "“" + state.query + "”"]);
   const box = $("activeFilters");
@@ -1076,6 +1102,7 @@ function renderStatic() {
     b.setAttribute("aria-pressed", b.dataset.langHeader === state.lang);
     b.setAttribute("aria-label", t().language + ": " + b.textContent.trim());
   });
+  renderCountrySelectors();
   $("menuBtn").setAttribute("aria-label", t().menu);
   $("sideMenu").setAttribute("aria-label", t().menu);
   $("drawerClose").setAttribute("aria-label", t().close);
@@ -1114,11 +1141,11 @@ function totalsByCurrency(items) {
     priced = true;
     const v = eurValue(d);
     if (v == null) unknown[d.currency] = (unknown[d.currency] || 0) + d.price;
-    else { eur += v; if (d.currency !== "EUR") converted = true; }
+    else { eur += v; if (d.currency !== displayCurrency()) converted = true; }
   });
   if (!priced) return "";
   const parts = [];
-  if (eur > 0 || !Object.keys(unknown).length) parts.push(fmtEur(eur, converted));
+  if (eur > 0 || !Object.keys(unknown).length) parts.push(converted ? fmtEur(eur, true) : fmtAmount(Math.round(eur*FX_PER_EUR[displayCurrency()]*100)/100, displayCurrency()));
   Object.entries(unknown).forEach(([cur, sum]) =>
     parts.push(fmtAmount(Math.round(sum * 100) / 100, cur)));
   return parts.join(" + ");
@@ -1286,6 +1313,22 @@ function renderAlerts() {
   }).join("");
 }
 
+function renderCountrySelectors() {
+  const current = state.country || (state.lang === "sv" ? "SE" : "EU");
+  const opts = Object.keys(COUNTRY_CURRENCY).map(c =>
+    `<option value="${c}"${c===current?" selected":""}>${esc(t().countries[c])}</option>`).join("");
+  ["countrySelectMenu","countrySelectMe"].forEach(id => {
+    const el = $(id); if (el) { el.innerHTML = opts; el.value = current;
+      el.setAttribute("aria-label", t().country); }
+  });
+}
+function applyCountry(code) {
+  if (!COUNTRY_CURRENCY[code]) return;
+  state.country = code; store.set("country", code);
+  renderStatic(); renderMenu(); renderBrowse(); renderSaved();
+  renderAlerts(); renderOutfit();
+  if (state.detailUrl) openDealDetail(state.detailUrl);
+}
 /* ---------- language ---------- */
 function applyLanguage(lang) {
   state.lang = I18N[lang] ? lang : "en";
@@ -1592,6 +1635,10 @@ function bindEvents() {
     b.addEventListener("click", () => applyLanguage(b.dataset.lang)));
   document.querySelectorAll("[data-lang-header]").forEach(b =>
     b.addEventListener("click", () => applyLanguage(b.dataset.langHeader)));
+  ["countrySelectMenu","countrySelectMe"].forEach(id => {
+    const el = $(id);
+    if (el) el.addEventListener("change", () => applyCountry(el.value));
+  });
   const deptChips = $("deptChips");
   if (deptChips) deptChips.addEventListener("click", e => {
     const btn = e.target.closest("[data-dept-chip]"); if (!btn) return;
