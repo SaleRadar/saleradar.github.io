@@ -857,6 +857,24 @@ EXCLUDE_RE = [re.compile(p, re.IGNORECASE) for p in EXCLUDE_PATTERNS]
 _CONTAINS_CACHE = {}
 
 
+
+AMAZON_TAG = "saleradar09-21"  # Amazon Associates SE, owner store ID
+
+def amazon_tag_url(url):
+    """Append owner tag only to genuine Amazon domains, preserving params."""
+    try:
+        from urllib.parse import urlparse, parse_qsl, urlencode, urlunparse
+        u = urlparse(url)
+        host = (u.hostname or "").lower()
+        if not re.search(r"(^|\.)amazon\.(se|de|co\.uk|fr|es|it|nl|pl|be|ie|com|ca|com\.au|co\.jp|in|com\.br|com\.mx|ae|sa|eg|sg|com\.tr)$", host):
+            return url
+        q = [(k, v) for k, v in parse_qsl(u.query, keep_blank_values=True) if k != "tag"]
+        q.append(("tag", AMAZON_TAG))
+        return urlunparse(u._replace(query=urlencode(q)))
+    except Exception:
+        return url
+
+
 def _contains(text, keyword):
     if " " in keyword or "-" in keyword or "'" in keyword:
         return keyword in text
@@ -1492,7 +1510,7 @@ def parse_feed(xml_bytes, source):
                 "id": re.sub(r"[^A-Za-z0-9]+", "-", link).strip("-")[-80:],
                 "title": title,
                 "excerpt": excerpt,
-                "url": link,
+                "url": amazon_tag_url(link),
                 "image": upgrade_image(raw_image),
                 "image_original": raw_image,
                 "price": price,

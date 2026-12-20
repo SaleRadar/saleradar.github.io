@@ -1,4 +1,17 @@
 "use strict";
+/* Amazon Associates SE (owner store ID). Only genuine Amazon domains
+   get the tag; community/source links are never rewritten. */
+const AMAZON_TAG = "saleradar09-21";
+function amazonTagUrl(url){
+  try{
+    const u = new URL(url);
+    if(!/(^|\.)amazon\.(se|de|co\.uk|fr|es|it|nl|pl|be|ie|com|ca|com\.au|co\.jp|in|com\.br|com\.mx|ae|sa|eg|sg|com\.tr)$/i.test(u.hostname)) return url;
+    u.searchParams.set("tag", AMAZON_TAG);
+    return u.toString();
+  }catch(e){ return url; }
+}
+function dealLink(deal){ return amazonTagUrl(deal && deal.url ? deal.url : ""); }
+
 /* SaleRadar — single-page app. Real deals from data/deals.json,
    owner curation from data/curation.json, UI in English / العربية / Svenska. */
 
@@ -88,7 +101,7 @@ const I18N = {
     aboutApp:"About the app", contactUs:"Contact us",
     footerText:"Curated deals from trusted EU and global retailers — fashion, beauty, sports and travel shopping.",
     discoverTitle:"Discover", partnerStores:"Partner stores", codesTitle:"Discount codes", copyCode:"Copy code", codeCopied:"Copied \u2713", codeExpires:"Expires", codeNote:"Official codes from partner stores. Check terms at checkout.", brandsTitle:"Brands",
-    partnerNote:"SaleRadar may earn a commission when you buy through these links — at no extra cost to you.", company:"COMPANY", about:"About", blog:"Blog", privacy:"Privacy",
+    partnerNote:"SaleRadar may earn a commission when you buy through these links — at no extra cost to you. As an Amazon Associate, SaleRadar earns from qualifying purchases.", company:"COMPANY", about:"About", blog:"Blog", privacy:"Privacy",
     contact:"Contact", disclosure:"Disclosure", terms:"Terms", faq:"FAQ",
     timeAgo:mins=>mins<60?mins+" min ago":mins<1440?Math.round(mins/60)+" h ago":Math.round(mins/1440)+" d ago",
     approx:"approx.", approxNote:"The converted price is approximate (ECB reference rates, 18 Dec 2026). The original-currency price beside it is what the source states; always confirm the final price at the store.", sourceNote:"“View deal” opens the original deal post, where you continue to the store. Always confirm the final price there.",
@@ -180,7 +193,7 @@ const I18N = {
     aboutApp:"عن التطبيق", contactUs:"تواصل معانا",
     footerText:"صفقات مختارة من متاجر موثوقة في أوروبا والعالم — أزياء وجمال ورياضة ومستلزمات سفر.",
     discoverTitle:"اكتشف", partnerStores:"متاجر شريكة", codesTitle:"أكواد الخصم", copyCode:"انسخ الكود", codeCopied:"تم النسخ \u2713", codeExpires:"ينتهي", codeNote:"أكواد رسمية من المتاجر الشريكة. تحقق من الشروط عند الدفع.", brandsTitle:"الماركات",
-    partnerNote:"قد يحصل SaleRadar على عمولة عند الشراء عبر هذه الروابط — دون أي تكلفة إضافية عليك.", company:"الشركة", about:"من نحن", blog:"المدونة", privacy:"الخصوصية",
+    partnerNote:"قد يحصل SaleRadar على عمولة عند الشراء عبر هذه الروابط — دون أي تكلفة إضافية عليك. وبصفته شريكاً لأمازون، يحقق SaleRadar عمولة من عمليات الشراء المؤهلة.", company:"الشركة", about:"من نحن", blog:"المدونة", privacy:"الخصوصية",
     contact:"اتصل بنا", disclosure:"الإفصاح", terms:"الشروط", faq:"الأسئلة الشائعة",
     timeAgo:mins=>mins<60?"قبل "+mins+" دقيقة":mins<1440?"قبل "+Math.round(mins/60)+" ساعة":"قبل "+Math.round(mins/1440)+" يوم",
     approx:"تقريبي", approxNote:"السعر المحوّل تقريبي (أسعار البنك المركزي الأوروبي المرجعية، 18 ديسمبر 2026). السعر بالعملة الأصلية بجانبه هو ما ذكره المصدر؛ تأكد دائماً من السعر النهائي عند المتجر.", sourceNote:"زر «عرض الصفقة» يفتح منشور الصفقة الأصلي، ومن هناك تكمل إلى المتجر. تأكد دائماً من السعر النهائي هناك.",
@@ -272,7 +285,7 @@ const I18N = {
     aboutApp:"Om appen", contactUs:"Kontakta oss",
     footerText:"Utvalda fynd från betrodda återförsäljare i EU och världen — mode, skönhet, sport och reseshopping.",
     discoverTitle:"Upptäck", partnerStores:"Partnerbutiker", codesTitle:"Rabattkoder", copyCode:"Kopiera kod", codeCopied:"Kopierad \u2713", codeExpires:"Gäller till", codeNote:"Officiella koder från partnerbutiker. Kontrollera villkoren i kassan.", brandsTitle:"Varumärken",
-    partnerNote:"SaleRadar kan få provision när du handlar via dessa länkar — utan extra kostnad för dig.", company:"FÖRETAG", about:"Om oss", blog:"Blogg", privacy:"Integritet",
+    partnerNote:"SaleRadar kan få provision när du handlar via dessa länkar — utan extra kostnad för dig. Som Amazon Associate tjänar SaleRadar på kvalificerade köp.", company:"FÖRETAG", about:"Om oss", blog:"Blogg", privacy:"Integritet",
     contact:"Kontakt", disclosure:"Upplysning", terms:"Villkor", faq:"Vanliga frågor",
     timeAgo:mins=>mins<60?mins+" min sedan":mins<1440?Math.round(mins/60)+" tim sedan":Math.round(mins/1440)+" d sedan",
     approx:"ca", approxNote:"Det omräknade priset är ungefärligt (ECB:s referenskurser, 18 dec 2026). Priset i originalvaluta bredvid är det källan anger; bekräfta alltid slutpriset hos butiken.", sourceNote:"”Visa fynd” öppnar det ursprungliga fyndinlägget, där du går vidare till butiken. Bekräfta alltid slutpriset där.",
@@ -551,7 +564,7 @@ function dealCard(deal, compact) {
         ${originalPrice(deal) ? `<span class="deal-approx">${esc(originalPrice(deal))}</span>` : ""}
       </div>
       <div class="deal-meta">${metaLine(deal)}</div>
-      <a class="btn btn-dark deal-cta" href="${esc(deal.url)}" target="_blank" rel="noopener nofollow">${esc(t().viewDeal)}</a>
+      <a class="btn btn-dark deal-cta" href="${esc(dealLink(deal))}" target="_blank" rel="noopener nofollow">${esc(t().viewDeal)}</a>
     </div>
   </article>`;
 }
@@ -587,7 +600,7 @@ function featuredCard(deal) {
         ${originalPrice(deal) ? `<span class="deal-approx">${esc(originalPrice(deal))}</span>` : ""}
       </div>
       <div class="deal-meta">${metaLine(deal)}</div>
-      <a class="btn btn-dark deal-cta" href="${esc(deal.url)}" target="_blank" rel="noopener nofollow">${esc(t().viewDeal)}</a>
+      <a class="btn btn-dark deal-cta" href="${esc(dealLink(deal))}" target="_blank" rel="noopener nofollow">${esc(t().viewDeal)}</a>
     </div>
   </article>`;
 }
@@ -621,7 +634,7 @@ function openDealDetail(url) {
       <div class="deal-meta">${esc(deal.source)} · ${esc(countryLabel(deal))}${deal.published_at ? " · " + esc(timeAgo(deal.published_at)) : ""}${isNew(deal) ? ` · <span class="meta-new">● ${esc(t().newBadge)}</span>` : ""}</div>
       ${deal.excerpt ? `<p class="detail-excerpt" dir="auto">${esc(deal.excerpt)}</p>` : ""}
       <p class="detail-note">${esc(t().sourceNote)}</p>
-      <a class="btn btn-dark deal-cta" href="${esc(deal.url)}" target="_blank" rel="noopener nofollow">${esc(t().viewDeal)}</a>
+      <a class="btn btn-dark deal-cta" href="${esc(dealLink(deal))}" target="_blank" rel="noopener nofollow">${esc(t().viewDeal)}</a>
       <div class="detail-actions">
         <button type="button" class="mini-btn" data-save="${esc(deal.url)}" aria-pressed="${saved}">${saved ? "♥" : "♡"} ${esc(t().saveDeal)}</button>
         <button type="button" class="mini-btn" data-share="${esc(deal.url)}">${esc(t().share)}</button>
