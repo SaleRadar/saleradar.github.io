@@ -100,7 +100,11 @@ const I18N = {
     installGotIt:"Got it",
     aboutApp:"About the app", contactUs:"Contact us",
     footerText:"Curated deals from trusted EU and global retailers — fashion, beauty, sports and travel shopping.",
-    discoverTitle:"Discover", partnerStores:"Partner stores", codesTitle:"Discount codes", copyCode:"Copy code", codeCopied:"Copied \u2713", codeExpires:"Expires", codeNote:"Official codes from partner stores. Check terms at checkout.", brandsTitle:"Brands",
+    discoverTitle:"Discover", seasonsTitle:"Sale seasons",
+    quickTabsLabel:"Quick views", tabEndingSoon:"Ending soon",
+    endingNote:"Oldest deals first — closest to leaving SaleRadar (deals are removed after 14 days). Each store sets its own end time, so check the price there.",
+    trustLine:"Ranked by discount, brand and your country — not by our commission.",
+    partnerStores:"Partner stores", codesTitle:"Discount codes", copyCode:"Copy code", codeCopied:"Copied \u2713", codeExpires:"Expires", codeNote:"Official codes from partner stores. Check terms at checkout.", brandsTitle:"Brands",
     partnerNote:"SaleRadar may earn a commission when you buy through these links — at no extra cost to you. As an Amazon Associate, SaleRadar earns from qualifying purchases.", company:"COMPANY", about:"About", blog:"Blog", privacy:"Privacy",
     contact:"Contact", disclosure:"Disclosure", terms:"Terms", faq:"FAQ",
     timeAgo:mins=>mins<60?mins+" min ago":mins<1440?Math.round(mins/60)+" h ago":Math.round(mins/1440)+" d ago",
@@ -192,7 +196,11 @@ const I18N = {
     installGotIt:"فهمت",
     aboutApp:"عن التطبيق", contactUs:"تواصل معانا",
     footerText:"صفقات مختارة من متاجر موثوقة في أوروبا والعالم — أزياء وجمال ورياضة ومستلزمات سفر.",
-    discoverTitle:"اكتشف", partnerStores:"متاجر شريكة", codesTitle:"أكواد الخصم", copyCode:"انسخ الكود", codeCopied:"تم النسخ \u2713", codeExpires:"ينتهي", codeNote:"أكواد رسمية من المتاجر الشريكة. تحقق من الشروط عند الدفع.", brandsTitle:"الماركات",
+    discoverTitle:"اكتشف", seasonsTitle:"مواسم التخفيضات",
+    quickTabsLabel:"عروض سريعة", tabEndingSoon:"ينتهي قريباً",
+    endingNote:"العروض الأقدم أولاً — الأقرب لمغادرة SaleRadar (تُحذف العروض بعد 14 يوماً). كل متجر يحدد وقت انتهائه بنفسه، فتحقق من السعر عنده.",
+    trustLine:"يُرتَّب حسب الخصم والماركة وبلدك — لا حسب عمولتنا.",
+    partnerStores:"متاجر شريكة", codesTitle:"أكواد الخصم", copyCode:"انسخ الكود", codeCopied:"تم النسخ \u2713", codeExpires:"ينتهي", codeNote:"أكواد رسمية من المتاجر الشريكة. تحقق من الشروط عند الدفع.", brandsTitle:"الماركات",
     partnerNote:"قد يحصل SaleRadar على عمولة عند الشراء عبر هذه الروابط — دون أي تكلفة إضافية عليك. وبصفته شريكاً لأمازون، يحقق SaleRadar عمولة من عمليات الشراء المؤهلة.", company:"الشركة", about:"من نحن", blog:"المدونة", privacy:"الخصوصية",
     contact:"اتصل بنا", disclosure:"الإفصاح", terms:"الشروط", faq:"الأسئلة الشائعة",
     timeAgo:mins=>mins<60?"قبل "+mins+" دقيقة":mins<1440?"قبل "+Math.round(mins/60)+" ساعة":"قبل "+Math.round(mins/1440)+" يوم",
@@ -284,7 +292,11 @@ const I18N = {
     installGotIt:"Förstått",
     aboutApp:"Om appen", contactUs:"Kontakta oss",
     footerText:"Utvalda fynd från betrodda återförsäljare i EU och världen — mode, skönhet, sport och reseshopping.",
-    discoverTitle:"Upptäck", partnerStores:"Partnerbutiker", codesTitle:"Rabattkoder", copyCode:"Kopiera kod", codeCopied:"Kopierad \u2713", codeExpires:"Gäller till", codeNote:"Officiella koder från partnerbutiker. Kontrollera villkoren i kassan.", brandsTitle:"Varumärken",
+    discoverTitle:"Upptäck", seasonsTitle:"Reasäsonger",
+    quickTabsLabel:"Snabbvyer", tabEndingSoon:"Slutar snart",
+    endingNote:"Äldsta fynden först — närmast att lämna SaleRadar (fynd tas bort efter 14 dagar). Varje butik sätter sin egen sluttid, så kontrollera priset där.",
+    trustLine:"Sorterat efter rabatt, varumärke och ditt land — inte efter vår provision.",
+    partnerStores:"Partnerbutiker", codesTitle:"Rabattkoder", copyCode:"Kopiera kod", codeCopied:"Kopierad \u2713", codeExpires:"Gäller till", codeNote:"Officiella koder från partnerbutiker. Kontrollera villkoren i kassan.", brandsTitle:"Varumärken",
     partnerNote:"SaleRadar kan få provision när du handlar via dessa länkar — utan extra kostnad för dig. Som Amazon Associate tjänar SaleRadar på kvalificerade köp.", company:"FÖRETAG", about:"Om oss", blog:"Blogg", privacy:"Integritet",
     contact:"Kontakt", disclosure:"Upplysning", terms:"Villkor", faq:"Vanliga frågor",
     timeAgo:mins=>mins<60?mins+" min sedan":mins<1440?Math.round(mins/60)+" tim sedan":Math.round(mins/1440)+" d sedan",
@@ -363,7 +375,7 @@ const state = {
   alerts: store.get("alerts", []),
   outfits: store.get("outfits", []),
   outfit: null,
-  quick: "all", giftWho: null, giftBudget: null, expandedDept: null,
+  quick: "all", tab: "best", giftWho: null, giftBudget: null, expandedDept: null,
   board: store.get("board", {}), pickerSlot: null, detailUrl: null,
 };
 if (!I18N[state.lang]) state.lang = "en";
@@ -462,6 +474,32 @@ function quickLabel(q) {
   if (q === "under20") return t().underLabel(budgetLabel(20));
   if (q === "under50") return t().underLabel(budgetLabel(50));
   return t().quick[q];
+}
+/* "Under 300 kr" quick tab: a fixed 300 SEK budget, converted to
+   the visitor's currency for the label and compared in EUR so the
+   same deals match whatever country is selected. */
+const UNDER300_EUR = 300 / FX_PER_EUR.SEK;
+function isUnder300(deal) {
+  const v = eurValue(deal);
+  return v != null && v <= UNDER300_EUR;
+}
+function under300Label() {
+  const label = budgetLabel(UNDER300_EUR);
+  return t().underLabel(displayCurrency() === "SEK" ? label : "\u2248 " + label);
+}
+function tabLabel(tab) {
+  if (tab === "newToday") return t().quick.newToday;
+  if (tab === "endingSoon") return t().tabEndingSoon;
+  if (tab === "under300") return under300Label();
+  return t().sorts.discount; /* "Best deals" */
+}
+const QUICK_TABS = ["best", "newToday", "endingSoon", "under300"];
+function tabMatches(tab, deal) {
+  if (tab === "newToday") return isNew(deal);
+  if (tab === "endingSoon")
+    return !!deal.published_at && !isNaN(new Date(deal.published_at).getTime());
+  if (tab === "under300") return isUnder300(deal);
+  return true;
 }
 function priceLabel(deal) {
   const orig = originalPrice(deal);
@@ -730,7 +768,9 @@ function dealRankScore(deal) {
     (isKnownBrand(deal) ? KNOWN_BRAND_BONUS : 0) +
     countryBoost(deal);
 }
-function filteredDeals() {
+/* Deals after every filter except the quick tab, so tab counts
+   always match what tapping the tab will show. */
+function baseFilteredDeals() {
   let list = state.deals.slice();
   if (state.region !== "all") list = list.filter(d => (d.region || (d.country === "US" ? "america" : "europe")) === state.region);
   if (state.department !== "all") list = list.filter(d => d.department === state.department);
@@ -746,6 +786,24 @@ function filteredDeals() {
     const q = state.query.toLowerCase();
     list = list.filter(d => (allTitles(d) + " " + (d.excerpt || "") + " " + d.source + " " + (d.brand || ""))
       .toLowerCase().includes(q));
+  }
+  return list;
+}
+function filteredDeals() {
+  let list = baseFilteredDeals();
+  if (state.tab !== "best")
+    list = list.filter(d => tabMatches(state.tab, d));
+  /* Date tabs sort by age: New today newest first; Ending soon
+     oldest first (closest to the 14-day removal, the honest proxy
+     for "ending" — store end times are not known). Best deals and
+     Under 300 keep the chosen sort (default: discount + known
+     brand + country-first ranking). */
+  if (state.tab === "newToday" || state.tab === "endingSoon") {
+    const dir = state.tab === "newToday" ? -1 : 1;
+    list.sort((a, b) => dir *
+      ((a.published_at || "").localeCompare(b.published_at || "")) ||
+      dealRankScore(b) - dealRankScore(a));
+    return list;
   }
   const by = {
     newest: (a, b) => (b.published_at || "").localeCompare(a.published_at || ""),
@@ -817,18 +875,19 @@ function isBrowseHome() {
   return currentView === "browse" && state.department === "all" &&
     state.subcategory === "all" && state.brand === "all" && !state.query &&
     state.minDiscount === 0 && state.quick === "all" &&
+    state.tab === "best" &&
     state.region === "all" && state.page === 1;
 }
 function snapshotState() {
   return {view: currentView, department: state.department,
     subcategory: state.subcategory, brand: state.brand, query: state.query,
     region: state.region, minDiscount: state.minDiscount, sort: state.sort,
-    quick: state.quick, page: state.page, expandedDept: state.expandedDept,
+    quick: state.quick, tab: state.tab, page: state.page, expandedDept: state.expandedDept,
     scrollY: window.scrollY || 0};
 }
 function sameSnapshot(a, b) {
   return ["view","department","subcategory","brand","query","region",
-    "minDiscount","sort","quick","page"].every(k => a[k] === b[k]);
+    "minDiscount","sort","quick","tab","page"].every(k => a[k] === b[k]);
 }
 function pushHistory() {
   const snap = snapshotState();
@@ -856,7 +915,8 @@ function restoreSnapshot(snap) {
   state.department = snap.department; state.subcategory = snap.subcategory;
   state.brand = snap.brand; state.query = snap.query;
   state.region = snap.region; state.minDiscount = snap.minDiscount;
-  state.sort = snap.sort; state.quick = snap.quick; state.page = snap.page;
+  state.sort = snap.sort; state.quick = snap.quick;
+  state.tab = snap.tab || "best"; state.page = snap.page;
   state.expandedDept = snap.expandedDept;
   $("searchInput").value = state.query;
   if (!VIEWS.includes(snap.view)) snap.view = "browse";
@@ -891,6 +951,7 @@ function goHome() {
 
 function renderBrowse() {
   renderDeptChips();
+  renderQuickTabs();
   renderBrandStrip();
   renderPartnerStores();
   const list = filteredDeals();
@@ -913,7 +974,7 @@ function renderBrowse() {
   updateBackBtn();
   const noFilters = state.department === "all" && state.subcategory === "all" &&
     state.brand === "all" && !state.query && state.minDiscount === 0 &&
-    state.quick === "all" && state.region === "all";
+    state.quick === "all" && state.tab === "best" && state.region === "all";
   const feat = noFilters ? featuredDeal() : null;
   $("topDealsSection").hidden = !feat;
   $("featuredDeal").innerHTML = feat ? featuredCard(feat) : "";
@@ -981,7 +1042,7 @@ function renderPartnerStores() {
   if (home && homeList) {
     const noFilters = state.department === "all" && state.subcategory === "all" &&
       state.brand === "all" && !state.query && state.minDiscount === 0 &&
-      state.quick === "all" && state.region === "all";
+      state.quick === "all" && state.tab === "best" && state.region === "all";
     home.hidden = !stores.length || !noFilters;
     homeList.innerHTML = stores.map(row).join("");
   }
@@ -1020,6 +1081,28 @@ function openDeepLinkedDeal() {
   if (!deal) return false;
   openDealDetail(deal.url);
   return true;
+}
+/* Quick tabs: one slim row — Best deals / New today / Ending
+   soon / Under 300 kr. Counts are computed on the pool left by
+   the other filters (department, brand, search…), so a tab count
+   always matches the grid it opens, and tabs combine sensibly
+   with a chosen department or brand. */
+function renderQuickTabs() {
+  const box = $("quickTabs");
+  if (!box) return;
+  const pool = baseFilteredDeals();
+  box.setAttribute("aria-label", t().quickTabsLabel);
+  box.innerHTML = QUICK_TABS.map(tab => {
+    const n = tab === "best" ? pool.length
+      : pool.filter(d => tabMatches(tab, d)).length;
+    return `<button type="button" role="tab" class="chip quick-tab${state.tab === tab ? " active" : ""}"
+      data-quick-tab="${tab}" aria-selected="${state.tab === tab}">${esc(tabLabel(tab))} <span class="chip-count">${n}</span></button>`;
+  }).join("");
+  const note = $("endingNote");
+  if (note) {
+    note.hidden = state.tab !== "endingSoon";
+    note.textContent = t().endingNote;
+  }
 }
 /* Department chips under search: visible entry to the six
    departments without opening the side menu. */
@@ -1149,7 +1232,7 @@ function renderMenu() {
   renderHeading();
 }
 function renderHeading() {
-  let title = t().allDeals;
+  let title = state.tab !== "best" ? tabLabel(state.tab) : t().allDeals;
   if (state.department !== "all") {
     title = t().departments[state.department] || title;
     if (state.subcategory !== "all")
@@ -1174,6 +1257,7 @@ function clearAllFilters(push = true) {
   state.department = "all"; state.subcategory = "all"; state.brand = "all";
   state.query = ""; state.region = "all"; state.expandedDept = null;
   state.minDiscount = 0; state.sort = "discount"; state.quick = "all";
+  state.tab = "best";
   state.page = 1;
   $("searchInput").value = "";
   renderMenu(); renderBrowse();
@@ -1593,7 +1677,7 @@ function bindEvents() {
       state.expandedDept = dept;
     }
     state.brand = "all"; state.query = ""; state.region = "all";
-    state.minDiscount = 0; state.quick = "all"; state.page = 1;
+    state.minDiscount = 0; state.quick = "all"; state.tab = "best"; state.page = 1;
     const si2 = $("searchInput"); if (si2) si2.value = "";
     goBrowse(); renderMenu(); renderBrowse();
     if (dept === "all") closeDrawerIfMobile();
@@ -1817,8 +1901,16 @@ function bindEvents() {
     state.department = dept; state.subcategory = "all";
     state.expandedDept = dept === "all" ? null : dept;
     state.brand = "all"; state.query = ""; state.region = "all";
-    state.minDiscount = 0; state.quick = "all"; state.page = 1;
+    state.minDiscount = 0; state.quick = "all"; state.tab = "best"; state.page = 1;
     const si = $("searchInput"); if (si) si.value = "";
+    renderMenu(); renderBrowse();
+  });
+  const quickTabs = $("quickTabs");
+  if (quickTabs) quickTabs.addEventListener("click", e => {
+    const btn = e.target.closest("[data-quick-tab]"); if (!btn) return;
+    if (btn.dataset.quickTab === state.tab) return;
+    pushHistory();
+    state.tab = btn.dataset.quickTab; state.page = 1;
     renderMenu(); renderBrowse();
   });
   const brandChips = $("brandChips");
@@ -1833,7 +1925,7 @@ function bindEvents() {
     state.department = "all"; state.subcategory = "all";
     state.expandedDept = null;
     state.brand = brand; state.query = ""; state.region = "all";
-    state.minDiscount = 0; state.quick = "all"; state.page = 1;
+    state.minDiscount = 0; state.quick = "all"; state.tab = "best"; state.page = 1;
     const si = $("searchInput"); if (si) si.value = "";
     renderMenu(); renderBrowse();
     const head = document.querySelector(".section-head");
