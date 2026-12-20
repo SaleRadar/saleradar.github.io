@@ -104,6 +104,7 @@ const I18N = {
     quickTabsLabel:"Quick views", tabEndingSoon:"Ending soon",
     endingNote:"Oldest deals first — closest to leaving SaleRadar (deals are removed after 14 days). Each store sets its own end time, so check the price there.",
     trustLine:"Ranked by discount, brand and your country — not by our commission.",
+    tickerDeals:n=>n+" live deals across Europe", tickerNew:n=>n+" new in the last 24 hours",
     seasonBannerMore:"Sale seasons ›", seasonDismiss:"Dismiss",
     seasonBanners:{mellandagsreaTeaser:"Mellandagsrea starts 26 December — Sweden's big after-Christmas sale is coming.",mellandagsrea:"Mellandagsrea is on — Sweden's after-Christmas sale runs until 6 January. Each store sets its own dates.",january:"January sales are on across Europe — many stores clear winter stock this month.",summer:"Summer sales are on across Europe — many stores discount spring and summer stock now.",backToSchool:"Back-to-school season — kids' clothing, shoes and backpacks are often discounted now.",singlesDay:"Singles Day (11.11) is here — many online stores run short sales around 11 November.",blackFriday:"Black Friday week — many stores discount heavily this week. Check the final price at the store."},
     partnerStores:"Partner stores", codesTitle:"Discount codes", copyCode:"Copy code", codeCopied:"Copied \u2713", codeExpires:"Expires", codeNote:"Official codes from partner stores. Check terms at checkout.", brandsTitle:"Brands",
@@ -202,6 +203,7 @@ const I18N = {
     quickTabsLabel:"عروض سريعة", tabEndingSoon:"ينتهي قريباً",
     endingNote:"العروض الأقدم أولاً — الأقرب لمغادرة SaleRadar (تُحذف العروض بعد 14 يوماً). كل متجر يحدد وقت انتهائه بنفسه، فتحقق من السعر عنده.",
     trustLine:"يُرتَّب حسب الخصم والماركة وبلدك — لا حسب عمولتنا.",
+    tickerDeals:n=>n+" عرضاً حياً في أوروبا", tickerNew:n=>n+" عرضاً جديداً خلال آخر 24 ساعة",
     seasonBannerMore:"مواسم التخفيضات ›", seasonDismiss:"إغلاق",
     seasonBanners:{mellandagsreaTeaser:"تبدأ تخفيضات Mellandagsrea في 26 ديسمبر — تخفيضات ما بعد عيد الميلاد الكبرى في السويد قادمة.",mellandagsrea:"بدأت تخفيضات Mellandagsrea — تخفيضات ما بعد عيد الميلاد في السويد مستمرة حتى 6 يناير، وكل متجر يحدد مواعيده بنفسه.",january:"تخفيضات يناير جارية في أوروبا — متاجر كثيرة تصفّي بضاعة الشتاء هذا الشهر.",summer:"تخفيضات الصيف جارية في أوروبا — متاجر كثيرة تخفّض بضاعة الربيع والصيف الآن.",backToSchool:"موسم العودة إلى المدارس — ملابس الأطفال والأحذية والحقائب المدرسية غالباً ما تكون مخفّضة الآن.",singlesDay:"يوم العزّاب 11.11 وصل — متاجر إلكترونية كثيرة تقدّم تخفيضات قصيرة حول 11 نوفمبر.",blackFriday:"أسبوع الجمعة السوداء — متاجر كثيرة تقدّم خصومات كبيرة هذا الأسبوع، تحققوا من السعر النهائي عند المتجر."},
     partnerStores:"متاجر شريكة", codesTitle:"أكواد الخصم", copyCode:"انسخ الكود", codeCopied:"تم النسخ \u2713", codeExpires:"ينتهي", codeNote:"أكواد رسمية من المتاجر الشريكة. تحقق من الشروط عند الدفع.", brandsTitle:"الماركات",
@@ -300,6 +302,7 @@ const I18N = {
     quickTabsLabel:"Snabbvyer", tabEndingSoon:"Slutar snart",
     endingNote:"Äldsta fynden först — närmast att lämna SaleRadar (fynd tas bort efter 14 dagar). Varje butik sätter sin egen sluttid, så kontrollera priset där.",
     trustLine:"Sorterat efter rabatt, varumärke och ditt land — inte efter vår provision.",
+    tickerDeals:n=>n+" aktuella fynd i Europa", tickerNew:n=>n+" nya senaste dygnet",
     seasonBannerMore:"Reasäsonger ›", seasonDismiss:"Stäng",
     seasonBanners:{mellandagsreaTeaser:"Mellandagsrean börjar 26 december — Sveriges stora rea efter jul är på väg.",mellandagsrea:"Mellandagsrean är igång — pågår till 6 januari. Varje butik sätter sina egna datum.",january:"Januarirean är igång i Europa — många butiker rear ut vintervaror den här månaden.",summer:"Sommarrean är igång i Europa — många butiker rear vår- och sommarvaror nu.",backToSchool:"Skolstartssäsong — barnkläder, skor och ryggsäckar är ofta på rea nu.",singlesDay:"Singles Day (11.11) är här — många nätbutiker har korta reor runt 11 november.",blackFriday:"Black Friday-veckan — många butiker rear kraftigt den här veckan. Kontrollera slutpriset hos butiken."},
     partnerStores:"Partnerbutiker", codesTitle:"Rabattkoder", copyCode:"Kopiera kod", codeCopied:"Kopierad \u2713", codeExpires:"Gäller till", codeNote:"Officiella koder från partnerbutiker. Kontrollera villkoren i kassan.", brandsTitle:"Varumärken",
@@ -1011,6 +1014,7 @@ function renderBrowse() {
   const noFilters = state.department === "all" && state.subcategory === "all" &&
     state.brand === "all" && !state.query && state.minDiscount === 0 &&
     state.quick === "all" && state.tab === "best" && state.region === "all";
+  renderHeroTicker(noFilters);
   const feat = noFilters ? featuredDeal() : null;
   $("topDealsSection").hidden = !feat;
   $("featuredDeal").innerHTML = feat ? featuredCard(feat) : "";
@@ -1139,6 +1143,44 @@ function renderQuickTabs() {
    department from the live catalogue, so pictures refresh with
    every import. "All deals" circle first, featured deal image.
    Tap behaviour is unchanged: fresh-start department filter. */
+/* A department circle must read at a glance (Aso 2026-12-20):
+   Women = women's clothing, not a lone shoe/bag; Men = men's
+   clothing, not shoes; Kids = kids' clothing, not LEGO/toys.
+   Representativeness (subcategory + title keywords) outweighs
+   discount size; discount only decides inside a similar tier. */
+const DEPT_CIRCLE_PREFS = {
+  women:  { good: { clothing: 120 }, bad: { shoes: -90, bags: -80, accessories: -70 },
+            words: /\b(dress|coat|jacket|skirt|blouse|sweater|cardigan|jeans|trousers|top|women|ladies|kleid|mantel|robe|vestido|jurk|sukienka)\b/i,
+            avoid: /\b(shoes|sneakers|boots|heels|bag|handbag|purse|schuhe|tasche)\b/i },
+  men:    { good: { clothing: 120 }, bad: { shoes: -90, perfume: -80, grooming: -70, accessories: -60 },
+            words: /\b(jacket|shirt|hoodie|coat|sweater|jeans|trousers|polo|men|herren|veste|chaqueta|jas|kurtka)\b/i,
+            avoid: /\b(shoes|sneakers|boots|perfume|eau de|schuhe)\b/i },
+  kids:   { good: { clothing: 120, baby: 70 }, bad: { toys: -120, shoes: -80 },
+            words: /\b(kids|children|girls|boys|baby|dress|jacket|coat|set|pyjama|pajama|kinder|enfant|niños|dzieci)\b/i,
+            avoid: /\b(lego|toy|toys|game|puzzle|doll|socks|headset|walkie|backpack|stroller|wagon|spielzeug|jouet|juguete|zabawka)\b/i },
+  beauty: { good: { makeup: 120, perfume: 110, skincare: 110, hair: 60 }, bad: { devices: -60 },
+            words: /\b(lipstick|foundation|mascara|perfume|parfum|skincare|serum|cream|makeup|eau de)\b/i,
+            avoid: /\b(dryer|straightener|device|trimmer|shaver)\b/i },
+  sports: { good: { clothing: 110, shoes: 100, fitness: 50, outdoor: 50 }, bad: { cycling: -50, tech: -60 },
+            words: /\b(leggings|shorts|jacket|shoes|sneakers|trainers|running|sportswear|hoodie)\b/i,
+            avoid: /\b(bike|bicycle|watch|gps|computer)\b/i },
+  travel: { good: { luggage: 120, backpacks: 110 }, bad: { accessories: -60, organizers: -50 },
+            words: /\b(suitcase|luggage|backpack|trolley|koffer|valise|maleta|plecak|rygsæk|resväska)\b/i,
+            avoid: /\b(adapter|organizer|organiser|pillow|tag)\b/i },
+};
+function deptCircleScore(department, deal) {
+  const pref = DEPT_CIRCLE_PREFS[department];
+  if (!pref) return 0;
+  const title = `${deal.title_en || ""} ${deal.title || ""}`;
+  let score = (pref.good[deal.subcategory] || 0) + (pref.bad[deal.subcategory] || 0);
+  if (pref.words.test(title)) score += 25;
+  if (/\b(dress|jacket|coat|hoodie|sweatshirt|t-shirt|fleece|pyjama|pajama|jeans|shirt|blouse|skirt|suitcase|backpack|lipstick|foundation|perfume)\b/i.test(title)) score += 30;
+  if (pref.avoid.test(title)) score -= 45;
+  /* Generic store-sale/code posts usually carry a logo image, not
+     a product a visitor can recognise as the department. */
+  if (/(% off|spend|with code|selected|many items|up to|extra \d)/i.test(title)) score -= 55;
+  return score;
+}
 function deptCircleImage(department, excludeImage) {
   let pool = state.deals.filter(d => d.image &&
     (department === "all" || d.department === department));
@@ -1147,9 +1189,11 @@ function deptCircleImage(department, excludeImage) {
   if (excludeImage && pool.some(d => d.image !== excludeImage))
     pool = pool.filter(d => d.image !== excludeImage);
   if (!pool.length) return "";
+  const score = d => deptCircleScore(department, d) +
+    (hasVerifiedDiscount(d) ? 8 : 0) +
+    Math.min(effectiveDiscountPct(d), 90) * 0.3;
   return pool.slice().sort((a, b) =>
-    (hasVerifiedDiscount(b) ? 1 : 0) - (hasVerifiedDiscount(a) ? 1 : 0) ||
-    effectiveDiscountPct(b) - effectiveDiscountPct(a) ||
+    score(b) - score(a) ||
     dealRankScore(b) - dealRankScore(a) ||
     (b.published_at || "").localeCompare(a.published_at || ""))[0].image;
 }
@@ -1195,6 +1239,144 @@ function renderBrandStrip() {
   box.innerHTML = brands.map(b =>
     `<button type="button" class="chip brand-chip${state.brand === b ? " active" : ""}"
       data-brand-chip="${esc(b)}" aria-pressed="${state.brand === b}">${esc(b)} <span class="chip-count">${counts[b]}</span></button>`).join("");
+}
+
+/* ---------- hero slider + moving ticker (Aso, 2026-12-20) ----------
+   SHEIN-style life on the homepage without clutter: a compact
+   auto-rotating banner of the strongest discounted known-brand
+   deals (tap opens the deal sheet) and a slim moving-text ticker
+   with honest announcements only — season, real deal count, real
+   new-today count, trust line. Both rebuild from the catalogue on
+   every import, show only on the unfiltered homepage, and respect
+   prefers-reduced-motion. */
+let heroIndex = 0, heroCount = 0, heroTimer = null;
+let heroPaused = false, heroSignature = "";
+function heroDeals() {
+  const feat = featuredDeal();
+  const pool = state.deals.filter(d => d.image && d.price != null &&
+    hasVerifiedDiscount(d) && (!feat || d.url !== feat.url))
+    .sort(bestDealsCompare);
+  const picked = [], brands = new Set(), images = new Set();
+  const take = d => {
+    if (picked.length >= 5 || images.has(d.image)) return;
+    if (d.brand && brands.has(d.brand)) return;
+    picked.push(d); images.add(d.image);
+    if (d.brand) brands.add(d.brand);
+  };
+  pool.filter(isKnownBrand).forEach(take);
+  if (picked.length < 4) pool.forEach(take);
+  return picked;
+}
+function tickerItems() {
+  const items = [];
+  const season = currentSeason(new Date());
+  if (season && t().seasonBanners[season.key])
+    items.push(t().seasonBanners[season.key]);
+  items.push(t().tickerDeals(state.deals.length));
+  const fresh = state.deals.filter(isNew).length;
+  if (fresh > 0) items.push(t().tickerNew(fresh));
+  items.push(t().trustLine);
+  return items;
+}
+function reducedMotion() {
+  return typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+function setHeroSlide(i) {
+  if (!heroCount) return;
+  heroIndex = ((i % heroCount) + heroCount) % heroCount;
+  const track = $("heroTrack");
+  if (track) track.style.transform =
+    "translateX(" + (-heroIndex * 100) + "%)";
+  document.querySelectorAll(".hero-slide").forEach((el, n) =>
+    el.setAttribute("aria-hidden", String(n !== heroIndex)));
+  document.querySelectorAll(".hero-dot").forEach((el, n) => {
+    el.classList.toggle("active", n === heroIndex);
+    el.setAttribute("aria-selected", String(n === heroIndex));
+  });
+}
+function startHeroTimer() {
+  if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
+  if (heroCount < 2 || reducedMotion()) return;
+  heroTimer = setInterval(() => {
+    const box = $("heroSlider");
+    if (heroPaused || document.hidden || !box || box.hidden) return;
+    setHeroSlide(heroIndex + 1);
+  }, 4200);
+}
+function renderHeroTicker(show) {
+  const ticker = $("ticker"), slider = $("heroSlider");
+  if (!ticker || !slider) return;
+  const deals = show ? heroDeals() : [];
+  const items = show ? tickerItems() : [];
+  const signature = [show, state.lang, state.country || "",
+    state.deals.length, items.join("|"),
+    deals.map(d => d.url).join("|")].join("::");
+  ticker.hidden = !show || !items.length;
+  slider.hidden = !show || !deals.length;
+  if (signature === heroSignature) { startHeroTimer(); return; }
+  heroSignature = signature;
+  const copy = hiddenCopy => `<span class="ticker-copy"${hiddenCopy ? ' aria-hidden="true"' : ""}>` +
+    items.map(x => `<span class="ticker-item" dir="auto">${esc(x)}</span>` +
+      `<span class="ticker-sep" aria-hidden="true">✦</span>`).join("") + "</span>";
+  $("tickerTrack").innerHTML = items.length ? copy(false) + copy(true) : "";
+  heroCount = deals.length;
+  heroIndex = 0;
+  slider.setAttribute("aria-label", t().topDeals);
+  $("heroTrack").innerHTML = deals.map(d => {
+    const pct = d.discount_pct || effectiveDiscountPct(d);
+    return `<article class="hero-slide" data-open-deal="${esc(d.url)}"
+      role="button" tabindex="0" aria-label="${esc(dealTitle(d))}">
+      <div class="hero-copy" dir="${state.lang === "ar" ? "rtl" : "ltr"}">
+        <div class="hero-eyebrow">${esc(t().topDeals)}</div>
+        <div class="hero-brand">${esc(d.brand || d.source || "")}</div>
+        <h3 class="hero-title">${esc(dealTitle(d))}</h3>
+        <div class="hero-price-row">
+          ${pct ? `<span class="hero-badge">-${pct}%</span>` : ""}
+          <span class="hero-price">${esc(fmtPrice(d))}</span>
+          ${oldPriceHtml(d)}
+        </div>
+      </div>
+      <div class="hero-media"><img ${imgAttrs(d, true)}></div>
+    </article>`;
+  }).join("");
+  $("heroDots").innerHTML = deals.map((d, n) =>
+    `<button type="button" class="hero-dot" role="tab"
+      data-hero-dot="${n}" aria-label="${esc((d.brand || "") + " " + (n + 1))}"></button>`).join("");
+  setHeroSlide(0);
+  startHeroTimer();
+}
+function bindHeroTicker() {
+  const slider = $("heroSlider");
+  if (!slider) return;
+  const pause = () => { heroPaused = true; };
+  const resume = () => { heroPaused = false; };
+  slider.addEventListener("mouseenter", pause);
+  slider.addEventListener("mouseleave", resume);
+  slider.addEventListener("focusin", pause);
+  slider.addEventListener("focusout", resume);
+  slider.addEventListener("touchstart", pause, {passive: true});
+  slider.addEventListener("touchend", resume, {passive: true});
+  let startX = null;
+  slider.addEventListener("pointerdown", e => { startX = e.clientX; pause(); });
+  slider.addEventListener("pointerup", e => {
+    resume();
+    if (startX == null) return;
+    const dx = e.clientX - startX; startX = null;
+    if (Math.abs(dx) < 40) return;
+    /* Swiping left advances in LTR; in Arabic the page is RTL, so
+       the natural advance swipe is to the right. */
+    const advance = state.lang === "ar" ? dx > 0 : dx < 0;
+    setHeroSlide(heroIndex + (advance ? 1 : -1));
+    startHeroTimer();
+  });
+  slider.addEventListener("pointercancel", () => { startX = null; resume(); });
+  $("heroDots").addEventListener("click", e => {
+    const dot = e.target.closest("[data-hero-dot]");
+    if (!dot) return;
+    setHeroSlide(Number(dot.dataset.heroDot));
+    startHeroTimer();
+  });
 }
 function renderMenu() {
   renderPartnerStores();
@@ -1692,6 +1874,7 @@ function route() {
 
 /* ---------- events ---------- */
 function bindEvents() {
+  bindHeroTicker();
   $("seasonBannerClose").addEventListener("click", () => {
     const banner = $("seasonBanner");
     const dismissed = store.get("seasonDismissed", {});

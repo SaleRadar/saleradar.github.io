@@ -744,3 +744,60 @@ html[dir="rtl"] .back-btn svg{transform:scaleX(-1)}
   height:33px;padding:0 9px;font-size:.74rem}
 .brand-chips{gap:5px}
 .brand-strip-label{font-size:.58rem}
+
+/* ===== Hero slider + moving ticker (Aso, 2026-12-20) =====
+   SHEIN-style living homepage: compact rotating banner of the
+   strongest discounted known-brand deals + slim moving-text
+   announcements. Homepage only; reduced-motion turns both still. */
+.ticker{overflow:hidden;background:var(--beige,#F3EAD9);
+  border:1px solid rgba(201,151,47,.45);border-radius:999px;
+  margin:0 0 8px;padding:5px 0;font-size:.72rem;font-weight:700;
+  color:var(--text);white-space:nowrap}
+.ticker-track{display:flex;width:max-content;
+  animation:ticker-move 36s linear infinite;will-change:transform}
+.ticker:hover .ticker-track,.ticker:active .ticker-track,
+.ticker:focus-within .ticker-track{animation-play-state:paused}
+.ticker-copy{display:inline-flex;align-items:center}
+.ticker-item{padding:0 10px;unicode-bidi:plaintext}
+.ticker-sep{color:var(--gold);font-size:.6rem}
+@keyframes ticker-move{from{transform:translateX(0)}
+  to{transform:translateX(-50%)}}
+
+.hero-slider{position:relative;margin:0 0 10px}
+.hero-viewport{overflow:hidden;border-radius:16px;
+  border:1px solid rgba(201,151,47,.5);background:var(--dark)}
+.hero-track{display:flex;transition:transform .55s ease;will-change:transform}
+.hero-slide{flex:0 0 100%;min-width:0;height:150px;display:flex;
+  cursor:pointer;color:#FFF8EC;background:var(--dark)}
+.hero-copy{flex:1 1 58%;min-width:0;padding:13px 15px;
+  display:flex;flex-direction:column;justify-content:center;gap:2px}
+.hero-eyebrow{font-size:.58rem;font-weight:800;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--gold)}
+.hero-brand{font-size:.95rem;font-weight:800;line-height:1.15;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-title{margin:0;font-size:.78rem;font-weight:600;line-height:1.35;
+  color:#E9DCC4;display:-webkit-box;-webkit-line-clamp:2;
+  -webkit-box-orient:vertical;overflow:hidden}
+.hero-price-row{display:flex;align-items:center;gap:7px;margin-top:5px;
+  flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+.hero-badge{background:#C0392B;color:#fff;font-size:.72rem;font-weight:800;
+  border-radius:7px;padding:2px 6px}
+.hero-price{font-size:1.05rem;font-weight:800;color:#fff}
+.hero-price-row .deal-old-wrap{color:#CBBFA5;font-size:.72rem}
+.hero-media{flex:0 0 42%;min-width:0;background:#F7F3EC;overflow:hidden}
+.hero-media img{width:100%;height:100%;object-fit:cover;
+  object-position:center;display:block}
+.hero-dots{position:absolute;left:15px;bottom:8px;display:flex;gap:5px;z-index:2}
+[dir="rtl"] .hero-dots{left:auto;right:15px}
+.hero-dot{width:7px;height:7px;border-radius:999px;border:none;padding:0;
+  background:rgba(255,248,236,.4);cursor:pointer;
+  transition:width .3s ease,background .3s ease}
+.hero-dot.active{width:18px;background:var(--gold)}
+
+@media (prefers-reduced-motion: reduce){
+  .ticker-track{animation:none}
+  .ticker{overflow-x:auto}
+  .ticker-copy[aria-hidden="true"]{display:none}
+  .hero-track{transition:none}
+  .hero-dot{transition:none}
+}
