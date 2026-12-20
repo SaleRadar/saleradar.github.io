@@ -104,6 +104,7 @@ const I18N = {
     quickTabsLabel:"Quick views", tabEndingSoon:"Ending soon",
     endingNote:"Oldest deals first — closest to leaving SaleRadar (deals are removed after 14 days). Each store sets its own end time, so check the price there.",
     trustLine:"Ranked by discount, brand and your country — not by our commission.",
+    tickerLabel:"SaleRadar announcements", tickerLive:n=>n+" live deals right now", tickerNew:n=>n+" new deals in the last 24 hours",
     seasonBannerMore:"Sale seasons ›", seasonDismiss:"Dismiss",
     seasonBanners:{mellandagsreaTeaser:"Mellandagsrea starts 26 December — Sweden's big after-Christmas sale is coming.",mellandagsrea:"Mellandagsrea is on — Sweden's after-Christmas sale runs until 6 January. Each store sets its own dates.",january:"January sales are on across Europe — many stores clear winter stock this month.",summer:"Summer sales are on across Europe — many stores discount spring and summer stock now.",backToSchool:"Back-to-school season — kids' clothing, shoes and backpacks are often discounted now.",singlesDay:"Singles Day (11.11) is here — many online stores run short sales around 11 November.",blackFriday:"Black Friday week — many stores discount heavily this week. Check the final price at the store."},
     partnerStores:"Partner stores", codesTitle:"Discount codes", copyCode:"Copy code", codeCopied:"Copied \u2713", codeExpires:"Expires", codeNote:"Official codes from partner stores. Check terms at checkout.", brandsTitle:"Brands",
@@ -202,6 +203,7 @@ const I18N = {
     quickTabsLabel:"عروض سريعة", tabEndingSoon:"ينتهي قريباً",
     endingNote:"العروض الأقدم أولاً — الأقرب لمغادرة SaleRadar (تُحذف العروض بعد 14 يوماً). كل متجر يحدد وقت انتهائه بنفسه، فتحقق من السعر عنده.",
     trustLine:"يُرتَّب حسب الخصم والماركة وبلدك — لا حسب عمولتنا.",
+    tickerLabel:"إعلانات SaleRadar", tickerLive:n=>n+" عرضاً متاحاً الآن", tickerNew:n=>"عروض جديدة خلال آخر 24 ساعة: "+n,
     seasonBannerMore:"مواسم التخفيضات ›", seasonDismiss:"إغلاق",
     seasonBanners:{mellandagsreaTeaser:"تبدأ تخفيضات Mellandagsrea في 26 ديسمبر — تخفيضات ما بعد عيد الميلاد الكبرى في السويد قادمة.",mellandagsrea:"بدأت تخفيضات Mellandagsrea — تخفيضات ما بعد عيد الميلاد في السويد مستمرة حتى 6 يناير، وكل متجر يحدد مواعيده بنفسه.",january:"تخفيضات يناير جارية في أوروبا — متاجر كثيرة تصفّي بضاعة الشتاء هذا الشهر.",summer:"تخفيضات الصيف جارية في أوروبا — متاجر كثيرة تخفّض بضاعة الربيع والصيف الآن.",backToSchool:"موسم العودة إلى المدارس — ملابس الأطفال والأحذية والحقائب المدرسية غالباً ما تكون مخفّضة الآن.",singlesDay:"يوم العزّاب 11.11 وصل — متاجر إلكترونية كثيرة تقدّم تخفيضات قصيرة حول 11 نوفمبر.",blackFriday:"أسبوع الجمعة السوداء — متاجر كثيرة تقدّم خصومات كبيرة هذا الأسبوع، تحققوا من السعر النهائي عند المتجر."},
     partnerStores:"متاجر شريكة", codesTitle:"أكواد الخصم", copyCode:"انسخ الكود", codeCopied:"تم النسخ \u2713", codeExpires:"ينتهي", codeNote:"أكواد رسمية من المتاجر الشريكة. تحقق من الشروط عند الدفع.", brandsTitle:"الماركات",
@@ -300,6 +302,7 @@ const I18N = {
     quickTabsLabel:"Snabbvyer", tabEndingSoon:"Slutar snart",
     endingNote:"Äldsta fynden först — närmast att lämna SaleRadar (fynd tas bort efter 14 dagar). Varje butik sätter sin egen sluttid, så kontrollera priset där.",
     trustLine:"Sorterat efter rabatt, varumärke och ditt land — inte efter vår provision.",
+    tickerLabel:"Meddelanden från SaleRadar", tickerLive:n=>n+" aktuella fynd just nu", tickerNew:n=>n+" nya fynd senaste dygnet",
     seasonBannerMore:"Reasäsonger ›", seasonDismiss:"Stäng",
     seasonBanners:{mellandagsreaTeaser:"Mellandagsrean börjar 26 december — Sveriges stora rea efter jul är på väg.",mellandagsrea:"Mellandagsrean är igång — pågår till 6 januari. Varje butik sätter sina egna datum.",january:"Januarirean är igång i Europa — många butiker rear ut vintervaror den här månaden.",summer:"Sommarrean är igång i Europa — många butiker rear vår- och sommarvaror nu.",backToSchool:"Skolstartssäsong — barnkläder, skor och ryggsäckar är ofta på rea nu.",singlesDay:"Singles Day (11.11) är här — många nätbutiker har korta reor runt 11 november.",blackFriday:"Black Friday-veckan — många butiker rear kraftigt den här veckan. Kontrollera slutpriset hos butiken."},
     partnerStores:"Partnerbutiker", codesTitle:"Rabattkoder", copyCode:"Kopiera kod", codeCopied:"Kopierad \u2713", codeExpires:"Gäller till", codeNote:"Officiella koder från partnerbutiker. Kontrollera villkoren i kassan.", brandsTitle:"Varumärken",
@@ -1011,6 +1014,7 @@ function renderBrowse() {
   const noFilters = state.department === "all" && state.subcategory === "all" &&
     state.brand === "all" && !state.query && state.minDiscount === 0 &&
     state.quick === "all" && state.tab === "best" && state.region === "all";
+  renderNewsTicker(noFilters);
   renderHeroTicker(noFilters);
   const feat = noFilters ? featuredDeal() : null;
   $("topDealsSection").hidden = !feat;
@@ -1239,13 +1243,63 @@ function renderBrandStrip() {
       data-brand-chip="${esc(b)}" aria-pressed="${state.brand === b}">${esc(b)} <span class="chip-count">${counts[b]}</span></button>`).join("");
 }
 
+/* ---------- moving announcement ticker ----------
+   Restored at Aso's request on the clean homepage: one slim strip
+   under the intro and above the hero banner. Items are honest and
+   computed from the live catalogue/date only — current sale season,
+   real live-deal count, real new-in-24h count and the trust line.
+   The viewport stays LTR so the loop is seamless; each item uses
+   dir="auto" so Arabic text reads correctly inside it. Touch,
+   pointer, hover and keyboard focus pause the motion, and
+   prefers-reduced-motion makes it static (see style.css). */
+let tickerSignature = "";
+function renderNewsTicker(show) {
+  const ticker = $("newsTicker"), track = $("tickerTrack");
+  if (!ticker || !track) return;
+  const season = currentSeason(new Date());
+  const newCount = state.deals.filter(isNew).length;
+  const items = [];
+  if (season && t().seasonBanners[season.key])
+    items.push(t().seasonBanners[season.key]);
+  if (state.deals.length) items.push(t().tickerLive(state.deals.length));
+  if (newCount > 0) items.push(t().tickerNew(newCount));
+  items.push(t().trustLine);
+  ticker.hidden = !show || !state.deals.length || !items.length;
+  ticker.setAttribute("aria-label", t().tickerLabel);
+  const signature = [state.lang, season ? season.key : "",
+    state.deals.length, newCount].join("::");
+  if (signature === tickerSignature) return;
+  tickerSignature = signature;
+  const copy = duplicate => `<div class="ticker-copy"${duplicate ? ' aria-hidden="true"' : ""}>` +
+    items.map(item => `<span class="ticker-item" dir="auto"><span class="ticker-mark" aria-hidden="true">✦</span><span>${esc(item)}</span></span>`).join("") +
+    `</div>`;
+  track.innerHTML = copy(false) + copy(true);
+}
+function bindNewsTicker() {
+  const ticker = $("newsTicker");
+  if (!ticker) return;
+  const pause = () => ticker.classList.add("paused");
+  const resume = () => ticker.classList.remove("paused");
+  ticker.addEventListener("touchstart", pause, {passive: true});
+  ticker.addEventListener("touchend", resume, {passive: true});
+  ticker.addEventListener("touchcancel", resume, {passive: true});
+  ticker.addEventListener("pointerdown", pause);
+  ticker.addEventListener("pointerup", resume);
+  ticker.addEventListener("pointercancel", resume);
+  ticker.addEventListener("pointerleave", resume);
+  ticker.addEventListener("mouseenter", pause);
+  ticker.addEventListener("mouseleave", resume);
+  ticker.addEventListener("focusin", pause);
+  ticker.addEventListener("focusout", resume);
+}
+
 /* ---------- hero slider (Aso, 2026-12-20) ----------
    Clean homepage (Aso, 2026-12-20 evening): search, intro, this
    compact auto-rotating banner of the strongest discounted
    known-brand deals (tap opens the deal sheet), slim season
    banner, featured deal, grid. Department circles, quick tabs
-   and known brands live in the side menu; the moving ticker and
-   trust line left the homepage (trust line stays in the footer).
+   and known brands live in the side menu; the slim moving ticker
+   sits above this banner and the trust line stays in the footer.
    Rebuilds from the catalogue on every import, shows only on the
    unfiltered homepage, respects prefers-reduced-motion. */
 let heroIndex = 0, heroCount = 0, heroTimer = null;
@@ -1856,6 +1910,7 @@ function route() {
 
 /* ---------- events ---------- */
 function bindEvents() {
+  bindNewsTicker();
   bindHeroTicker();
   $("seasonBannerClose").addEventListener("click", () => {
     const banner = $("seasonBanner");

@@ -745,6 +745,34 @@ html[dir="rtl"] .back-btn svg{transform:scaleX(-1)}
 .brand-chips{gap:5px}
 .brand-strip-label{font-size:.58rem}
 
+/* ===== Moving announcement ticker =====
+   One slim strip under the intro, above the hero banner. The
+   viewport is LTR for a seamless loop; Arabic items render RTL
+   internally. Hover, focus and touch (.paused) stop the motion. */
+.news-ticker{margin:0 0 8px;border:1px solid rgba(201,151,47,.45);
+  border-radius:999px;background:var(--beige);color:var(--dark);
+  overflow:hidden}
+.ticker-viewport{overflow:hidden;height:30px;display:flex;align-items:center;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent)}
+.ticker-viewport:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.ticker-track{display:flex;width:max-content;will-change:transform;
+  animation:ticker-scroll 36s linear infinite}
+.ticker-copy{display:flex;align-items:center;gap:22px;padding-inline-end:22px;
+  min-height:30px}
+.ticker-item{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
+  font-size:.72rem;font-weight:650;line-height:1.2;unicode-bidi:plaintext}
+.ticker-mark{color:var(--gold);font-size:.62rem}
+html[dir="rtl"] .ticker-item{direction:rtl}
+html[dir="ltr"] .ticker-item{direction:ltr}
+.news-ticker:hover .ticker-track,
+.news-ticker:focus-within .ticker-track,
+.news-ticker.paused .ticker-track{animation-play-state:paused}
+@keyframes ticker-scroll{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+
 /* ===== Hero slider (Aso, 2026-12-20) =====
    Compact rotating banner of the strongest discounted known-brand
    deals. Homepage only; reduced-motion turns it still. */
@@ -781,16 +809,18 @@ html[dir="rtl"] .back-btn svg{transform:scaleX(-1)}
 .hero-dot.active{width:18px;background:var(--gold)}
 
 @media (prefers-reduced-motion: reduce){
-      .ticker-copy[aria-hidden="true"]{display:none}
+  .ticker-viewport{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+  .ticker-track{animation:none}
+  .ticker-copy[aria-hidden="true"]{display:none}
   .hero-track{transition:none}
   .hero-dot{transition:none}
 }
 
 /* ===== Clean homepage (Aso, 2026-12-20 evening) =====
-   Homepage top: search, intro, hero banner, slim season banner,
-   featured deal, grid. Department circles, quick tabs and known
-   brands moved into the side menu; ticker + trust line removed
-   from the homepage (trust line stays in the footer). */
+   Homepage top: search, intro, slim moving ticker, hero banner,
+   slim season banner, featured deal, grid. Department circles,
+   quick tabs and known brands moved into the side menu; the trust
+   line stays in the footer (and as one ticker item). */
 .home-intro{margin:0 2px 8px}
 .menu-circles{padding:2px 2px 8px;margin:0 0 4px}
 .side-menu .quick-tabs{padding:1px 1px 8px}
