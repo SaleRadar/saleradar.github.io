@@ -4,7 +4,8 @@
 
 const I18N = {
   en: {
-    browse:"Browse", outfits:"Outfits", saved:"Saved", alerts:"Alerts", me:"Me",
+    browse:"Browse", outfits:"Outfits", saved:"Saved", alerts:"Watchlist", me:"Me",
+    homeIntro:"SaleRadar collects fashion, beauty, sports and kids deals across Europe. You buy at the original store — SaleRadar is free to use.", telegram:"Telegram channel",
     searchPh:"Search brands, products…", newBadge:"NEW",
     outfitBannerTitle:"Build a full outfit",
     outfitBannerText:"Combine today's discounted picks into a complete look — in seconds.",
@@ -30,7 +31,7 @@ const I18N = {
     blogTitle:"Guides, tips & sale calendars", blogTitle2:"Guides, tips & sale calendars",
     blogCta:"Read the latest articles →",
     categories:{all:"All",clothing:"Clothing",shoes:"Shoes",bags:"Bags",makeup:"Makeup",perfume:"Perfume"},
-    departments:{all:"All",women:"Women",men:"Men",kids:"Kids",beauty:"Beauty",sports:"Sports",travel:"Travel"},
+    departments:{all:"All",women:"Women",men:"Men",kids:"Kids",beauty:"Beauty",sports:"Sports",travel:"Travel shopping"},
     subcategories:{clothing:"Clothing",shoes:"Shoes",bags:"Bags",accessories:"Accessories",makeup:"Makeup",perfume:"Perfume",grooming:"Grooming",toys:"Toys",baby:"Baby",skincare:"Skincare",hair:"Hair","personal-care":"Personal care",devices:"Beauty devices",fitness:"Fitness",outdoor:"Outdoor",cycling:"Cycling",tech:"Sports tech",luggage:"Luggage",backpacks:"Backpacks",organizers:"Organizers"},
     popularBrands:"Popular brands", menu:"Menu", departmentsTitle:"Departments",
     discountTitle:"Discount", budgetTitle:"Budget", allDiscounts:"All discounts",
@@ -59,10 +60,10 @@ const I18N = {
     slotClothing:"Clothing", slotShoes:"Shoes", slotBag:"Bag / accessory", slotEmpty:"No deal in this slot right now.",
     savedEyebrow:"SAVED", savedTitle:"Deals you love",
     savedEmpty:"Nothing saved yet. Tap the heart on any deal and it will wait for you here.",
-    alertsEyebrow:"ALERTS", alertsTitle:"Price-drop alerts",
-    alertsText:"Create an alert for a brand or keyword. For now alerts live on this device and show matching deals instantly — email and push alerts are coming later.",
-    alertPh:"e.g. Nike, Sephora, perfume…", addAlert:"Add alert", allCategories:"All categories",
-    noAlerts:"No alerts yet. Add your first brand or keyword above.",
+    alertsEyebrow:"WATCHLIST", alertsTitle:"Deal watchlist on this device",
+    alertsText:"Save a brand or keyword here and see matching deals instantly. This is not email or push alerts: nothing is sent to you, so check this page to see matches.",
+    alertPh:"e.g. Nike, Sephora, perfume…", addAlert:"Add to watchlist", allCategories:"All categories",
+    noAlerts:"Your watchlist is empty. Add your first brand or keyword above.",
     matchesNow:n=>n+" matching deal"+(n===1?"":"s")+" right now",
     meEyebrow:"ACCOUNT", meTitle:"Profile", yourName:"Your name", yourEmail:"Email",
     profileNote:"No account needed: this is stored only on your device and never sent anywhere.",
@@ -72,7 +73,7 @@ const I18N = {
     installBtn:"Install SaleRadar",
     installIos:"On iPhone: open this site in Safari, tap Share, then “Add to Home Screen”. On Android: tap the browser menu, then “Install app”.",
     installDone:"SaleRadar is installed on this device ✓",
-    aboutApp:"About the app", contactUs:"Contact us", adminPanel:"Admin panel (owner)",
+    aboutApp:"About the app", contactUs:"Contact us",
     footerText:"Curated deals from trusted EU and global retailers — fashion, beauty, sports and travel shopping.",
     discoverTitle:"Discover", partnerStores:"Partner stores",
     partnerNote:"SaleRadar may earn a commission when you buy through these links — at no extra cost to you.", company:"COMPANY", about:"About", blog:"Blog", privacy:"Privacy",
@@ -83,7 +84,8 @@ const I18N = {
     offlineNote:"You are offline — showing the last deals saved on this device.",
   },
   ar: {
-    browse:"تصفح", outfits:"إطلالات", saved:"المحفوظة", alerts:"التنبيهات", me:"حسابي",
+    browse:"تصفح", outfits:"إطلالات", saved:"المحفوظة", alerts:"المتابعة", me:"حسابي",
+    homeIntro:"SaleRadar يجمع عروض الأزياء والجمال والرياضة والأطفال من أوروبا. الشراء يتم عند المتجر الأصلي، واستخدام SaleRadar مجاني.", telegram:"قناة Telegram",
     searchPh:"ابحث عن ماركات ومنتجات…", newBadge:"جديد",
     outfitBannerTitle:"ابنِ إطلالة كاملة",
     outfitBannerText:"اجمع مختارات اليوم المخفضة في إطلالة كاملة — بثوانٍ.",
@@ -109,7 +111,7 @@ const I18N = {
     blogTitle:"أدلة ونصائح وتقاويم التخفيضات", blogTitle2:"أدلة ونصائح وتقاويم التخفيضات",
     blogCta:"اقرأ أحدث المقالات ←",
     categories:{all:"الكل",clothing:"ملابس",shoes:"أحذية",bags:"حقائب",makeup:"مكياج",perfume:"عطور"},
-    departments:{all:"الكل",women:"نساء",men:"رجال",kids:"أطفال",beauty:"الجمال",sports:"رياضة",travel:"سفر"},
+    departments:{all:"الكل",women:"نساء",men:"رجال",kids:"أطفال",beauty:"الجمال",sports:"رياضة",travel:"تسوق السفر"},
     subcategories:{clothing:"ملابس",shoes:"أحذية",bags:"حقائب",accessories:"إكسسوارات",makeup:"مكياج",perfume:"عطور",grooming:"عناية رجالية",toys:"ألعاب",baby:"رضّع",skincare:"عناية بالبشرة",hair:"شعر","personal-care":"عناية شخصية",devices:"أجهزة تجميل",fitness:"لياقة",outdoor:"أنشطة خارجية",cycling:"دراجات",tech:"تقنية رياضية",luggage:"حقائب سفر",backpacks:"حقائب ظهر",organizers:"منظمات"},
     popularBrands:"ماركات مشهورة", menu:"القائمة", departmentsTitle:"الأقسام",
     discountTitle:"نسبة الخصم", budgetTitle:"الميزانية", allDiscounts:"كل الخصومات",
@@ -138,10 +140,10 @@ const I18N = {
     slotClothing:"ملابس", slotShoes:"أحذية", slotBag:"حقيبة / إكسسوار", slotEmpty:"لا صفقة في هذا القسم حالياً.",
     savedEyebrow:"المحفوظة", savedTitle:"صفقات تعجبك",
     savedEmpty:"لا شيء محفوظ بعد. اضغط القلب على أي صفقة وستنتظرك هنا.",
-    alertsEyebrow:"التنبيهات", alertsTitle:"تنبيهات انخفاض الأسعار",
-    alertsText:"أنشئ تنبيهاً لماركة أو كلمة. حالياً التنبيهات تعيش على جهازك وتعرض الصفقات المطابقة فوراً — تنبيهات الإيميل والدفع قادمة لاحقاً.",
-    alertPh:"مثال: Nike، Sephora، عطر…", addAlert:"إضافة تنبيه", allCategories:"كل الفئات",
-    noAlerts:"لا تنبيهات بعد. أضف أول ماركة أو كلمة أعلاه.",
+    alertsEyebrow:"قائمة المتابعة", alertsTitle:"قائمة متابعة العروض على هذا الجهاز",
+    alertsText:"احفظ ماركة أو كلمة هنا وشاهد العروض المطابقة فوراً. هذه ليست تنبيهات إيميل أو إشعارات: لا يُرسل إليك شيء، لذا راجع هذه الصفحة لرؤية النتائج.",
+    alertPh:"مثال: Nike، Sephora، عطر…", addAlert:"إضافة للمتابعة", allCategories:"كل الفئات",
+    noAlerts:"قائمة المتابعة فارغة. أضف أول ماركة أو كلمة أعلاه.",
     matchesNow:n=>n+" صفقة مطابقة الآن",
     meEyebrow:"الحساب", meTitle:"الملف الشخصي", yourName:"اسمك", yourEmail:"البريد الإلكتروني",
     profileNote:"لا حاجة لحساب: هذا يُحفظ على جهازك فقط ولا يُرسل لأي مكان.",
@@ -151,7 +153,7 @@ const I18N = {
     installBtn:"تثبيت SaleRadar",
     installIos:"على آيفون: افتح الموقع في Safari، اضغط مشاركة، ثم «إضافة إلى الشاشة الرئيسية». على أندرويد: اضغط قائمة المتصفح ثم «تثبيت التطبيق».",
     installDone:"SaleRadar مثبّت على هذا الجهاز ✓",
-    aboutApp:"عن التطبيق", contactUs:"تواصل معانا", adminPanel:"لوحة الإدارة (المالك)",
+    aboutApp:"عن التطبيق", contactUs:"تواصل معانا",
     footerText:"صفقات مختارة من متاجر موثوقة في أوروبا والعالم — أزياء وجمال ورياضة ومستلزمات سفر.",
     discoverTitle:"اكتشف", partnerStores:"متاجر شريكة",
     partnerNote:"قد يحصل SaleRadar على عمولة عند الشراء عبر هذه الروابط — دون أي تكلفة إضافية عليك.", company:"الشركة", about:"من نحن", blog:"المدونة", privacy:"الخصوصية",
@@ -162,7 +164,8 @@ const I18N = {
     offlineNote:"أنت غير متصل — نعرض آخر صفقات محفوظة على جهازك.",
   },
   sv: {
-    browse:"Bläddra", outfits:"Outfits", saved:"Sparat", alerts:"Aviser", me:"Jag",
+    browse:"Bläddra", outfits:"Outfits", saved:"Sparat", alerts:"Bevakning", me:"Jag",
+    homeIntro:"SaleRadar samlar fynd inom mode, skönhet, sport och barn i Europa. Du köper hos originalbutiken — SaleRadar är gratis att använda.", telegram:"Telegram-kanal",
     searchPh:"Sök märken, produkter…", newBadge:"NYTT",
     outfitBannerTitle:"Bygg en hel outfit",
     outfitBannerText:"Kombinera dagens rabatterade fynd till en komplett look — på sekunder.",
@@ -188,7 +191,7 @@ const I18N = {
     blogTitle:"Guider, tips & reakalendrar", blogTitle2:"Guider, tips & reakalendrar",
     blogCta:"Läs de senaste artiklarna →",
     categories:{all:"Alla",clothing:"Kläder",shoes:"Skor",bags:"Väskor",makeup:"Smink",perfume:"Parfym"},
-    departments:{all:"Alla",women:"Dam",men:"Herr",kids:"Barn",beauty:"Skönhet",sports:"Sport",travel:"Resa"},
+    departments:{all:"Alla",women:"Dam",men:"Herr",kids:"Barn",beauty:"Skönhet",sports:"Sport",travel:"Reseshopping"},
     subcategories:{clothing:"Kläder",shoes:"Skor",bags:"Väskor",accessories:"Accessoarer",makeup:"Smink",perfume:"Parfym",grooming:"Herrvård",toys:"Leksaker",baby:"Baby",skincare:"Hudvård",hair:"Hår","personal-care":"Personlig vård",devices:"Skönhetsapparater",fitness:"Träning",outdoor:"Friluftsliv",cycling:"Cykling",tech:"Sportteknik",luggage:"Resväskor",backpacks:"Ryggsäckar",organizers:"Organisatörer"},
     popularBrands:"Populära märken", menu:"Meny", departmentsTitle:"Avdelningar",
     discountTitle:"Rabatt", budgetTitle:"Budget", allDiscounts:"All rabatt",
@@ -217,10 +220,10 @@ const I18N = {
     slotClothing:"Kläder", slotShoes:"Skor", slotBag:"Väska / accessoar", slotEmpty:"Inget fynd i den här delen just nu.",
     savedEyebrow:"SPARAT", savedTitle:"Fynd du älskar",
     savedEmpty:"Inget sparat ännu. Tryck på hjärtat på ett fynd så väntar det här.",
-    alertsEyebrow:"AVISER", alertsTitle:"Prissänkningsaviseringar",
-    alertsText:"Skapa en avisering för ett märke eller nyckelord. Just nu bor aviseringarna på enheten och visar matchande fynd direkt — e-post och push kommer senare.",
-    alertPh:"t.ex. Nike, Sephora, parfym…", addAlert:"Lägg till avisering", allCategories:"Alla kategorier",
-    noAlerts:"Inga aviseringar ännu. Lägg till ditt första märke eller nyckelord ovan.",
+    alertsEyebrow:"BEVAKNING", alertsTitle:"Fyndbevakning på den här enheten",
+    alertsText:"Spara ett märke eller nyckelord här och se matchande fynd direkt. Det här är inte e-post- eller pushaviseringar: ingenting skickas till dig, så kolla den här sidan för träffar.",
+    alertPh:"t.ex. Nike, Sephora, parfym…", addAlert:"Lägg till i bevakningen", allCategories:"Alla kategorier",
+    noAlerts:"Din bevakningslista är tom. Lägg till ditt första märke eller nyckelord ovan.",
     matchesNow:n=>n+" matchande fynd just nu",
     meEyebrow:"KONTO", meTitle:"Profil", yourName:"Ditt namn", yourEmail:"E-post",
     profileNote:"Inget konto behövs: detta sparas bara på din enhet och skickas ingenstans.",
@@ -230,7 +233,7 @@ const I18N = {
     installBtn:"Installera SaleRadar",
     installIos:"På iPhone: öppna sajten i Safari, tryck på Dela och sedan ”Lägg till på hemskärmen”. På Android: tryck på webbläsarmenyn och sedan ”Installera appen”.",
     installDone:"SaleRadar är installerad på den här enheten ✓",
-    aboutApp:"Om appen", contactUs:"Kontakta oss", adminPanel:"Adminpanel (ägare)",
+    aboutApp:"Om appen", contactUs:"Kontakta oss",
     footerText:"Utvalda fynd från betrodda återförsäljare i EU och världen — mode, skönhet, sport och reseshopping.",
     discoverTitle:"Upptäck", partnerStores:"Partnerbutiker",
     partnerNote:"SaleRadar kan få provision när du handlar via dessa länkar — utan extra kostnad för dig.", company:"FÖRETAG", about:"Om oss", blog:"Blogg", privacy:"Integritet",
@@ -243,22 +246,53 @@ const I18N = {
 };
 
 const BLOG = [
-  { eyebrow:"SALE CALENDAR", title:"When Europe's big fashion sales actually happen",
+  { en:{ eyebrow:"SALE CALENDAR", title:"When Europe's big fashion sales actually happen",
     body:["Fashion discounts in Europe follow a rhythm. January and July bring the classic seasonal sales in most EU countries, with France running legally defined sale periods (soldes) that retailers plan around months ahead.",
       "The other two peaks are Black Friday week in late November and the pre-Christmas markdowns from mid-December. Between those, the best finds are usually outlet drops and short brand promotions — exactly the kind of thing deal communities surface first.",
       "Tip: if an item is only 10–20% off outside sale season, it will very likely be cheaper within a few weeks. Deep cuts of 40% or more on current-season pieces are the ones worth acting on quickly."],
     bullets:["January & July: seasonal sales across most of the EU","Late November: Black Friday week — biggest online cuts","Mid-December: pre-Christmas markdowns","Year-round: outlets and short brand promos"] },
-  { eyebrow:"BUYING GUIDE", title:"How to spot a fake discount in 30 seconds",
+    ar:{ eyebrow:"تقويم التخفيضات", title:"متى تحدث تخفيضات الأزياء الكبيرة في أوروبا فعلاً؟",
+    body:["تخفيضات الأزياء في أوروبا لها إيقاع معروف. يناير ويوليو يجلبان التخفيضات الموسمية الكلاسيكية في معظم دول الاتحاد الأوروبي، وفرنسا لديها فترات تخفيض محددة قانونياً (soldes) يخطط لها التجار قبل أشهر.",
+      "الذروتان الأخريان هما أسبوع الجمعة السوداء في أواخر نوفمبر وتخفيضات ما قبل عيد الميلاد من منتصف ديسمبر. وبين هذه الفترات، أفضل الصفقات عادة من الأوتليت والعروض القصيرة للماركات — وهي ما تلتقطه مجتمعات الصفقات أولاً.",
+      "نصيحة: إذا كان الخصم 10–20% فقط خارج موسم التخفيضات، فغالباً سيصبح أرخص خلال أسابيع. الخصومات العميقة 40% أو أكثر على قطع الموسم الحالي هي التي تستحق التحرك بسرعة."],
+    bullets:["يناير ويوليو: تخفيضات موسمية في معظم الاتحاد الأوروبي","أواخر نوفمبر: أسبوع الجمعة السوداء — أكبر تخفيضات أونلاين","منتصف ديسمبر: تخفيضات ما قبل عيد الميلاد","طوال السنة: الأوتليت وعروض الماركات القصيرة"] },
+    sv:{ eyebrow:"REAKALENDER", title:"När Europas stora modereor faktiskt händer",
+    body:["Moderabatter i Europa följer en rytm. Januari och juli bär de klassiska säsongsreorna i de flesta EU-länder, och Frankrike har lagstadgade reapérioder (soldes) som butiker planerar månader i förväg.",
+      "De andra två topparna är Black Friday-veckan i slutet av november och prissänkningarna före jul från mitten av december. Däremellan är de bästa fynden oftast outlet-släpp och korta varumärkeskampanjer — precis sådant fyndgemenskaper hittar först.",
+      "Tips: om en vara bara är 10–20% billigare utanför reasäsongen blir den troligen billigare inom några veckor. Djupa sänkningar på 40% eller mer på aktuella plagg är värda att agera snabbt på."],
+    bullets:["Januari & juli: säsongsrea i större delen av EU","Slutet av november: Black Friday-veckan — störst online-sänkningar","Mitten av december: prissänkningar före jul","Året runt: outlets och korta varumärkeskampanjer"] } },
+  { en:{ eyebrow:"BUYING GUIDE", title:"How to spot a fake discount in 30 seconds",
     body:["A crossed-out price means little on its own. Under the EU Omnibus Directive, retailers must reference the lowest price from the previous 30 days when announcing a reduction — but marketplace sellers and inflated RRPs still slip through.",
       "Before buying, check three things: what the same item costs at two other retailers, whether the 'old price' was ever really charged, and whether shipping or return fees eat the saving. A €60 jacket with €12 shipping and paid returns can cost more than the €70 one with free delivery.",
       "SaleRadar shows discount percentages only when the source states them, and prices exactly as published — then links you to the original post so you can verify before you pay."],
     bullets:["Compare the same item at 2–3 retailers","Question RRPs nobody ever charged","Add shipping + returns to the real total","Screenshot the price before checkout"] },
-  { eyebrow:"SHIPPING & RETURNS", title:"Ordering fashion across EU borders without surprises",
+    ar:{ eyebrow:"دليل شراء", title:"كيف تكشف الخصم الوهمي في 30 ثانية",
+    body:["السعر المشطوب وحده لا يعني الكثير. بموجب توجيه Omnibus الأوروبي، يجب على التجار الإشارة إلى أدنى سعر خلال الثلاثين يوماً السابقة عند إعلان أي تخفيض — لكن بائعي الأسواق والأسعار الأصلية المضخمة ما زالوا يمرون أحياناً.",
+      "قبل الشراء تحقق من ثلاثة أشياء: سعر نفس القطعة عند متجرين آخرين، وهل كان «السعر القديم» حقيقياً يوماً ما، وهل تأكل رسوم الشحن والإرجاع التوفير. جاكيت بـ60€ مع شحن 12€ وإرجاع مدفوع قد يكلف أكثر من جاكيت بـ70€ مع توصيل مجاني.",
+      "SaleRadar يعرض نسب الخصم فقط عندما يذكرها المصدر، والأسعار كما نُشرت تماماً — ثم يربطك بالمنشور الأصلي لتتحقق قبل الدفع."],
+    bullets:["قارن نفس القطعة عند متجرين أو ثلاثة","شكك بالأسعار الأصلية التي لم تُطلب يوماً","أضف الشحن والإرجاع إلى المجموع الحقيقي","صوّر السعر قبل إتمام الشراء"] },
+    sv:{ eyebrow:"KÖPGUIDE", title:"Så avslöjar du en falsk rabatt på 30 sekunder",
+    body:["Ett överstruket pris betyder lite i sig. Enligt EU:s Omnibus-direktiv måste butiker hänvisa till det lägsta priset de senaste 30 dagarna när de annonserar en sänkning — men marknadsplatssäljare och uppblåsta ordinarie priser slinker ändå igenom.",
+      "Kontrollera tre saker före köp: vad samma vara kostar hos två andra butiker, om ”det gamla priset” någonsin togs ut, och om frakt eller returavgifter äter upp besparingen. En jacka för 60 € med 12 € frakt och betald retur kan kosta mer än den för 70 € med fri leverans.",
+      "SaleRadar visar rabattprocent bara när källan anger den, och priser exakt som publicerat — och länkar till originalinlägget så att du kan kontrollera innan du betalar."],
+    bullets:["Jämför samma vara hos 2–3 butiker","Ifrågasätt ordinarie priser ingen någonsin tog","Lägg frakt + retur till den verkliga summan","Ta en skärmbild av priset före kassan"] } },
+  { en:{ eyebrow:"SHIPPING & RETURNS", title:"Ordering fashion across EU borders without surprises",
     body:["Inside the EU there are no customs duties between member states, but shipping costs and return policies vary a lot. Many large retailers offer free returns in their home market and paid returns abroad — check before ordering shoes, where size exchanges are common.",
       "Ordering from the UK into the EU (or the reverse) can add VAT and handling fees since Brexit, unless the retailer collects them at checkout. If the checkout shows a final total including duties, you are safe; if not, expect a bill on delivery.",
       "Keep the order confirmation and tracking until the return window closes. EU consumer law gives you at least 14 days to withdraw from an online purchase, and many fashion retailers extend that to 30–100 days."],
     bullets:["EU-to-EU: no customs, but check return costs","UK orders may add VAT + handling fees","14-day EU withdrawal right minimum","Keep confirmations until returns close"] },
+    ar:{ eyebrow:"الشحن والإرجاع", title:"طلب الأزياء عبر حدود الاتحاد الأوروبي بدون مفاجآت",
+    body:["داخل الاتحاد الأوروبي لا توجد رسوم جمركية بين الدول الأعضاء، لكن تكاليف الشحن وسياسات الإرجاع تختلف كثيراً. كثير من التجار الكبار يقدمون إرجاعاً مجانياً في بلدهم ومدفوعاً من الخارج — تحقق قبل طلب الأحذية حيث تبديل المقاس شائع.",
+      "الطلب من بريطانيا إلى الاتحاد الأوروبي (أو العكس) قد يضيف ضريبة ورسوم مناولة منذ بريكست، إلا إذا جمعها المتجر عند الدفع. إذا أظهر الدفع مجموعاً نهائياً شاملاً الرسوم فأنت بأمان؛ وإلا توقع فاتورة عند التسليم.",
+      "احتفظ بتأكيد الطلب والتتبع حتى تنتهي فترة الإرجاع. قانون المستهلك الأوروبي يعطيك 14 يوماً على الأقل للانسحاب من الشراء أونلاين، وكثير من متاجر الأزياء تمددها إلى 30–100 يوم."],
+    bullets:["داخل الاتحاد الأوروبي: لا جمارك، لكن تحقق من كلفة الإرجاع","طلبات بريطانيا قد تضيف ضريبة ورسوم مناولة","حق انسحاب 14 يوماً على الأقل في الاتحاد الأوروبي","احتفظ بالتأكيدات حتى ينتهي الإرجاع"] },
+    sv:{ eyebrow:"FRAKT & RETURER", title:"Beställ mode över EU-gränser utan överraskningar",
+    body:["Inom EU finns inga tullar mellan medlemsländer, men fraktkostnader och returvillkor varierar mycket. Många stora butiker erbjuder fri retur på hemmamarknaden och betald retur från utlandet — kontrollera före skobeställningar, där storleksbyten är vanliga.",
+      "Beställningar från Storbritannien till EU (eller tvärtom) kan få moms och hanteringsavgifter sedan Brexit, om inte butiken tar ut dem i kassan. Visar kassan en slutsumma inklusive avgifter är du säker; annars väntar en räkning vid leverans.",
+      "Spara orderbekräftelse och spårning tills returfönstret stänger. EU:s konsumentlag ger minst 14 dagars ångerrätt vid köp online, och många modebutiker förlänger den till 30–100 dagar."],
+    bullets:["EU till EU: ingen tull, men kolla returkostnaden","UK-beställningar kan få moms + hanteringsavgift","Minst 14 dagars ångerrätt i EU","Spara bekräftelser tills returer stänger"] } },
 ];
+
 
 /* ---------- state & storage ---------- */
 const store = {
@@ -462,7 +496,7 @@ function featuredDeal() {
   if (!pool.length) return null;
   return pool.slice().sort((a, b) =>
     (b.discount_pct || 0) - (a.discount_pct || 0) ||
-    (b.brand ? 1 : 0) - (a.brand ? 1 : 0) ||
+    brandScore(b) - brandScore(a) ||
     (b.published_at || "").localeCompare(a.published_at || ""))[0];
 }
 function featuredCard(deal) {
@@ -542,6 +576,16 @@ function closeDealDetail() {
 }
 
 const PAGE_SIZE = 24;
+/* Known fashion/beauty/sports brands outrank generic marketplaces
+   (Amazon/eBay) and no-brand deals in tie-breaks, without hiding
+   them — departments never empty because of this. */
+const GENERIC_BRANDS = new Set(["Amazon", "eBay", "MediaMarkt", "Saturn",
+  "Currys", "Argos", "Fnac", "Darty", "Bol.com", "Coolblue", "IKEA",
+  "Lidl", "Aldi"]);
+function brandScore(deal) {
+  if (!deal.brand) return 0;
+  return GENERIC_BRANDS.has(deal.brand) ? 1 : 2;
+}
 function filteredDeals() {
   let list = state.deals.slice();
   if (state.region !== "all") list = list.filter(d => (d.region || (d.country === "US" ? "america" : "europe")) === state.region);
@@ -561,10 +605,17 @@ function filteredDeals() {
   }
   const by = {
     newest: (a, b) => (b.published_at || "").localeCompare(a.published_at || ""),
-    hottest: (a, b) => (b.heat || 0) - (a.heat || 0),
+    hottest: (a, b) => (b.heat || 0) - (a.heat || 0) ||
+      brandScore(b) - brandScore(a) ||
+      (b.published_at || "").localeCompare(a.published_at || ""),
     priceAsc: (a, b) => (eurValue(a) == null ? 1e12 : eurValue(a)) - (eurValue(b) == null ? 1e12 : eurValue(b)),
     priceDesc: (a, b) => (eurValue(b) == null ? -1 : eurValue(b)) - (eurValue(a) == null ? -1 : eurValue(a)),
-    discount: (a, b) => (b.discount_pct || 0) - (a.discount_pct || 0),
+    discount: (a, b) =>
+      ((b.discount_pct ? 1 : 0) - (a.discount_pct ? 1 : 0)) ||
+      (b.discount_pct || 0) - (a.discount_pct || 0) ||
+      brandScore(b) - brandScore(a) ||
+      (b.heat || 0) - (a.heat || 0) ||
+      (b.published_at || "").localeCompare(a.published_at || ""),
   }[state.sort];
   list.sort(by);
   list.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
@@ -693,6 +744,8 @@ function goHome() {
 }
 
 function renderBrowse() {
+  renderDeptChips();
+  renderPartnerStores();
   const list = filteredDeals();
   let countText = t().results(list.length);
   if (state.generatedAt) {
@@ -762,21 +815,42 @@ function poolExcept(except) {
     list = list.filter(d => d.brand === state.brand);
   return list;
 }
-/* Partner stores (data/affiliates.json): side menu only, affiliate
-   links open in a new tab. Add a store by editing that JSON only. */
+/* Partner stores (data/affiliates.json): side menu + a compact
+   homepage section after the featured deal. Affiliate links open
+   in a new tab. Add a store by editing that JSON only. */
 function renderPartnerStores() {
-  const wrap = $("partnerStores"), list = $("partnerStoreList");
-  if (!wrap || !list) return;
   const stores = (state.affiliates || []).filter(x => x && x.name && x.url);
-  wrap.hidden = !stores.length;
-  list.innerHTML = stores.map(x => {
+  const row = x => {
     const tag = (x.tagline && (x.tagline[state.lang] || x.tagline.en)) || "";
     return `<a class="menu-row menu-link partner-row" href="${esc(x.url)}"
       target="_blank" rel="sponsored nofollow noopener">
       <span class="menu-row-label"><span class="partner-name">${esc(x.name)}</span>
       ${tag ? `<span class="partner-tag">${esc(tag)}</span>` : ""}</span>
       <span class="dept-chevron" aria-hidden="true">↗</span></a>`;
-  }).join("");
+  };
+  const wrap = $("partnerStores"), list = $("partnerStoreList");
+  if (wrap && list) { wrap.hidden = !stores.length; list.innerHTML = stores.map(row).join(""); }
+  const home = $("partnerHome"), homeList = $("partnerHomeList");
+  if (home && homeList) {
+    const noFilters = state.department === "all" && state.subcategory === "all" &&
+      state.brand === "all" && !state.query && state.minDiscount === 0 &&
+      state.quick === "all" && state.region === "all";
+    home.hidden = !stores.length || !noFilters;
+    homeList.innerHTML = stores.map(row).join("");
+  }
+}
+/* Department chips under search: visible entry to the six
+   departments without opening the side menu. */
+function renderDeptChips() {
+  const box = $("deptChips");
+  if (!box) return;
+  const counts = countBy(state.deals, "department");
+  box.innerHTML =
+    `<button type="button" role="tab" class="chip${state.department === "all" ? " active" : ""}"
+      data-dept-chip="all" aria-selected="${state.department === "all"}">${esc(t().allDeals)}</button>` +
+    DEPARTMENTS.filter(d => counts[d] > 0).map(d =>
+      `<button type="button" role="tab" class="chip${state.department === d ? " active" : ""}"
+        data-dept-chip="${d}" aria-selected="${state.department === d}">${esc(t().departments[d])} <span class="chip-count">${counts[d]}</span></button>`).join("");
 }
 function renderMenu() {
   renderPartnerStores();
@@ -958,14 +1032,20 @@ function renderStatic() {
      <div><h3>${esc(title)}</h3><p>${esc(text)}</p></div></div>`).join("");
   if ($("trustList")) $("trustList").innerHTML = t().trust.map(item =>
     `<li><span class="trust-check">✓</span><span>${esc(item)}</span></li>`).join("");
-  $("blogArticles").innerHTML = BLOG.map(a =>
-    `<article class="article"><div class="eyebrow" style="margin-top:0">${esc(a.eyebrow)}</div>
+  $("blogArticles").innerHTML = BLOG.map(entry => {
+    const a = entry[state.lang] || entry.en;
+    return `<article class="article"><div class="eyebrow" style="margin-top:0">${esc(a.eyebrow)}</div>
      <h3>${esc(a.title)}</h3>${a.body.map(p => `<p>${esc(p)}</p>`).join("")}
-     <ul>${a.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul></article>`).join("");
+     <ul>${a.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul></article>`;
+  }).join("");
   document.querySelectorAll(".lang-box").forEach(b =>
     b.classList.toggle("active", b.dataset.lang === state.lang));
+  document.querySelectorAll("[data-lang-header]").forEach(b => {
+    b.classList.toggle("active", b.dataset.langHeader === state.lang);
+    b.setAttribute("aria-pressed", b.dataset.langHeader === state.lang);
+    b.setAttribute("aria-label", t().language + ": " + b.textContent.trim());
+  });
   $("menuBtn").setAttribute("aria-label", t().menu);
-  $("filterBtn").setAttribute("aria-label", t().filter);
   $("sideMenu").setAttribute("aria-label", t().menu);
   $("drawerClose").setAttribute("aria-label", t().close);
   $("detailClose").setAttribute("aria-label", t().close);
@@ -1225,14 +1305,12 @@ function bindEvents() {
     document.body.classList.add("drawer-open");
     $("drawerBackdrop").hidden = false;
     $("menuBtn").setAttribute("aria-expanded", "true");
-    $("filterBtn").setAttribute("aria-expanded", "true");
     $("drawerClose").focus();
   };
   const closeDrawer = () => {
     document.body.classList.remove("drawer-open");
     $("drawerBackdrop").hidden = true;
     $("menuBtn").setAttribute("aria-expanded", "false");
-    $("filterBtn").setAttribute("aria-expanded", "false");
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   };
   const closeDrawerIfMobile = () => { if (!isDesktop()) closeDrawer(); };
@@ -1243,7 +1321,6 @@ function bindEvents() {
     }
   };
   $("menuBtn").addEventListener("click", openDrawer);
-  $("filterBtn").addEventListener("click", openDrawer);
   $("drawerClose").addEventListener("click", closeDrawer);
   $("drawerBack").addEventListener("click", closeDrawer);
   document.querySelectorAll(".menu-link").forEach(link =>
@@ -1479,6 +1556,19 @@ function bindEvents() {
   /* me */
   document.querySelectorAll(".lang-box").forEach(b =>
     b.addEventListener("click", () => applyLanguage(b.dataset.lang)));
+  document.querySelectorAll("[data-lang-header]").forEach(b =>
+    b.addEventListener("click", () => applyLanguage(b.dataset.langHeader)));
+  const deptChips = $("deptChips");
+  if (deptChips) deptChips.addEventListener("click", e => {
+    const btn = e.target.closest("[data-dept-chip]"); if (!btn) return;
+    const dept = btn.dataset.deptChip;
+    if (dept === state.department && state.subcategory === "all") return;
+    pushHistory();
+    state.department = dept; state.subcategory = "all";
+    state.expandedDept = dept === "all" ? null : dept;
+    state.brand = "all"; state.page = 1;
+    renderMenu(); renderBrowse();
+  });
   const profile = store.get("profile", {});
   $("profileName").value = profile.name || "";
   $("profileEmail").value = profile.email || "";

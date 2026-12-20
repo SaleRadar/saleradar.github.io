@@ -42,9 +42,11 @@
     </button>
     <a class="logo" href="#/browse" aria-label="SaleRadar home">Sale<span>Radar</span></a>
     <nav class="topnav" id="topnav" aria-label="Primary"></nav>
-    <button class="icon-btn" id="filterBtn" type="button" aria-label="Filters" aria-haspopup="dialog" aria-controls="sideMenu" aria-expanded="false">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.2" fill="var(--card)"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2.2" fill="var(--card)"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="7" cy="17" r="2.2" fill="var(--card)"/></svg>
-    </button>
+    <div class="header-lang" role="group" aria-label="Language">
+      <button type="button" class="header-lang-btn" data-lang-header="en">EN</button>
+      <button type="button" class="header-lang-btn" data-lang-header="ar">عربي</button>
+      <button type="button" class="header-lang-btn" data-lang-header="sv">SV</button>
+    </div>
   </div>
 </header>
 
@@ -88,6 +90,7 @@
     <a class="menu-row menu-link" href="#/outfits"><span class="menu-row-label" data-i18n="outfits">Outfits</span><span class="dept-chevron">›</span></a>
     <a class="menu-row menu-link" href="#/outfits" data-scroll-gift="1"><span class="menu-row-label" data-i18n="giftTitle">Find a gift in two taps</span><span class="dept-chevron">›</span></a>
     <a class="menu-row menu-link" href="#/blog"><span class="menu-row-label" data-i18n="blog">Blog</span><span class="dept-chevron">›</span></a>
+    <a class="menu-row menu-link" href="https://t.me/SaleRadar_eu" target="_blank" rel="noopener"><span class="menu-row-label" data-i18n="telegram">Telegram channel</span><span class="dept-chevron" aria-hidden="true">↗</span></a>
 
     <div id="partnerStores" hidden>
       <h4 class="menu-title" data-i18n="partnerStores">Partner stores</h4>
@@ -116,12 +119,20 @@
       <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
       <input id="searchInput" type="search" autocomplete="off" data-i18n-ph="searchPh" placeholder="Search brands, products…">
     </div>
+    <p class="home-intro" data-i18n="homeIntro">SaleRadar collects fashion, beauty, sports and kids deals across Europe. You buy at the original store — SaleRadar is free to use.</p>
+    <div class="chips dept-chips" id="deptChips" role="tablist" aria-label="Departments"></div>
 
 
 
 
     <section class="featured-wrap" id="topDealsSection" hidden>
       <div id="featuredDeal"></div>
+    </section>
+
+    <section class="partner-home" id="partnerHome" hidden>
+      <div class="section-head"><h2 data-i18n="partnerStores">Partner stores</h2></div>
+      <div class="partner-home-list" id="partnerHomeList"></div>
+      <p class="partner-note" data-i18n="partnerNote">SaleRadar may earn a commission when you buy through these links — at no extra cost to you.</p>
     </section>
 
 
@@ -202,13 +213,13 @@
 
   <!-- ============ ALERTS ============ -->
   <section class="view" id="view-alerts" hidden>
-    <div class="eyebrow" data-i18n="alertsEyebrow">ALERTS</div>
-    <h2 class="serif-h" data-i18n="alertsTitle">Price-drop alerts</h2>
-    <p class="muted" data-i18n="alertsText">Create an alert for a brand or keyword. For now alerts live on this device and show matching deals instantly — email and push alerts are coming later.</p>
+    <div class="eyebrow" data-i18n="alertsEyebrow">WATCHLIST</div>
+    <h2 class="serif-h" data-i18n="alertsTitle">Deal watchlist on this device</h2>
+    <p class="muted" data-i18n="alertsText">Save a brand or keyword here and see matching deals instantly. This is not email or push alerts: nothing is sent to you, so check this page to see matches.</p>
     <form class="alert-form" id="alertForm">
       <input id="alertKeyword" type="text" autocomplete="off" data-i18n-ph="alertPh" placeholder="e.g. Nike, Sephora, perfume…">
       <select id="alertCategory" aria-label="Category"></select>
-      <button class="btn btn-dark" type="submit" data-i18n="addAlert">Add alert</button>
+      <button class="btn btn-dark" type="submit" data-i18n="addAlert">Add to watchlist</button>
     </form>
     <div id="alertList"></div>
   </section>
@@ -250,7 +261,6 @@
     <div class="card link-card">
       <a href="about.html" data-i18n="aboutApp">About the app</a>
       <a href="contact.html" data-i18n="contactUs">Contact us</a>
-      <a href="admin.html" data-i18n="adminPanel">Admin panel (owner)</a>
     </div>
   </section>
 
@@ -264,7 +274,7 @@
 </main>
 </div>
 
-<footer class="footer"><p class="footer-small">© 2026 SaleRadar. Prices and availability may change. SaleRadar may earn a commission on qualifying purchases.</p></footer>
+<footer class="footer"><p class="footer-small">© 2026 SaleRadar. Prices and availability may change. SaleRadar may earn a commission on qualifying purchases.<br><a class="footer-telegram" href="https://t.me/SaleRadar_eu" target="_blank" rel="noopener" data-i18n="telegram">Telegram channel</a></p></footer>
 
 <div class="detail-backdrop" id="detailBackdrop" hidden>
   <div class="detail-sheet" role="dialog" aria-modal="true" aria-labelledby="detailTitle">

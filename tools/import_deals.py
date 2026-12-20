@@ -837,6 +837,11 @@ EXCLUDE_PATTERNS = [
     r"\b(dishwasher tablets|vaatwastabletten|spülmaschinentabs|pastilles lave-vaisselle|pastillas lavavajillas|tabletki do zmywarki|diskmaskinstabletter)\b",
     r"\b(storage basket|storage box|aufbewahrungskorb|aufbewahrungsbox|panier de rangement|cesta de almacenaje|opbergmand|kosz do przechowywania|förvaringskorg)\b",
     r"\b(foie gras|dégustation gratuite|degustación gratuita|gratis proeverij|darmowa degustacja|gratis provsmakning)\b",
+    # non-shopping: apps, admissions, warranty/registration offers
+    r"\b(app de|app für|app for|app para|app voor|aplikacja|baby app|tracking app|sleep app|schlaf-app|suivi du sommeil|iphone et android|ios (und|and|et|y|en) android)\b",
+    r"\b(zoo|zoos|tierpark|tierparks|eintritt|free entry|entrée gratuite|entrada gratuita|gratis entree|darmowy wstęp|gratis inträde|admission)\b",
+    r"\b(warranty extension|extended warranty|garantieverlängerung|extension de garantie|extensión de garantía|garantieverlenging|dodatkowy darmowy rok gwarancji|rok gwarancji|förlängd garanti|garantie (verlängern|aktivieren)|po rejestracji)\b",
+    r"\b(kostenloser eintritt|offert à vie|free for life|lebenslang kostenlos|gratis voor het leven|darmowa na zawsze)\b",
 ]
 EXCLUDE_RE = [re.compile(p, re.IGNORECASE) for p in EXCLUDE_PATTERNS]
 
@@ -1028,6 +1033,11 @@ REFERENCE_PRICE_HINTS = (
     "statt", "uvp", "rrp", "was ", "antes", "au lieu", "zamiast",
     "regular price", "list price", "prix conseillé", "precio recomendado",
     "save ", "spend ", "get ", "extra ", "off when",
+    "instead of", "normally", "originally", "previously", "before ",
+    "prix barré", "ancien prix", "precio anterior", "precio original",
+    "van ", "normaal ", "tidigare", "ord. pris", "ordinarie pris",
+    "cena regularna", "poprzednia cena", "regularpreis", "listenpreis",
+    "herstellerpreis", "empfohlener preis",
 )
 
 
@@ -1060,11 +1070,20 @@ DISCOUNT_PATTERNS = [
     re.compile(r"-\s?(\d{1,2})\s?%"),
     re.compile(r"(\d{1,2})\s?%\s?(?:off|rabatt|korting|descuento|remise|rabat|"
                r"reduction|réduction|günstiger|cheaper|skonto|nachlass|"
-               r"zniżki|taniej|rea)", re.IGNORECASE),
-    re.compile(r"(?:bis zu|up to|jusqu'à|hasta|tot|do)\s?-?(\d{1,2})\s?%",
+               r"zniżki|rabatu|taniej|rea|discount|sale|soldes|de descuento|"
+               r"de réduction|korting op|rabatt på|rabatt hos|weniger|"
+               r"ersparnis|besparing|ahorro|économie|oszczędności|"
+               r"prozent günstiger|procent billigare)", re.IGNORECASE),
+    re.compile(r"(?:bis zu|up to|jusqu'à|hasta|tot|do|upp till)\s?-?(\d{1,2})\s?%",
                re.IGNORECASE),
-    re.compile(r"(\d{1,2})\s?%\s?(?:code|gutschein|coupon|código|code promo)",
-               re.IGNORECASE),
+    re.compile(r"(?:save|spare|économisez|ahorra|bespaar|oszczędź|spara|"
+               r"extra|additional|zusätzlich|extra korting|extra rabatt)"
+               r"\s+(?:up to\s+|bis zu\s+)?(\d{1,2})\s?%", re.IGNORECASE),
+    re.compile(r"(\d{1,2})\s?%\s?(?:code|gutschein|coupon|código|code promo|"
+               r"with code|mit code|con código|avec le code|met code|"
+               r"z kodem|med kod)", re.IGNORECASE),
+    re.compile(r"(?:rabatt|korting|descuento|remise|rabat|discount|rea)"
+               r"[^0-9%]{0,24}?(\d{1,2})\s?%", re.IGNORECASE),
 ]
 
 
@@ -1331,6 +1350,8 @@ def parse_feed(xml_bytes, source):
             continue  # quality filter: cards need an image
         category = subcategory
         price, currency = extract_price(title, excerpt, source["currency"])
+        if price is None:
+            continue  # quality filter: no stated price, no card
         old_price = extract_old_price(title, excerpt)
         if old_price is not None and price is not None and old_price <= price:
             old_price = None
@@ -1585,10 +1606,22 @@ def main(argv=None):
         )
         print(f"{source['name']:<14} {kept:>3} deals   {status}")
 
-    # Newest first; deals without a date go last. Then select a
-    # department-balanced set so every department chip has real deals
-    # and no single source floods the catalogue.
-    all_deals.sort(key=lambda d: d["published_at"] or "", reverse=True)
+    # Quality first within each department/subcategory queue:
+    # verified discount, then known brand (generic marketplaces
+    # like Amazon/eBay and no-brand deals deprioritised, never
+    # dropped outright), then heat, then recency. Selection stays
+    # department-balanced so no department empties.
+    generic_brands = {"Amazon", "eBay", "MediaMarkt", "Saturn", "Currys",
+                      "Argos", "Fnac", "Darty", "Bol.com", "Coolblue",
+                      "IKEA", "Lidl", "Aldi"}
+    def deal_quality(d):
+        brand = d.get("brand")
+        brand_score = 2 if brand and brand not in generic_brands else \
+            (1 if brand else 0)
+        return (1 if d.get("discount_pct") else 0,
+                d.get("discount_pct") or 0, brand_score,
+                d.get("heat") or 0, d["published_at"] or "")
+    all_deals.sort(key=deal_quality, reverse=True)
     from collections import deque
     # queues[dept][subcategory] -> newest-first deals. Selection
     # round-robins departments AND subcategories, so e.g. Beauty

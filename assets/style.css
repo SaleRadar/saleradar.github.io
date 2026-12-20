@@ -544,3 +544,24 @@ html[dir="rtl"] .back-btn svg{transform:scaleX(-1)}
 .partner-name{display:block;font-weight:700}
 .partner-tag{display:block;color:var(--muted);font-size:.82rem;line-height:1.4;margin-top:1px}
 .partner-note{color:var(--muted);font-size:.76rem;line-height:1.5;margin:6px 2px 0}
+
+/* ===== Visitor-audit fixes: header language, intro, dept chips,
+   homepage partner stores, Telegram footer link ===== */
+.header-lang{display:flex;gap:2px;margin-inline-start:auto;flex:0 0 auto;
+  border:1px solid var(--border);border-radius:999px;padding:3px;background:var(--card)}
+.topnav + .header-lang{margin-inline-start:0}
+.header-lang-btn{border:none;background:transparent;color:var(--muted);
+  font-weight:700;font-size:.8rem;padding:6px 10px;border-radius:999px;line-height:1}
+.header-lang-btn.active{background:var(--dark);color:#fff}
+.home-intro{color:var(--muted);font-size:.92rem;line-height:1.55;margin:0 2px 10px}
+.dept-chips{padding-bottom:8px;margin-bottom:2px}
+.partner-home{margin:4px 0 18px}
+.partner-home .section-head h2{font-size:1.25rem}
+.partner-home-list{display:grid;gap:8px;margin-top:10px}
+@media(min-width:700px){.partner-home-list{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.partner-home-list{grid-template-columns:repeat(4,1fr)}}
+.partner-home .partner-row{border:1px solid var(--border);background:var(--card);
+  border-radius:14px;padding:12px 14px}
+.partner-home .partner-row:hover{border-color:var(--gold);background:var(--card)}
+.footer-telegram{display:inline-block;margin-top:6px;font-weight:700;color:var(--gold);
+  text-decoration:underline}
