@@ -1133,18 +1133,48 @@ function renderQuickTabs() {
     note.textContent = t().endingNote;
   }
 }
-/* Department chips under search: visible entry to the six
-   departments without opening the side menu. */
+/* Department circles under search (SHEIN-style, Aso 2026-12-20):
+   visible entry to the six departments without opening the side
+   menu. Each circle shows the best discounted deal image in that
+   department from the live catalogue, so pictures refresh with
+   every import. "All deals" circle first, featured deal image.
+   Tap behaviour is unchanged: fresh-start department filter. */
+function deptCircleImage(department, excludeImage) {
+  let pool = state.deals.filter(d => d.image &&
+    (department === "all" || d.department === department));
+  /* Avoid the same picture twice in the row (e.g. featured deal is
+     also its department's best) when another image exists. */
+  if (excludeImage && pool.some(d => d.image !== excludeImage))
+    pool = pool.filter(d => d.image !== excludeImage);
+  if (!pool.length) return "";
+  return pool.slice().sort((a, b) =>
+    (hasVerifiedDiscount(b) ? 1 : 0) - (hasVerifiedDiscount(a) ? 1 : 0) ||
+    effectiveDiscountPct(b) - effectiveDiscountPct(a) ||
+    dealRankScore(b) - dealRankScore(a) ||
+    (b.published_at || "").localeCompare(a.published_at || ""))[0].image;
+}
+function deptCircle(department, label, count, excludeImage) {
+  const active = state.department === department;
+  const img = deptCircleImage(department, excludeImage);
+  const small = img.replace("/re/768x768/qt/80/", "/re/300x300/qt/70/")
+                   .replace("/600x600/", "/300x300/");
+  return `<button type="button" role="tab" class="dept-circle${active ? " active" : ""}"
+    data-dept-chip="${department}" aria-selected="${active}">
+    <span class="dept-circle-img">${img
+      ? `<img src="${esc(small)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`
+      : `<span class="dept-circle-fallback" aria-hidden="true">✦</span>`}</span>
+    <span class="dept-circle-label">${esc(label)}</span>
+    <span class="dept-circle-count">${count}</span></button>`;
+}
 function renderDeptChips() {
   const box = $("deptChips");
   if (!box) return;
   const counts = countBy(state.deals, "department");
+  const allImg = deptCircleImage("all");
   box.innerHTML =
-    `<button type="button" role="tab" class="chip${state.department === "all" ? " active" : ""}"
-      data-dept-chip="all" aria-selected="${state.department === "all"}">${esc(t().allDeals)}</button>` +
-    DEPARTMENTS.filter(d => counts[d] > 0).map(d =>
-      `<button type="button" role="tab" class="chip${state.department === d ? " active" : ""}"
-        data-dept-chip="${d}" aria-selected="${state.department === d}">${esc(t().departments[d])} <span class="chip-count">${counts[d]}</span></button>`).join("");
+    deptCircle("all", t().allDeals, state.deals.length) +
+    DEPARTMENTS.filter(d => counts[d] > 0)
+      .map(d => deptCircle(d, t().departments[d], counts[d], allImg)).join("");
 }
 /* Known-brands strip under the department chips: one slim row so a
    first-time visitor immediately sees names they recognise. Only
