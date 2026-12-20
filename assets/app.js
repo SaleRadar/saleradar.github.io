@@ -104,6 +104,8 @@ const I18N = {
     quickTabsLabel:"Quick views", tabEndingSoon:"Ending soon",
     endingNote:"Oldest deals first — closest to leaving SaleRadar (deals are removed after 14 days). Each store sets its own end time, so check the price there.",
     trustLine:"Ranked by discount, brand and your country — not by our commission.",
+    seasonBannerMore:"Sale seasons ›", seasonDismiss:"Dismiss",
+    seasonBanners:{mellandagsreaTeaser:"Mellandagsrea starts 26 December — Sweden's big after-Christmas sale is coming.",mellandagsrea:"Mellandagsrea is on — Sweden's after-Christmas sale runs until 6 January. Each store sets its own dates.",january:"January sales are on across Europe — many stores clear winter stock this month.",summer:"Summer sales are on across Europe — many stores discount spring and summer stock now.",backToSchool:"Back-to-school season — kids' clothing, shoes and backpacks are often discounted now.",singlesDay:"Singles Day (11.11) is here — many online stores run short sales around 11 November.",blackFriday:"Black Friday week — many stores discount heavily this week. Check the final price at the store."},
     partnerStores:"Partner stores", codesTitle:"Discount codes", copyCode:"Copy code", codeCopied:"Copied \u2713", codeExpires:"Expires", codeNote:"Official codes from partner stores. Check terms at checkout.", brandsTitle:"Brands",
     partnerNote:"SaleRadar may earn a commission when you buy through these links — at no extra cost to you. As an Amazon Associate, SaleRadar earns from qualifying purchases.", company:"COMPANY", about:"About", blog:"Blog", privacy:"Privacy",
     contact:"Contact", disclosure:"Disclosure", terms:"Terms", faq:"FAQ",
@@ -200,6 +202,8 @@ const I18N = {
     quickTabsLabel:"عروض سريعة", tabEndingSoon:"ينتهي قريباً",
     endingNote:"العروض الأقدم أولاً — الأقرب لمغادرة SaleRadar (تُحذف العروض بعد 14 يوماً). كل متجر يحدد وقت انتهائه بنفسه، فتحقق من السعر عنده.",
     trustLine:"يُرتَّب حسب الخصم والماركة وبلدك — لا حسب عمولتنا.",
+    seasonBannerMore:"مواسم التخفيضات ›", seasonDismiss:"إغلاق",
+    seasonBanners:{mellandagsreaTeaser:"تبدأ تخفيضات Mellandagsrea في 26 ديسمبر — تخفيضات ما بعد عيد الميلاد الكبرى في السويد قادمة.",mellandagsrea:"بدأت تخفيضات Mellandagsrea — تخفيضات ما بعد عيد الميلاد في السويد مستمرة حتى 6 يناير، وكل متجر يحدد مواعيده بنفسه.",january:"تخفيضات يناير جارية في أوروبا — متاجر كثيرة تصفّي بضاعة الشتاء هذا الشهر.",summer:"تخفيضات الصيف جارية في أوروبا — متاجر كثيرة تخفّض بضاعة الربيع والصيف الآن.",backToSchool:"موسم العودة إلى المدارس — ملابس الأطفال والأحذية والحقائب المدرسية غالباً ما تكون مخفّضة الآن.",singlesDay:"يوم العزّاب 11.11 وصل — متاجر إلكترونية كثيرة تقدّم تخفيضات قصيرة حول 11 نوفمبر.",blackFriday:"أسبوع الجمعة السوداء — متاجر كثيرة تقدّم خصومات كبيرة هذا الأسبوع، تحققوا من السعر النهائي عند المتجر."},
     partnerStores:"متاجر شريكة", codesTitle:"أكواد الخصم", copyCode:"انسخ الكود", codeCopied:"تم النسخ \u2713", codeExpires:"ينتهي", codeNote:"أكواد رسمية من المتاجر الشريكة. تحقق من الشروط عند الدفع.", brandsTitle:"الماركات",
     partnerNote:"قد يحصل SaleRadar على عمولة عند الشراء عبر هذه الروابط — دون أي تكلفة إضافية عليك. وبصفته شريكاً لأمازون، يحقق SaleRadar عمولة من عمليات الشراء المؤهلة.", company:"الشركة", about:"من نحن", blog:"المدونة", privacy:"الخصوصية",
     contact:"اتصل بنا", disclosure:"الإفصاح", terms:"الشروط", faq:"الأسئلة الشائعة",
@@ -296,6 +300,8 @@ const I18N = {
     quickTabsLabel:"Snabbvyer", tabEndingSoon:"Slutar snart",
     endingNote:"Äldsta fynden först — närmast att lämna SaleRadar (fynd tas bort efter 14 dagar). Varje butik sätter sin egen sluttid, så kontrollera priset där.",
     trustLine:"Sorterat efter rabatt, varumärke och ditt land — inte efter vår provision.",
+    seasonBannerMore:"Reasäsonger ›", seasonDismiss:"Stäng",
+    seasonBanners:{mellandagsreaTeaser:"Mellandagsrean börjar 26 december — Sveriges stora rea efter jul är på väg.",mellandagsrea:"Mellandagsrean är igång — pågår till 6 januari. Varje butik sätter sina egna datum.",january:"Januarirean är igång i Europa — många butiker rear ut vintervaror den här månaden.",summer:"Sommarrean är igång i Europa — många butiker rear vår- och sommarvaror nu.",backToSchool:"Skolstartssäsong — barnkläder, skor och ryggsäckar är ofta på rea nu.",singlesDay:"Singles Day (11.11) är här — många nätbutiker har korta reor runt 11 november.",blackFriday:"Black Friday-veckan — många butiker rear kraftigt den här veckan. Kontrollera slutpriset hos butiken."},
     partnerStores:"Partnerbutiker", codesTitle:"Rabattkoder", copyCode:"Kopiera kod", codeCopied:"Kopierad \u2713", codeExpires:"Gäller till", codeNote:"Officiella koder från partnerbutiker. Kontrollera villkoren i kassan.", brandsTitle:"Varumärken",
     partnerNote:"SaleRadar kan få provision när du handlar via dessa länkar — utan extra kostnad för dig. Som Amazon Associate tjänar SaleRadar på kvalificerade köp.", company:"FÖRETAG", about:"Om oss", blog:"Blogg", privacy:"Integritet",
     contact:"Kontakt", disclosure:"Upplysning", terms:"Villkor", faq:"Vanliga frågor",
@@ -645,9 +651,14 @@ function dealCard(deal, compact) {
 function featuredDeal() {
   const pool = state.deals.filter(d => d.image && d.price != null);
   if (!pool.length) return null;
+  /* Deal of the day must carry a verified discount whenever one
+     exists in the catalogue — brand/country boosts and curation
+     only order deals inside the discounted group. */
   return pool.slice().sort((a, b) =>
+    (hasVerifiedDiscount(b) ? 1 : 0) - (hasVerifiedDiscount(a) ? 1 : 0) ||
+    (b.featured ? 1 : 0) - (a.featured ? 1 : 0) ||
     dealRankScore(b) - dealRankScore(a) ||
-    (b.discount_pct || 0) - (a.discount_pct || 0) ||
+    effectiveDiscountPct(b) - effectiveDiscountPct(a) ||
     (b.old_price ? 1 : 0) - (a.old_price ? 1 : 0) ||
     brandScore(b) - brandScore(a) ||
     (b.published_at || "").localeCompare(a.published_at || ""))[0];
@@ -743,8 +754,9 @@ function isKnownBrand(deal) { return brandScore(deal) === 2; }
 /* Default ("Best deals") ranking: verified discount first, with a
    known-brand bonus so the first page leads with names visitors
    recognise (Adidas, Nike, Decathlon…) instead of random no-brand
-   finds. The bonus only reorders discounted deals among themselves;
-   a deal with no verified discount never jumps ahead of one with. */
+   finds. The bonus only reorders deals inside the discounted group
+   (and inside the no-discount group); a deal with no verified
+   discount never jumps ahead of one with — in any view. */
 const KNOWN_BRAND_BONUS = 30;
 /* Country-first: when the visitor has selected a delivery country,
    deals from that country get a strong bonus in the default ranking
@@ -763,10 +775,42 @@ function countryBoost(deal) {
     return EUROZONE_COUNTRIES.has(deal.country) ? COUNTRY_BONUS : 0;
   return deal.country === state.country ? COUNTRY_BONUS : 0;
 }
+/* A deal counts as discounted only on evidence: a verified
+   discount % from the source, or a clear old price above the new
+   price. Anything else is a plain price, however famous the brand. */
+function hasVerifiedDiscount(deal) {
+  return (deal.discount_pct || 0) > 0 ||
+    (deal.old_price != null && deal.price != null &&
+     deal.old_price > deal.price);
+}
+/* Ranking-only %: the stated % when present, otherwise derived
+   from the two stated prices. Never shown to visitors. */
+function effectiveDiscountPct(deal) {
+  if ((deal.discount_pct || 0) > 0) return deal.discount_pct;
+  if (deal.old_price != null && deal.price != null &&
+      deal.old_price > deal.price && deal.old_price > 0)
+    return Math.round((1 - deal.price / deal.old_price) * 100);
+  return 0;
+}
 function dealRankScore(deal) {
-  return (deal.discount_pct || 0) +
+  return effectiveDiscountPct(deal) +
     (isKnownBrand(deal) ? KNOWN_BRAND_BONUS : 0) +
     countryBoost(deal);
+}
+/* "Best deals" order for every view (homepage, departments,
+   brand filter): discounted deals first as a group, plain-price
+   deals after. Known-brand and country boosts, and curation,
+   only reorder inside each group — they can never lift a
+   no-discount deal above a discounted one. */
+function bestDealsCompare(a, b) {
+  return (hasVerifiedDiscount(b) ? 1 : 0) - (hasVerifiedDiscount(a) ? 1 : 0) ||
+    (b.featured ? 1 : 0) - (a.featured ? 1 : 0) ||
+    dealRankScore(b) - dealRankScore(a) ||
+    effectiveDiscountPct(b) - effectiveDiscountPct(a) ||
+    (b.old_price ? 1 : 0) - (a.old_price ? 1 : 0) ||
+    brandScore(b) - brandScore(a) ||
+    (b.heat || 0) - (a.heat || 0) ||
+    (b.published_at || "").localeCompare(a.published_at || "");
 }
 /* Deals after every filter except the quick tab, so tab counts
    always match what tapping the tab will show. */
@@ -812,17 +856,9 @@ function filteredDeals() {
       (b.published_at || "").localeCompare(a.published_at || ""),
     priceAsc: (a, b) => (eurValue(a) == null ? 1e12 : eurValue(a)) - (eurValue(b) == null ? 1e12 : eurValue(b)),
     priceDesc: (a, b) => (eurValue(b) == null ? -1 : eurValue(b)) - (eurValue(a) == null ? -1 : eurValue(a)),
-    discount: (a, b) =>
-      ((b.discount_pct ? 1 : 0) - (a.discount_pct ? 1 : 0)) ||
-      dealRankScore(b) - dealRankScore(a) ||
-      (b.discount_pct || 0) - (a.discount_pct || 0) ||
-      (b.old_price ? 1 : 0) - (a.old_price ? 1 : 0) ||
-      brandScore(b) - brandScore(a) ||
-      (b.heat || 0) - (a.heat || 0) ||
-      (b.published_at || "").localeCompare(a.published_at || ""),
-  }[state.sort];
+    discount: bestDealsCompare,
+  }[state.sort] || bestDealsCompare;
   list.sort(by);
-  list.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
   return list;
 }
 
@@ -986,8 +1022,9 @@ function renderBrowse() {
     forYou = state.deals
       .filter(d => !state.saved.has(d.url) && d.image &&
         (brands.has(d.brand) || depts.has(d.department)))
-      .sort((a, b) => (brands.has(b.brand) ? 1 : 0) - (brands.has(a.brand) ? 1 : 0) ||
-        (b.discount_pct || 0) - (a.discount_pct || 0) ||
+      .sort((a, b) => (hasVerifiedDiscount(b) ? 1 : 0) - (hasVerifiedDiscount(a) ? 1 : 0) ||
+        (brands.has(b.brand) ? 1 : 0) - (brands.has(a.brand) ? 1 : 0) ||
+        effectiveDiscountPct(b) - effectiveDiscountPct(a) ||
         (b.published_at || "").localeCompare(a.published_at || ""))
       .slice(0, 10);
   }
@@ -1265,8 +1302,7 @@ function renderGift() {
   const list = state.deals
     .filter(d => d.department === state.giftWho && d.image &&
       eurValue(d) != null && eurValue(d) <= cap)
-    .sort((a, b) => (b.discount_pct || 0) - (a.discount_pct || 0) ||
-      (b.published_at || "").localeCompare(a.published_at || ""))
+    .sort(bestDealsCompare)
     .slice(0, 8);
   box.hidden = list.length === 0;
   empty.hidden = list.length > 0;
@@ -1347,8 +1383,7 @@ function slotLabel(slot) {
 }
 function pricedPool(filter) {
   return state.deals.filter(d => d.price != null && d.image && filter(d))
-    .sort((a, b) => (b.discount_pct || 0) - (a.discount_pct || 0) ||
-      (b.published_at || "").localeCompare(a.published_at || ""));
+    .sort(bestDealsCompare);
 }
 /* One EUR total for any mix of currencies (≈ when any item was
    converted); currencies without a known rate stay separate. */
@@ -1554,12 +1589,50 @@ function applyCountry(code) {
   if (state.detailUrl) openDealDetail(state.detailUrl);
 }
 /* ---------- language ---------- */
+/* ---------- season banner (date-driven, honest general wording) ----------
+   Slim announcement above the deals during known sale seasons; hidden
+   outside them. Ramadan/Eid move every year, so no date logic for them.
+   Dismissal is remembered per season instance (teaser and the sale
+   itself are separate, so the start announcement still appears). */
+function currentSeason(now) {
+  const y = now.getFullYear(), md = (now.getMonth() + 1) * 100 + now.getDate();
+  if (md >= 1220 && md <= 1225) return {id: "mellandagsrea-teaser-" + y, key: "mellandagsreaTeaser"};
+  if (md >= 1226) return {id: "mellandagsrea-" + y, key: "mellandagsrea"};
+  if (md <= 106) return {id: "mellandagsrea-" + (y - 1), key: "mellandagsrea"};
+  if (md <= 131) return {id: "january-" + y, key: "january"};
+  if (md >= 620 && md <= 731) return {id: "summer-" + y, key: "summer"};
+  if (md >= 801 && md <= 910) return {id: "back-to-school-" + y, key: "backToSchool"};
+  if (md >= 1108 && md <= 1112) return {id: "singles-day-" + y, key: "singlesDay"};
+  /* Black Friday week: Mon-Sun around the last Friday of November */
+  const nov30 = new Date(y, 10, 30);
+  const bf = new Date(y, 10, 30 - ((nov30.getDay() - 5 + 7) % 7));
+  const mon = new Date(bf); mon.setDate(bf.getDate() - 4);
+  const sun = new Date(bf); sun.setDate(bf.getDate() + 2);
+  const day = new Date(y, now.getMonth(), now.getDate());
+  if (day >= mon && day <= sun) return {id: "black-friday-" + y, key: "blackFriday"};
+  return null;
+}
+function renderSeasonBanner() {
+  const banner = $("seasonBanner");
+  if (!banner) return;
+  const season = currentSeason(new Date());
+  const dismissed = store.get("seasonDismissed", {});
+  if (!season || dismissed[season.id] || !t().seasonBanners[season.key]) {
+    banner.hidden = true;
+    return;
+  }
+  $("seasonBannerText").textContent = t().seasonBanners[season.key];
+  $("seasonBannerClose").setAttribute("aria-label", t().seasonDismiss);
+  banner.dataset.seasonId = season.id;
+  banner.hidden = false;
+}
+
 function applyLanguage(lang) {
   state.lang = I18N[lang] ? lang : "en";
   store.set("lang", state.lang);
   document.documentElement.lang = state.lang;
   document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
-  renderStatic(); renderMenu(); renderNav(); renderBrowse();
+  renderStatic(); renderSeasonBanner(); renderMenu(); renderNav(); renderBrowse();
   renderSaved(); renderAlerts(); renderOutfit();
   if (state.detailUrl) openDealDetail(state.detailUrl);
 }
@@ -1589,6 +1662,13 @@ function route() {
 
 /* ---------- events ---------- */
 function bindEvents() {
+  $("seasonBannerClose").addEventListener("click", () => {
+    const banner = $("seasonBanner");
+    const dismissed = store.get("seasonDismissed", {});
+    if (banner.dataset.seasonId) dismissed[banner.dataset.seasonId] = true;
+    store.set("seasonDismissed", dismissed);
+    banner.hidden = true;
+  });
   /* collapsible side-menu sections (departments stay open) */
   document.querySelectorAll(".menu-collapse-btn").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -1660,6 +1740,7 @@ function bindEvents() {
     if (sub) {
       pushHistory();
       state.subcategory = sub.dataset.subcategory; state.brand = "all";
+      state.sort = "discount"; state.tab = "best";
       state.page = 1; goBrowse(); renderMenu(); renderBrowse();
       closeDrawerIfMobile(); return;
     }
@@ -1679,7 +1760,8 @@ function bindEvents() {
       state.expandedDept = dept;
     }
     state.brand = "all"; state.query = ""; state.region = "all";
-    state.minDiscount = 0; state.quick = "all"; state.tab = "best"; state.page = 1;
+    state.minDiscount = 0; state.quick = "all"; state.tab = "best";
+    state.sort = "discount"; state.page = 1;
     const si2 = $("searchInput"); if (si2) si2.value = "";
     goBrowse(); renderMenu(); renderBrowse();
     if (dept === "all") closeDrawerIfMobile();
@@ -1706,6 +1788,7 @@ function bindEvents() {
     const btn = e.target.closest("[data-brand]"); if (!btn) return;
     pushHistory();
     state.brand = state.brand === btn.dataset.brand ? "all" : btn.dataset.brand;
+    state.sort = "discount"; state.tab = "best";
     state.page = 1; goBrowse(); renderMenu(); renderBrowse();
     closeDrawerIfMobile();
   });
@@ -1903,7 +1986,8 @@ function bindEvents() {
     state.department = dept; state.subcategory = "all";
     state.expandedDept = dept === "all" ? null : dept;
     state.brand = "all"; state.query = ""; state.region = "all";
-    state.minDiscount = 0; state.quick = "all"; state.tab = "best"; state.page = 1;
+    state.minDiscount = 0; state.quick = "all"; state.tab = "best";
+    state.sort = "discount"; state.page = 1;
     const si = $("searchInput"); if (si) si.value = "";
     renderMenu(); renderBrowse();
   });
@@ -1927,7 +2011,8 @@ function bindEvents() {
     state.department = "all"; state.subcategory = "all";
     state.expandedDept = null;
     state.brand = brand; state.query = ""; state.region = "all";
-    state.minDiscount = 0; state.quick = "all"; state.tab = "best"; state.page = 1;
+    state.minDiscount = 0; state.quick = "all"; state.tab = "best";
+    state.sort = "discount"; state.page = 1;
     const si = $("searchInput"); if (si) si.value = "";
     renderMenu(); renderBrowse();
     const head = document.querySelector(".section-head");

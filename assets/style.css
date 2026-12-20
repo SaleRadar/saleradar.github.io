@@ -682,3 +682,16 @@ html[dir="rtl"] .back-btn svg{transform:scaleX(-1)}
 .trust-line{color:var(--muted);font-size:.78rem;line-height:1.45;text-align:center;
   margin:0 8px 12px}
 .trust-line::before{content:"✓ ";color:var(--gold);font-weight:800}
+
+/* ===== Season banner (2026-12-20) =====
+   Slim dark/gold announcement above the deals, only in sale seasons. */
+.season-banner{display:flex;align-items:center;gap:8px;background:var(--dark);
+  color:#FFF8EC;border:1px solid rgba(201,151,47,.55);border-radius:14px;
+  padding:9px 12px;margin:0 0 12px;font-size:.85rem;line-height:1.4}
+.season-banner-link{flex:1;min-width:0;display:flex;align-items:center;gap:8px;
+  color:inherit;text-decoration:none}
+.season-banner-icon{flex:0 0 auto;color:var(--gold)}
+.season-banner-text{flex:1;min-width:0}
+.season-banner-more{flex:0 0 auto;color:var(--gold);font-weight:800;white-space:nowrap}
+.season-banner-close{flex:0 0 auto;width:30px;height:30px;border:none;border-radius:50%;
+  background:transparent;color:#D8C9B4;font-size:1rem;line-height:1;padding:0}
