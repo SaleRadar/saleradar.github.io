@@ -62,12 +62,11 @@
     <button class="icon-btn small-btn" id="drawerClose" type="button" aria-label="Close">✕</button>
   </div>
   <nav class="side-menu-body" aria-label="Departments and filters">
-    <h4 class="menu-title" data-i18n="country">Delivery country</h4>
-    <div class="country-grid" id="countrySelectMenu" role="group" aria-label="Delivery country"></div>
     <h4 class="menu-title" data-i18n="departmentsTitle">Departments</h4>
     <div id="deptMenu"></div>
 
-    <h4 class="menu-title" data-i18n="discountTitle">Discount</h4>
+    <h4 class="menu-title menu-collapse"><button type="button" class="menu-collapse-btn" aria-expanded="false" aria-controls="discountSection"><span data-i18n="discountTitle">Discount</span><span class="collapse-arrow" aria-hidden="true">›</span></button></h4>
+    <div class="menu-section-body" id="discountSection" hidden>
     <div id="discountMenu"></div>
     <div class="menu-slider">
       <span data-i18n="minDiscount">Minimum discount</span>
@@ -75,12 +74,13 @@
     </div>
     <input type="range" id="discountRange" min="0" max="80" step="5" value="0"
       aria-label="Minimum discount">
+    </div>
 
-    <h4 class="menu-title" data-i18n="budgetTitle">Budget</h4>
-    <div id="budgetMenu"></div>
+    <h4 class="menu-title menu-collapse"><button type="button" class="menu-collapse-btn" aria-expanded="false" aria-controls="budgetSection"><span data-i18n="budgetTitle">Budget</span><span class="collapse-arrow" aria-hidden="true">›</span></button></h4>
+    <div class="menu-section-body" id="budgetSection" hidden><div id="budgetMenu"></div></div>
 
-    <h4 class="menu-title" data-i18n="popularBrands">Popular brands</h4>
-    <div id="brandMenu"></div>
+    <h4 class="menu-title menu-collapse"><button type="button" class="menu-collapse-btn" aria-expanded="false" aria-controls="brandSection"><span data-i18n="popularBrands">Popular brands</span><span class="collapse-arrow" aria-hidden="true">›</span></button></h4>
+    <div class="menu-section-body" id="brandSection" hidden><div id="brandMenu"></div></div>
 
     <h4 class="menu-title" data-i18n="region">Region</h4>
     <div class="chips wrap" id="regionChips"></div>
@@ -96,15 +96,19 @@
     <a class="menu-row menu-link" href="https://t.me/SaleRadar_eu" target="_blank" rel="noopener"><span class="menu-row-label" data-i18n="telegram">Telegram channel</span><span class="dept-chevron" aria-hidden="true">↗</span></a>
 
     <div id="partnerStores" hidden>
-      <h4 class="menu-title" data-i18n="partnerStores">Partner stores</h4>
+      <h4 class="menu-title menu-collapse"><button type="button" class="menu-collapse-btn" aria-expanded="false" aria-controls="partnerSection"><span data-i18n="partnerStores">Partner stores</span><span class="collapse-arrow" aria-hidden="true">›</span></button></h4>
+      <div class="menu-section-body" id="partnerSection" hidden>
       <div id="partnerStoreList"></div>
       <p class="partner-note" data-i18n="partnerNote">SaleRadar may earn a commission when you buy through these links — at no extra cost to you.</p>
+      </div>
     </div>
 
     <div id="discountCodes" hidden>
-      <h4 class="menu-title" data-i18n="codesTitle">Discount codes</h4>
+      <h4 class="menu-title menu-collapse"><button type="button" class="menu-collapse-btn" aria-expanded="false" aria-controls="codesSection"><span data-i18n="codesTitle">Discount codes</span><span class="collapse-arrow" aria-hidden="true">›</span></button></h4>
+      <div class="menu-section-body" id="codesSection" hidden>
       <div id="discountCodeList"></div>
       <p class="partner-note" data-i18n="codeNote">Official codes from partner stores. Check terms at checkout.</p>
+      </div>
     </div>
 
     <a class="menu-row menu-link" href="brands/"><span class="menu-row-label" data-i18n="brandsTitle">Brands</span><span class="dept-chevron">›</span></a>
@@ -116,6 +120,9 @@
     <a class="menu-row menu-link" href="privacy.html"><span class="menu-row-label" data-i18n="privacy">Privacy</span></a>
     <a class="menu-row menu-link" href="terms.html"><span class="menu-row-label" data-i18n="terms">Terms</span></a>
     <a class="menu-row menu-link" href="disclosure.html"><span class="menu-row-label" data-i18n="disclosure">Disclosure</span></a>
+
+    <h4 class="menu-title menu-collapse"><button type="button" class="menu-collapse-btn" aria-expanded="false" aria-controls="countrySection"><span data-i18n="country">Delivery country</span><span class="collapse-arrow" aria-hidden="true">›</span></button></h4>
+    <div class="menu-section-body" id="countrySection" hidden><div class="country-grid" id="countrySelectMenu" role="group" aria-label="Delivery country"></div></div>
 
     <button class="btn btn-dark btn-block" id="showResultsBtn" type="button" data-i18n="showResults">Show results</button>
     <button class="btn btn-outline btn-block menu-clear" id="drawerClearBtn" type="button" data-i18n="clearFilters">Clear filters</button>
@@ -163,11 +170,6 @@
     </div>
     <nav class="pagination" id="pagination" aria-label="Pagination" hidden></nav>
 
-    <section class="partner-home" id="partnerHome" hidden>
-      <div class="section-head"><h2 data-i18n="partnerStores">Partner stores</h2></div>
-      <div class="partner-home-list" id="partnerHomeList"></div>
-      <p class="partner-note" data-i18n="partnerNote">SaleRadar may earn a commission when you buy through these links — at no extra cost to you.</p>
-    </section>
 
     <section class="top-deals" id="forYouSection" hidden>
       <div class="section-head"><h2 data-i18n="forYou">For you</h2></div>

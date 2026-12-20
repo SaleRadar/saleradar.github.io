@@ -1023,9 +1023,9 @@ function poolExcept(except) {
     list = list.filter(d => d.brand === state.brand);
   return list;
 }
-/* Partner stores (data/affiliates.json): side menu + a compact
-   homepage section after the featured deal. Affiliate links open
-   in a new tab. Add a store by editing that JSON only. */
+/* Partner stores (data/affiliates.json): side menu only — the
+   homepage stays deals-first. Affiliate links open in a new tab.
+   Add a store by editing that JSON only. */
 function renderPartnerStores() {
   const stores = (state.affiliates || []).filter(x => x && x.name && x.url);
   const row = x => {
@@ -1038,14 +1038,6 @@ function renderPartnerStores() {
   };
   const wrap = $("partnerStores"), list = $("partnerStoreList");
   if (wrap && list) { wrap.hidden = !stores.length; list.innerHTML = stores.map(row).join(""); }
-  const home = $("partnerHome"), homeList = $("partnerHomeList");
-  if (home && homeList) {
-    const noFilters = state.department === "all" && state.subcategory === "all" &&
-      state.brand === "all" && !state.query && state.minDiscount === 0 &&
-      state.quick === "all" && state.tab === "best" && state.region === "all";
-    home.hidden = !stores.length || !noFilters;
-    homeList.innerHTML = stores.map(row).join("");
-  }
 }
 
 /* Discount codes (data/codes.json): official codes only, added by
@@ -1597,6 +1589,16 @@ function route() {
 
 /* ---------- events ---------- */
 function bindEvents() {
+  /* collapsible side-menu sections (departments stay open) */
+  document.querySelectorAll(".menu-collapse-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const body = $(btn.getAttribute("aria-controls"));
+      if (!body) return;
+      const open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!open));
+      body.hidden = open;
+    });
+  });
   $("searchInput").addEventListener("input", e => {
     const q = e.target.value.trim();
     if ((!state.query && q) || (state.query && !q)) pushHistory();
@@ -2054,7 +2056,41 @@ function bindInstall() {
   setTimeout(() => { installDelayDone = true; updateInstallUI(); }, 2500);
   updateInstallUI();
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
-    navigator.serviceWorker.register("sw.js").catch(() => {});
+    /* Prompt updates: never serve sw.js itself from HTTP cache, check
+       for a new worker on every load and whenever the app comes back
+       to the foreground (installed PWAs can otherwise sit on an old
+       version for a day), and reload once when a new worker takes
+       control so HTML/JS/CSS always match. The first install also
+       fires controllerchange via clients.claim() — that one must not
+       reload, hence hadController. */
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloadingForUpdate = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!hadController || reloadingForUpdate) return;
+      reloadingForUpdate = true;
+      location.reload();
+    });
+    navigator.serviceWorker.register("sw.js", {updateViaCache: "none"})
+      .then(reg => {
+        const checkForUpdate = () => reg.update().catch(() => {});
+        checkForUpdate();
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible") checkForUpdate();
+        });
+        const activateWaiting = () => {
+          if (reg.waiting) reg.waiting.postMessage({type: "SKIP_WAITING"});
+        };
+        activateWaiting();
+        reg.addEventListener("updatefound", () => {
+          const worker = reg.installing;
+          if (!worker) return;
+          worker.addEventListener("statechange", () => {
+            if (worker.state === "installed" &&
+                navigator.serviceWorker.controller) activateWaiting();
+          });
+        });
+      })
+      .catch(() => {});
   }
 }
 

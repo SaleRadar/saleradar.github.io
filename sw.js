@@ -1,7 +1,10 @@
 /* SaleRadar service worker.
-   App shell: cache-first. Deals data: network-first with cache fallback,
-   so the installed app still shows the last deals when offline. */
-const CACHE = "saleradar-v14";
+   Update reliability first: HTML and the app code (app.js/style.css)
+   are network-first, so a newly published version is what visitors
+   get on reopen — the cache is only the offline/slow-network
+   fallback. Deals data is network-first too. Static assets (icons,
+   manifest) are stale-while-revalidate. */
+const CACHE = "saleradar-v16";
 const SHELL = [
   "./", "./index.html", "./assets/style.css", "./assets/app.js",
   "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png",
@@ -9,6 +12,9 @@ const SHELL = [
   "./contact.html", "./admin.html", "./404.html", "./faq.html",
   "./seasons.html",
 ];
+/* On a slow connection, don't make the visitor wait for the network
+   when a cached copy exists; the refresh still lands in the cache. */
+const NETWORK_TIMEOUT_MS = 3500;
 
 self.addEventListener("install", event => {
   event.waitUntil(
@@ -27,43 +33,75 @@ self.addEventListener("activate", event => {
   );
 });
 
+/* The page asks a waiting worker to take over immediately. */
+self.addEventListener("message", event => {
+  if (event.data && event.data.type === "SKIP_WAITING") self.skipWaiting();
+});
+
+function isDataRequest(url) {
+  return url.pathname.endsWith("/data/deals.json") ||
+    url.pathname.endsWith("/data/curation.json") ||
+    url.pathname.endsWith("/data/affiliates.json") ||
+    url.pathname.endsWith("/data/codes.json");
+}
+
+function isCoreRequest(event, url) {
+  /* Navigations, any HTML page, and the app code itself. */
+  return event.request.mode === "navigate" ||
+    url.pathname.endsWith(".html") ||
+    url.pathname.endsWith("/") ||
+    url.pathname.endsWith("/assets/app.js") ||
+    url.pathname.endsWith("/assets/style.css");
+}
+
+async function networkFirst(event) {
+  const cache = await caches.open(CACHE);
+  const cached = await cache.match(event.request) ||
+    (event.request.mode === "navigate"
+      ? await cache.match("./index.html") : undefined);
+  const network = fetch(event.request.url, {cache: "no-cache"})
+    .then(async res => {
+      if (res.ok) await cache.put(event.request, res.clone());
+      return res;
+    });
+  /* Let the cache refresh finish even if we answer from cache. */
+  event.waitUntil(network.catch(() => {}));
+  if (!cached) {
+    try {
+      return await network;
+    } catch (e) {
+      const fallback = await cache.match("./index.html");
+      if (fallback) return fallback;
+      throw e;
+    }
+  }
+  const fresh = await Promise.race([
+    network.catch(() => null),
+    new Promise(resolve => setTimeout(() => resolve(null), NETWORK_TIMEOUT_MS)),
+  ]);
+  return fresh || cached;
+}
+
+async function staleWhileRevalidate(event) {
+  const cache = await caches.open(CACHE);
+  const cached = await cache.match(event.request);
+  const refresh = fetch(event.request.url, {cache: "no-cache"})
+    .then(async res => {
+      if (res.ok) await cache.put(event.request, res.clone());
+      return res;
+    });
+  event.waitUntil(refresh.catch(() => {}));
+  return cached || refresh;
+}
+
 self.addEventListener("fetch", event => {
   const url = new URL(event.request.url);
   if (event.request.method !== "GET") return;
+  if (url.origin !== self.location.origin) return; /* deal images etc. */
 
-  /* Deals data: fresh first, cached copy when offline. */
-  if (url.pathname.endsWith("/data/deals.json") ||
-      url.pathname.endsWith("/data/curation.json") ||
-      url.pathname.endsWith("/data/affiliates.json") ||
-      url.pathname.endsWith("/data/codes.json")) {
-    event.respondWith(
-      fetch(event.request)
-        .then(res => {
-          const copy = res.clone();
-          caches.open(CACHE).then(cache => cache.put(event.request, copy));
-          return res;
-        })
-        .catch(() => caches.match(event.request))
-    );
-    return;
+  if (isDataRequest(url) || isCoreRequest(event, url)) {
+    event.respondWith(networkFirst(event));
+  } else {
+    event.respondWith(staleWhileRevalidate(event));
   }
-
-  /* Same-origin shell/assets: stale-while-revalidate — instant
-     from cache, refreshed in the background, so site updates the
-     owner publishes actually reach visitors on the next visit. */
-  if (url.origin === self.location.origin) {
-    event.respondWith(
-      caches.match(event.request).then(hit => {
-        const refresh = fetch(event.request.url, {cache: "reload"}).then(res => {
-          if (res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE).then(cache => cache.put(event.request, copy));
-          }
-          return res;
-        }).catch(() => hit || caches.match("./index.html"));
-        return hit || refresh;
-      })
-    );
-  }
-  /* Cross-origin deal images: straight to network. */
 });

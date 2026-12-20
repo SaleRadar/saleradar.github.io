@@ -507,6 +507,16 @@ body{font-size:16px;line-height:1.5}
 .side-menu{background:#FFFDF9}
 .menu-title{margin:24px 2px 8px;color:#8A7A63}
 .menu-row{border-radius:10px;padding:10px 12px}
+/* Collapsible menu sections: departments stay open, long sections
+   (discount/budget/brands/partner stores/codes/country) start closed */
+.menu-collapse-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  width:100%;background:none;border:0;padding:4px 0;cursor:pointer;
+  font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-align:start}
+.collapse-arrow{display:inline-block;font-size:1rem;line-height:1;color:var(--gold);
+  transition:transform .2s ease}
+.menu-collapse-btn[aria-expanded="true"] .collapse-arrow{transform:rotate(90deg)}
+[dir="rtl"] .collapse-arrow{transform:scaleX(-1)}
+[dir="rtl"] .menu-collapse-btn[aria-expanded="true"] .collapse-arrow{transform:rotate(-90deg) scaleX(-1)}
 .menu-row.active{background:var(--dark)}
 .sub-row.active{background:var(--gold)}
 .menu-link{text-decoration:none}
@@ -547,7 +557,7 @@ html[dir="rtl"] .back-btn svg{transform:scaleX(-1)}
 .partner-note{color:var(--muted);font-size:.76rem;line-height:1.5;margin:6px 2px 0}
 
 /* ===== Visitor-audit fixes: header language, intro, dept chips,
-   homepage partner stores, Telegram footer link ===== */
+   Telegram footer link ===== */
 .header-lang{display:flex;gap:2px;margin-inline-start:auto;flex:0 0 auto;
   border:1px solid var(--border);border-radius:999px;padding:3px;background:var(--card)}
 .topnav + .header-lang{margin-inline-start:0}
@@ -557,14 +567,6 @@ html[dir="rtl"] .back-btn svg{transform:scaleX(-1)}
 .home-intro{color:var(--muted);font-size:.8rem;line-height:1.35;margin:0 2px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dept-chips{padding-bottom:6px;margin-bottom:0}
 .dept-chips .chip{height:34px;padding:0 14px;font-size:.9rem}
-.partner-home{margin:4px 0 18px}
-.partner-home .section-head h2{font-size:1.25rem}
-.partner-home-list{display:grid;gap:8px;margin-top:10px}
-@media(min-width:700px){.partner-home-list{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:1024px){.partner-home-list{grid-template-columns:repeat(4,1fr)}}
-.partner-home .partner-row{border:1px solid var(--border);background:var(--card);
-  border-radius:14px;padding:12px 14px}
-.partner-home .partner-row:hover{border-color:var(--gold);background:var(--card)}
 .footer-telegram{display:inline-block;margin-top:6px;font-weight:700;color:var(--gold);
   text-decoration:underline}
 
