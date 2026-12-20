@@ -395,6 +395,10 @@ function priceHtml(deal) {
   return esc(fmtPrice(deal)) +
     (orig ? ` <span class="deal-approx">${esc(orig)}</span>` : "");
 }
+function timeAgo(iso) {
+  const mins = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+  return t().timeAgo(mins);
+}
 function isNew(deal) {
   return deal.published_at &&
     (Date.now() - new Date(deal.published_at).getTime()) < 24 * 3600 * 1000;

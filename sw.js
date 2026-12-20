@@ -1,7 +1,7 @@
 /* SaleRadar service worker.
    App shell: cache-first. Deals data: network-first with cache fallback,
    so the installed app still shows the last deals when offline. */
-const CACHE = "saleradar-v3";
+const CACHE = "saleradar-v4";
 const SHELL = [
   "./", "./index.html", "./assets/style.css", "./assets/app.js",
   "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png",
@@ -12,7 +12,8 @@ const SHELL = [
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE)
-      .then(cache => cache.addAll(SHELL).catch(() => {}))
+      .then(cache => cache.addAll(
+        SHELL.map(u => new Request(u, {cache: "reload"}))).catch(() => {}))
       .then(() => self.skipWaiting())
   );
 });
@@ -51,7 +52,7 @@ self.addEventListener("fetch", event => {
   if (url.origin === self.location.origin) {
     event.respondWith(
       caches.match(event.request).then(hit => {
-        const refresh = fetch(event.request).then(res => {
+        const refresh = fetch(event.request.url, {cache: "reload"}).then(res => {
           if (res.ok) {
             const copy = res.clone();
             caches.open(CACHE).then(cache => cache.put(event.request, copy));
