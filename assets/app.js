@@ -61,7 +61,7 @@ const I18N = {
     giftWho:"Who is it for?", giftBudget:"Budget?", anyBudget:"Any budget",
     giftEmpty:"No matching gifts right now — try a bigger budget.",
     forYou:"For you",
-    viewDeal:"View deal", wasPrice:"was", via:"via", featured:"Featured", originalTitle:"Original",
+    viewDeal:"View deal", viewDealAt:(store,country)=>"View deal · "+store+" · "+country, wasPrice:"was", via:"via", featured:"Featured", originalTitle:"Original",
     filter:"Filter", region:"Region", minDiscount:"Minimum discount",
     sortBy:"Sort by", showResults:"Show results",
     regions:{all:"All regions",europe:"Europe",america:"America"},
@@ -81,7 +81,7 @@ const I18N = {
     meEyebrow:"ACCOUNT", meTitle:"Profile", yourName:"Your name", yourEmail:"Email",
     profileNote:"No account needed: this is stored only on your device and never sent anywhere.",
     saveProfile:"Save on this device", savedTick:"Saved ✓", language:"Language",
-    country:"Delivery country", countryNote:"Prices are shown in your country's currency (approximate when converted); the exact original price stays beside them.",
+    country:"Delivery country", countryNote:"Prices are shown in your country's currency (approximate when converted); the exact original price stays beside them. Deals from your country are shown first; deals from the rest of Europe still follow.",
     countries:{SE:"Sweden (kr)",EU:"Eurozone (€)",GB:"United Kingdom (£)",PL:"Poland (zł)",DK:"Denmark (kr)",NO:"Norway (kr)",CH:"Switzerland (CHF)",US:"United States ($)"}, underLabel:v=>"Under "+v,
     installTitle:"Install the app",
     installText:"Add SaleRadar to your home screen for one-tap access, just like a native app.",
@@ -153,7 +153,7 @@ const I18N = {
     giftWho:"لمن الهدية؟", giftBudget:"الميزانية؟", anyBudget:"أي ميزانية",
     giftEmpty:"لا هدايا مطابقة حالياً — جرّب ميزانية أكبر.",
     forYou:"مختار لك",
-    viewDeal:"عرض الصفقة", wasPrice:"قبل", via:"عبر", featured:"مميزة", originalTitle:"العنوان الأصلي",
+    viewDeal:"عرض الصفقة", viewDealAt:(store,country)=>"عرض الصفقة · "+store+" · "+country, wasPrice:"قبل", via:"عبر", featured:"مميزة", originalTitle:"العنوان الأصلي",
     filter:"فلتر", region:"المنطقة", minDiscount:"أقل نسبة خصم",
     sortBy:"الترتيب", showResults:"عرض النتائج",
     regions:{all:"كل المناطق",europe:"أوروبا",america:"أمريكا"},
@@ -173,7 +173,7 @@ const I18N = {
     meEyebrow:"الحساب", meTitle:"الملف الشخصي", yourName:"اسمك", yourEmail:"البريد الإلكتروني",
     profileNote:"لا حاجة لحساب: هذا يُحفظ على جهازك فقط ولا يُرسل لأي مكان.",
     saveProfile:"حفظ على هذا الجهاز", savedTick:"تم الحفظ ✓", language:"اللغة",
-    country:"بلد التوصيل", countryNote:"تُعرض الأسعار بعملة بلدك (تقريبية عند التحويل)، والسعر الأصلي الدقيق يبقى بجانبها.",
+    country:"بلد التوصيل", countryNote:"تُعرض الأسعار بعملة بلدك (تقريبية عند التحويل)، والسعر الأصلي الدقيق يبقى بجانبها. تُعرض عروض بلدك أولاً، وتليها عروض بقية أوروبا.",
     countries:{SE:"السويد (kr)",EU:"منطقة اليورو (€)",GB:"بريطانيا (£)",PL:"بولندا (zł)",DK:"الدنمارك (kr)",NO:"النرويج (kr)",CH:"سويسرا (CHF)",US:"أمريكا ($)"}, underLabel:v=>"أقل من "+v,
     installTitle:"ثبّت التطبيق",
     installText:"أضف SaleRadar إلى شاشتك الرئيسية للوصول بلمسة واحدة، مثل أي تطبيق.",
@@ -245,7 +245,7 @@ const I18N = {
     giftWho:"Vem är den till?", giftBudget:"Budget?", anyBudget:"Valfri budget",
     giftEmpty:"Inga matchande presenter just nu — prova en större budget.",
     forYou:"För dig",
-    viewDeal:"Visa fynd", wasPrice:"tidigare", via:"via", featured:"Utvalt", originalTitle:"Originaltitel",
+    viewDeal:"Visa fynd", viewDealAt:(store,country)=>"Visa fynd · "+store+" · "+country, wasPrice:"tidigare", via:"via", featured:"Utvalt", originalTitle:"Originaltitel",
     filter:"Filter", region:"Region", minDiscount:"Minsta rabatt",
     sortBy:"Sortera", showResults:"Visa resultat",
     regions:{all:"Alla regioner",europe:"Europa",america:"Amerika"},
@@ -265,7 +265,7 @@ const I18N = {
     meEyebrow:"KONTO", meTitle:"Profil", yourName:"Ditt namn", yourEmail:"E-post",
     profileNote:"Inget konto behövs: detta sparas bara på din enhet och skickas ingenstans.",
     saveProfile:"Spara på enheten", savedTick:"Sparat ✓", language:"Språk",
-    country:"Leveransland", countryNote:"Priser visas i ditt lands valuta (ungefärliga vid omräkning); det exakta originalpriset står bredvid.",
+    country:"Leveransland", countryNote:"Priser visas i ditt lands valuta (ungefärliga vid omräkning); det exakta originalpriset står bredvid. Fynd från ditt land visas först; fynd från resten av Europa följer efter.",
     countries:{SE:"Sverige (kr)",EU:"Euroområdet (€)",GB:"Storbritannien (£)",PL:"Polen (zł)",DK:"Danmark (kr)",NO:"Norge (kr)",CH:"Schweiz (CHF)",US:"USA ($)"}, underLabel:v=>"Under "+v,
     installTitle:"Installera appen",
     installText:"Lägg till SaleRadar på hemskärmen för åtkomst med ett tryck, precis som en riktig app.",
@@ -495,9 +495,38 @@ function isBottom(deal) {
   const text = (deal.title + " " + (deal.title_en || "")).toLowerCase();
   return BOTTOM_WORDS.some(w => text.includes(w));
 }
+const COUNTRY_NAMES_SV = {SE:"Sverige",DE:"Tyskland",GB:"Storbritannien",
+  FR:"Frankrike",ES:"Spanien",NL:"Nederländerna",PL:"Polen",AT:"Österrike",
+  IT:"Italien",BE:"Belgien",DK:"Danmark",NO:"Norge",CH:"Schweiz",
+  US:"USA",IE:"Irland",PT:"Portugal",FI:"Finland"};
+const COUNTRY_NAMES_AR = {SE:"السويد",DE:"ألمانيا",GB:"بريطانيا",
+  FR:"فرنسا",ES:"إسبانيا",NL:"هولندا",PL:"بولندا",AT:"النمسا",
+  IT:"إيطاليا",BE:"بلجيكا",DK:"الدنمارك",NO:"النرويج",CH:"سويسرا",
+  US:"أمريكا",IE:"أيرلندا",PT:"البرتغال",FI:"فنلندا"};
 function countryLabel(deal) {
-  return state.lang === "ar" ? (deal.country_ar || deal.country_en || deal.country)
-    : (deal.country_en || deal.country);
+  if (state.lang === "ar")
+    return deal.country_ar || COUNTRY_NAMES_AR[deal.country] || deal.country_en || deal.country;
+  if (state.lang === "sv")
+    return COUNTRY_NAMES_SV[deal.country] || deal.country_en || deal.country;
+  return deal.country_en || deal.country;
+}
+/* Flag emoji from the ISO country code, so every deal country works
+   without a lookup table (DE -> 🇩🇪, SE -> 🇸🇪 …). */
+function flagEmoji(code) {
+  if (!code || !/^[A-Za-z]{2}$/.test(code)) return "";
+  return code.toUpperCase().split("")
+    .map(c => String.fromCodePoint(0x1F1E6 + c.charCodeAt(0) - 65)).join("");
+}
+/* CTA names the brand/store and the deal's country (flag + name in
+   the visitor's language) so nobody is surprised by a foreign store
+   page after tapping. The source note above the button still says
+   the tap opens the original deal post first. */
+function ctaLabel(deal) {
+  const store = deal.brand || deal.source || "";
+  const country = [flagEmoji(deal.country), countryLabel(deal)]
+    .filter(Boolean).join(" ");
+  if (!store && !country) return t().viewDeal;
+  return t().viewDealAt(store || t().viewDeal, country);
 }
 /* Deal titles are translated at import time (title_en/title_ar/title_sv);
    fall back to the original source-language title when a translation
@@ -604,7 +633,7 @@ function featuredCard(deal) {
         ${originalPrice(deal) ? `<span class="deal-approx">${esc(originalPrice(deal))}</span>` : ""}
       </div>
       <div class="deal-meta">${metaLine(deal)}</div>
-      <a class="btn btn-dark deal-cta" href="${esc(dealLink(deal))}" target="_blank" rel="noopener nofollow">${esc(t().viewDeal)}</a>
+      <a class="btn btn-dark deal-cta" href="${esc(dealLink(deal))}" target="_blank" rel="noopener nofollow">${esc(ctaLabel(deal))}</a>
     </div>
   </article>`;
 }
@@ -638,7 +667,7 @@ function openDealDetail(url) {
       <div class="deal-meta">${esc(deal.source)} · ${esc(countryLabel(deal))}${deal.published_at ? " · " + esc(timeAgo(deal.published_at)) : ""}${isNew(deal) ? ` · <span class="meta-new">● ${esc(t().newBadge)}</span>` : ""}</div>
       ${deal.excerpt ? `<p class="detail-excerpt" dir="auto">${esc(deal.excerpt)}</p>` : ""}
       <p class="detail-note">${esc(t().sourceNote)}</p>
-      <a class="btn btn-dark deal-cta" href="${esc(dealLink(deal))}" target="_blank" rel="noopener nofollow">${esc(t().viewDeal)}</a>
+      <a class="btn btn-dark deal-cta" href="${esc(dealLink(deal))}" target="_blank" rel="noopener nofollow">${esc(ctaLabel(deal))}</a>
       <div class="detail-actions">
         <button type="button" class="mini-btn" data-save="${esc(deal.url)}" aria-pressed="${saved}">${saved ? "♥" : "♡"} ${esc(t().saveDeal)}</button>
         <button type="button" class="mini-btn" data-share="${esc(deal.url)}">${esc(t().share)}</button>
@@ -679,9 +708,27 @@ function isKnownBrand(deal) { return brandScore(deal) === 2; }
    finds. The bonus only reorders discounted deals among themselves;
    a deal with no verified discount never jumps ahead of one with. */
 const KNOWN_BRAND_BONUS = 30;
+/* Country-first: when the visitor has selected a delivery country,
+   deals from that country get a strong bonus in the default ranking
+   so they lead the page (their store page is in their language and
+   currency). It is a boost only — nothing is hidden or filtered,
+   the rest of Europe follows on the same page, and the comparator
+   still keeps every discounted deal above every non-discounted one.
+   "Eurozone" matches any euro-area deal country. No country
+   selected = ranking unchanged. */
+const COUNTRY_BONUS = 50;
+const EUROZONE_COUNTRIES = new Set(["DE","FR","ES","NL","AT","IT","BE",
+  "IE","PT","FI","GR","LU","SK","SI","EE","LV","LT","HR","CY","MT"]);
+function countryBoost(deal) {
+  if (!state.country || !deal.country) return 0;
+  if (state.country === "EU")
+    return EUROZONE_COUNTRIES.has(deal.country) ? COUNTRY_BONUS : 0;
+  return deal.country === state.country ? COUNTRY_BONUS : 0;
+}
 function dealRankScore(deal) {
   return (deal.discount_pct || 0) +
-    (isKnownBrand(deal) ? KNOWN_BRAND_BONUS : 0);
+    (isKnownBrand(deal) ? KNOWN_BRAND_BONUS : 0) +
+    countryBoost(deal);
 }
 function filteredDeals() {
   let list = state.deals.slice();
@@ -1425,6 +1472,7 @@ function renderCountrySelectors() {
 function applyCountry(code) {
   if (!COUNTRY_CURRENCY[code]) return;
   state.country = code; store.set("country", code);
+  state.page = 1;
   renderStatic(); renderMenu(); renderBrowse(); renderSaved();
   renderAlerts(); renderOutfit();
   if (state.detailUrl) openDealDetail(state.detailUrl);
