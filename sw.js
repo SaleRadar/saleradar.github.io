@@ -1,7 +1,7 @@
 /* SaleRadar service worker.
    App shell: cache-first. Deals data: network-first with cache fallback,
    so the installed app still shows the last deals when offline. */
-const CACHE = "saleradar-v6";
+const CACHE = "saleradar-v7";
 const SHELL = [
   "./", "./index.html", "./assets/style.css", "./assets/app.js",
   "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png",

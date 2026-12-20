@@ -1313,12 +1313,16 @@ function renderAlerts() {
   }).join("");
 }
 
+const COUNTRY_FLAGS = {SE:"\u{1F1F8}\u{1F1EA}",EU:"\u{1F1EA}\u{1F1FA}",GB:"\u{1F1EC}\u{1F1E7}",PL:"\u{1F1F5}\u{1F1F1}",DK:"\u{1F1E9}\u{1F1F0}",NO:"\u{1F1F3}\u{1F1F4}",CH:"\u{1F1E8}\u{1F1ED}",US:"\u{1F1FA}\u{1F1F8}"};
 function renderCountrySelectors() {
+  /* Tappable buttons, not a native <select>: on iOS, picking the
+     already-selected value fires no change event, so prices appeared
+     not to change. A tap always applies immediately. */
   const current = state.country || (state.lang === "sv" ? "SE" : "EU");
-  const opts = Object.keys(COUNTRY_CURRENCY).map(c =>
-    `<option value="${c}"${c===current?" selected":""}>${esc(t().countries[c])}</option>`).join("");
+  const btns = Object.keys(COUNTRY_CURRENCY).map(c =>
+    `<button type="button" class="country-btn${c===current?" active":""}" data-country="${c}" aria-pressed="${c===current}"><span class="flag">${COUNTRY_FLAGS[c]}</span><span>${esc(t().countries[c])}</span></button>`).join("");
   ["countrySelectMenu","countrySelectMe"].forEach(id => {
-    const el = $(id); if (el) { el.innerHTML = opts; el.value = current;
+    const el = $(id); if (el) { el.innerHTML = btns;
       el.setAttribute("aria-label", t().country); }
   });
 }
@@ -1637,7 +1641,10 @@ function bindEvents() {
     b.addEventListener("click", () => applyLanguage(b.dataset.langHeader)));
   ["countrySelectMenu","countrySelectMe"].forEach(id => {
     const el = $(id);
-    if (el) el.addEventListener("change", () => applyCountry(el.value));
+    if (el) el.addEventListener("click", e => {
+      const btn = e.target.closest("[data-country]");
+      if (btn) applyCountry(btn.dataset.country);
+    });
   });
   const deptChips = $("deptChips");
   if (deptChips) deptChips.addEventListener("click", e => {
