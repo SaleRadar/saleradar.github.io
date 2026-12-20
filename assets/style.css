@@ -695,3 +695,24 @@ html[dir="rtl"] .back-btn svg{transform:scaleX(-1)}
 .season-banner-more{flex:0 0 auto;color:var(--gold);font-weight:800;white-space:nowrap}
 .season-banner-close{flex:0 0 auto;width:30px;height:30px;border:none;border-radius:50%;
   background:transparent;color:#D8C9B4;font-size:1rem;line-height:1;padding:0}
+
+/* ===== Compact homepage top rows (Aso, 2026-12-20) =====
+   Dept chips + quick tabs + brand strip were covering half the
+   phone screen. Pills are ~30% slimmer in font/padding/gaps;
+   height stays 36px so tap targets remain comfortable. */
+.page{padding-top:10px}
+.search-wrap{margin:2px 0 8px}
+.search-wrap input{height:44px}
+.home-intro{font-size:.72rem;margin:0 2px 5px}
+.dept-chips,.quick-tabs{gap:6px;padding:1px 1px 4px}
+.dept-chips .chip,.quick-tabs .chip,.brand-chips .chip{
+  height:36px;padding:0 10px;font-size:.8rem}
+.brand-strip{gap:7px;margin:0 0 5px}
+.brand-strip-label{font-size:.62rem;letter-spacing:.06em}
+.brand-chips{gap:6px;padding:1px 1px 2px}
+.trust-line{font-size:.7rem;line-height:1.35;margin:0 4px 7px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.season-banner{padding:7px 10px;margin:0 0 9px;font-size:.78rem;
+  line-height:1.35;border-radius:12px;gap:6px}
+.season-banner-link{gap:6px}
+.season-banner-close{width:28px;height:28px}
