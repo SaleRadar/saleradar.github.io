@@ -1087,6 +1087,19 @@ DISCOUNT_PATTERNS = [
 ]
 
 
+MATERIAL_WORDS = (
+    "bawełna", "bawełny", "elastan", "cotton", "baumwolle", "coton",
+    "algodón", "katoen", "bomull", "elastane", "elasthan", "élasthanne",
+    "polyester", "polyamide", "nylon", "viscose", "viskose", "viscosa",
+    "wool", "wolle", "laine", "lana", "wol", "ull", "wełna", "wełny",
+    "merino", "silk", "seide", "soie", "seda", "zijde", "silke", "jedwab",
+    "linen", "leinen", "lin", "lino", "linnen", "len", "cashmere",
+    "kaschmir", "cachemire", "cuir", "leather", "leder", "skóra",
+    "materiał", "material", "composition", "skład", "zusammensetzung",
+    "oberstoff", "shell", "lining", "futter",
+)
+
+
 def extract_discount(title, excerpt, price, old_price):
     """Discount % only when clearly stated, or computable from two
     clearly stated prices. Never invented."""
@@ -1098,8 +1111,17 @@ def extract_discount(title, excerpt, price, old_price):
         if not text:
             continue
         for pattern in DISCOUNT_PATTERNS:
-            match = pattern.search(text)
-            if match:
+            for match in pattern.finditer(text):
+                # Fabric composition is not a discount, e.g. the Polish
+                # "- 95% bawełna - 5% elastan" (95% cotton, 5% elastane)
+                # was shown live as -95% on 2026-12-20.
+                after = text[match.end():match.end() + 24].lower().lstrip()
+                before = text[max(0, match.start() - 40):match.start()].lower()
+                if (any(after.startswith(word) for word in MATERIAL_WORDS)
+                        or any(word in before for word in (
+                            "materiał", "material", "composition", "skład",
+                            "zusammensetzung", "oberstoff"))):
+                    continue
                 pct = int(match.group(1))
                 if 1 <= pct <= 95:
                     return pct
