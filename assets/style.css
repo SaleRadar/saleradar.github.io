@@ -566,3 +566,40 @@ html[dir="rtl"] .back-btn svg{transform:scaleX(-1)}
 .partner-home .partner-row:hover{border-color:var(--gold);background:var(--card)}
 .footer-telegram{display:inline-block;margin-top:6px;font-weight:700;color:var(--gold);
   text-decoration:underline}
+
+/* ===== PWA install pill + instructions sheet ===== */
+.install-pill{position:fixed;inset-inline:12px;bottom:calc(84px + env(safe-area-inset-bottom));
+  z-index:45;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;
+  background:var(--dark);color:#FFF8EC;border:1px solid rgba(201,151,47,.55);
+  border-radius:18px;padding:10px 12px;box-shadow:0 12px 32px rgba(26,15,8,.28);
+  animation:install-rise .45s ease both}
+.install-pill-icon{width:40px;height:40px;border-radius:10px;flex:0 0 auto}
+.install-pill-text{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.install-pill-text strong{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.install-pill-text span{font-size:.8rem;color:#D8C9B4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.install-pill-btn{flex:0 0 auto;border:none;border-radius:999px;padding:9px 16px;
+  background:var(--gold);color:#1A0F08;font-weight:800;font-size:.9rem}
+.install-pill-close{flex:0 0 auto;width:32px;height:32px;border:none;border-radius:50%;
+  background:transparent;color:#D8C9B4;font-size:.95rem;line-height:1}
+@keyframes install-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(min-width:860px){.install-pill{inset-inline:24px auto;width:440px;margin:0;
+  bottom:calc(24px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){.install-pill{animation:none}}
+.install-backdrop{position:fixed;inset:0;z-index:70;background:rgba(26,15,8,.5);
+  display:flex;align-items:flex-end;justify-content:center}
+.install-sheet{position:relative;background:var(--bg);width:100%;max-width:480px;
+  border-radius:22px 22px 0 0;padding:26px 22px calc(22px + env(safe-area-inset-bottom));
+  text-align:center;animation:install-rise .35s ease both}
+@media(min-width:700px){.install-backdrop{align-items:center;padding:20px}
+  .install-sheet{border-radius:22px}}
+.install-sheet-close{position:absolute;top:10px;inset-inline-end:10px;margin-inline-start:0}
+.install-sheet-icon{width:56px;height:56px;border-radius:14px}
+.install-sheet h3{font-family:var(--serif);font-size:1.45rem;margin:12px 0 6px}
+.install-sheet p{margin:0 0 6px}
+.install-steps{list-style:none;counter-reset:install-step;margin:16px 0 4px;padding:0;
+  text-align:start;display:grid;gap:12px}
+.install-steps li{counter-increment:install-step;display:flex;align-items:center;gap:12px;
+  font-weight:600;font-size:.98rem}
+.install-steps li::before{content:counter(install-step);flex:0 0 auto;width:30px;height:30px;
+  border-radius:50%;background:var(--beige);color:var(--gold);font-weight:800;
+  display:flex;align-items:center;justify-content:center}

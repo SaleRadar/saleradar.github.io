@@ -284,6 +284,27 @@
   </div>
 </div>
 
+<div class="install-pill" id="installPill" hidden>
+  <img class="install-pill-icon" src="icons/icon-192.png" alt="" width="40" height="40">
+  <div class="install-pill-text">
+    <strong data-i18n="installPillTitle">Get the SaleRadar app</strong>
+    <span data-i18n="installPillText">Deals one tap from your home screen</span>
+  </div>
+  <button class="install-pill-btn" id="installPillBtn" type="button" data-i18n="installPillBtn">Install</button>
+  <button class="install-pill-close" id="installPillClose" type="button" aria-label="Dismiss install suggestion">✕</button>
+</div>
+
+<div class="install-backdrop" id="installBackdrop" hidden>
+  <div class="install-sheet" role="dialog" aria-modal="true" aria-labelledby="installSheetTitle">
+    <button class="icon-btn small-btn install-sheet-close" id="installSheetClose" type="button" aria-label="Close">✕</button>
+    <img class="install-sheet-icon" src="icons/icon-192.png" alt="" width="56" height="56">
+    <h3 id="installSheetTitle" data-i18n="installTitle">Install the app</h3>
+    <p class="muted" data-i18n="installText">Add SaleRadar to your home screen for one-tap access, just like a native app.</p>
+    <ol class="install-steps" id="installSteps"></ol>
+    <button class="btn btn-dark btn-block" id="installSheetDone" type="button" data-i18n="installGotIt">Got it</button>
+  </div>
+</div>
+
 <nav class="bottom-nav" id="bottomNav" aria-label="Primary"></nav>
 
 <script src="assets/app.js"></script>

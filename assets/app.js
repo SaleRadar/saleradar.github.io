@@ -73,6 +73,16 @@ const I18N = {
     installBtn:"Install SaleRadar",
     installIos:"On iPhone: open this site in Safari, tap Share, then “Add to Home Screen”. On Android: tap the browser menu, then “Install app”.",
     installDone:"SaleRadar is installed on this device ✓",
+    installPillTitle:"Get the SaleRadar app",
+    installPillText:"Deals one tap from your home screen",
+    installPillBtn:"Install", installDismiss:"Dismiss install suggestion",
+    installIosStep1:"Tap the Share button in Safari",
+    installIosStep2:"Choose \u201cAdd to Home Screen\u201d",
+    installIosStep3:"Tap \u201cAdd\u201d — SaleRadar appears like an app",
+    installGenericStep1:"Tap the browser menu (⋮)",
+    installGenericStep2:"Choose \u201cInstall app\u201d or \u201cAdd to Home Screen\u201d",
+    installGenericStep3:"Confirm — SaleRadar appears like an app",
+    installGotIt:"Got it",
     aboutApp:"About the app", contactUs:"Contact us",
     footerText:"Curated deals from trusted EU and global retailers — fashion, beauty, sports and travel shopping.",
     discoverTitle:"Discover", partnerStores:"Partner stores",
@@ -153,6 +163,16 @@ const I18N = {
     installBtn:"تثبيت SaleRadar",
     installIos:"على آيفون: افتح الموقع في Safari، اضغط مشاركة، ثم «إضافة إلى الشاشة الرئيسية». على أندرويد: اضغط قائمة المتصفح ثم «تثبيت التطبيق».",
     installDone:"SaleRadar مثبّت على هذا الجهاز ✓",
+    installPillTitle:"ثبّت تطبيق SaleRadar",
+    installPillText:"العروض بلمسة واحدة من شاشتك الرئيسية",
+    installPillBtn:"تثبيت", installDismiss:"إخفاء اقتراح التثبيت",
+    installIosStep1:"اضغط زر المشاركة في Safari",
+    installIosStep2:"اختر «إضافة إلى الشاشة الرئيسية»",
+    installIosStep3:"اضغط «إضافة» — وسيظهر SaleRadar مثل أي تطبيق",
+    installGenericStep1:"اضغط قائمة المتصفح (⋮)",
+    installGenericStep2:"اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»",
+    installGenericStep3:"أكّد — وسيظهر SaleRadar مثل أي تطبيق",
+    installGotIt:"فهمت",
     aboutApp:"عن التطبيق", contactUs:"تواصل معانا",
     footerText:"صفقات مختارة من متاجر موثوقة في أوروبا والعالم — أزياء وجمال ورياضة ومستلزمات سفر.",
     discoverTitle:"اكتشف", partnerStores:"متاجر شريكة",
@@ -233,6 +253,16 @@ const I18N = {
     installBtn:"Installera SaleRadar",
     installIos:"På iPhone: öppna sajten i Safari, tryck på Dela och sedan ”Lägg till på hemskärmen”. På Android: tryck på webbläsarmenyn och sedan ”Installera appen”.",
     installDone:"SaleRadar är installerad på den här enheten ✓",
+    installPillTitle:"Hämta SaleRadar-appen",
+    installPillText:"Fynd med ett tryck från hemskärmen",
+    installPillBtn:"Installera", installDismiss:"Dölj installationsförslaget",
+    installIosStep1:"Tryck på Dela-knappen i Safari",
+    installIosStep2:"Välj ”Lägg till på hemskärmen”",
+    installIosStep3:"Tryck på ”Lägg till” — SaleRadar visas som en app",
+    installGenericStep1:"Tryck på webbläsarmenyn (⋮)",
+    installGenericStep2:"Välj ”Installera appen” eller ”Lägg till på hemskärmen”",
+    installGenericStep3:"Bekräfta — SaleRadar visas som en app",
+    installGotIt:"Förstått",
     aboutApp:"Om appen", contactUs:"Kontakta oss",
     footerText:"Utvalda fynd från betrodda återförsäljare i EU och världen — mode, skönhet, sport och reseshopping.",
     discoverTitle:"Upptäck", partnerStores:"Partnerbutiker",
@@ -1050,6 +1080,7 @@ function renderStatic() {
   $("sideMenu").setAttribute("aria-label", t().menu);
   $("drawerClose").setAttribute("aria-label", t().close);
   $("detailClose").setAttribute("aria-label", t().close);
+  updateInstallUI();
 }
 
 function renderNav() {
@@ -1593,26 +1624,111 @@ function bindEvents() {
 
 /* ---------- PWA install ---------- */
 let deferredInstall = null;
+let installDelayDone = false;
+const INSTALL_DISMISS_DAYS = 30;
+function isStandaloneApp() {
+  return window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+}
+function isIosDevice() {
+  return /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+function isAndroidDevice() { return /android/i.test(navigator.userAgent); }
+function installDismissedRecently() {
+  const at = Number(store.get("installDismissedAt", 0)) || 0;
+  return at > 0 && (Date.now() - at) < INSTALL_DISMISS_DAYS * 86400000;
+}
+function installEligible() {
+  if (isStandaloneApp() || store.get("installDone", false)) return false;
+  if (installDismissedRecently()) return false;
+  /* Show only where installing is actually possible: a captured
+     Chrome prompt, iOS (manual steps), or Android (menu steps). */
+  return Boolean(deferredInstall) || isIosDevice() || isAndroidDevice();
+}
+function updateInstallUI() {
+  const pill = $("installPill");
+  if (pill) pill.hidden = !(installDelayDone && installEligible());
+  const close = $("installPillClose");
+  if (close) close.setAttribute("aria-label", t().installDismiss);
+  const sheetClose = $("installSheetClose");
+  if (sheetClose) sheetClose.setAttribute("aria-label", t().close);
+  const steps = $("installSteps");
+  if (steps) {
+    const keys = isIosDevice()
+      ? ["installIosStep1", "installIosStep2", "installIosStep3"]
+      : ["installGenericStep1", "installGenericStep2", "installGenericStep3"];
+    steps.innerHTML = keys.map(k => `<li>${esc(t()[k])}</li>`).join("");
+  }
+  const meBtn = $("installBtn");
+  if (meBtn) meBtn.hidden = !deferredInstall || isStandaloneApp();
+  if (isStandaloneApp() || store.get("installDone", false)) {
+    if ($("installDone")) $("installDone").hidden = false;
+    if ($("installIos")) $("installIos").hidden = true;
+  }
+}
+function dismissInstallPill() {
+  store.set("installDismissedAt", Date.now());
+  updateInstallUI();
+}
+function openInstallSheet() {
+  const bd = $("installBackdrop");
+  if (!bd) return;
+  updateInstallUI();
+  bd.hidden = false;
+  const done = $("installSheetDone");
+  if (done) done.focus();
+}
+function closeInstallSheet() {
+  const bd = $("installBackdrop");
+  if (bd) bd.hidden = true;
+}
+async function promptInstall() {
+  if (!deferredInstall) { openInstallSheet(); return; }
+  const evt = deferredInstall;
+  deferredInstall = null;
+  evt.prompt();
+  const choice = await evt.userChoice.catch(() => null);
+  if (choice && choice.outcome === "accepted") {
+    store.set("installDone", true);
+  } else {
+    /* Declined the system prompt: don't nag again for a while. */
+    store.set("installDismissedAt", Date.now());
+  }
+  updateInstallUI();
+}
 window.addEventListener("beforeinstallprompt", e => {
   e.preventDefault(); deferredInstall = e;
-  const btn = $("installBtn"); if (btn) btn.hidden = false;
+  updateInstallUI();
 });
 window.addEventListener("appinstalled", () => {
   deferredInstall = null;
-  if ($("installBtn")) $("installBtn").hidden = true;
-  if ($("installDone")) $("installDone").hidden = false;
+  store.set("installDone", true);
+  closeInstallSheet();
+  updateInstallUI();
 });
 function bindInstall() {
-  if (window.matchMedia("(display-mode: standalone)").matches ||
-      window.navigator.standalone) {
-    $("installDone").hidden = false; $("installIos").hidden = true;
-  }
-  $("installBtn").addEventListener("click", async () => {
-    if (!deferredInstall) return;
-    deferredInstall.prompt();
-    await deferredInstall.userChoice.catch(() => null);
-    deferredInstall = null; $("installBtn").hidden = true;
+  const pillBtn = $("installPillBtn");
+  if (pillBtn) pillBtn.addEventListener("click", promptInstall);
+  const pillClose = $("installPillClose");
+  if (pillClose) pillClose.addEventListener("click", dismissInstallPill);
+  const sheetClose = $("installSheetClose");
+  if (sheetClose) sheetClose.addEventListener("click", closeInstallSheet);
+  const sheetDone = $("installSheetDone");
+  if (sheetDone) sheetDone.addEventListener("click", closeInstallSheet);
+  const backdrop = $("installBackdrop");
+  if (backdrop) backdrop.addEventListener("click", e => {
+    if (e.target === backdrop) closeInstallSheet();
   });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeInstallSheet();
+  });
+  const meBtn = $("installBtn");
+  if (meBtn) meBtn.addEventListener("click", promptInstall);
+  /* Let the deals paint first; the pill slides in a moment later
+     instead of pushing anything down (it floats above the nav). */
+  setTimeout(() => { installDelayDone = true; updateInstallUI(); }, 2500);
+  updateInstallUI();
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }
