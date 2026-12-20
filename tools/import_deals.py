@@ -47,6 +47,14 @@ MAX_PER_DEPARTMENT = 55
 MAX_PER_SUBCATEGORY = 26
 MAX_PER_SOURCE_FINAL = 80
 EXCERPT_MAX = 200
+# Deals older than this are treated as expired and never selected:
+# community posts that old are usually sold out or back to full
+# price, and showing them wastes the visitor's click. Fashion/
+# beauty sales commonly run 1-2 weeks, so 14 days keeps real
+# sales while dropping stale threads (some category feeds surface
+# posts months old). The frontend applies the same rule against
+# the catalogue's generated_at as a safety net.
+MAX_AGE_DAYS = int(os.environ.get("SALERADAR_MAX_AGE_DAYS", "14"))
 USER_AGENT = (
     "Mozilla/5.0 (compatible; SaleRadar/1.0; "
     "+https://github.com/) RSS importer"
@@ -1038,6 +1046,12 @@ REFERENCE_PRICE_HINTS = (
     "van ", "normaal ", "tidigare", "ord. pris", "ordinarie pris",
     "cena regularna", "poprzednia cena", "regularpreis", "listenpreis",
     "herstellerpreis", "empfohlener preis",
+    "down from", "reduced from", "reg. price", "reg ", "regularly",
+    "original price", "before discount", "adviesprijs",
+    "aanbevolen prijs", "prix public", "precio de venta recomendado",
+    "cena katalogowa", "sugerowana cena", "cena przed", "ehemals",
+    "vorheriger preis", "ord pris", "tidigare pris", "førpris",
+    "veiledende pris", "instead of", "rrp", "list price",
 )
 
 
@@ -1082,7 +1096,9 @@ DISCOUNT_PATTERNS = [
     re.compile(r"(\d{1,2})\s?%\s?(?:code|gutschein|coupon|código|code promo|"
                r"with code|mit code|con código|avec le code|met code|"
                r"z kodem|med kod)", re.IGNORECASE),
-    re.compile(r"(?:rabatt|korting|descuento|remise|rabat|discount|rea)"
+    # \b matters: without it "Treadmill w/ 2% incline" matched the
+    # "rea" inside Treadmill and showed a fake -2% badge (2026-12-20).
+    re.compile(r"\b(?:rabatt|korting|descuento|remise|rabat|discount|rea)\b"
                r"[^0-9%]{0,24}?(\d{1,2})\s?%", re.IGNORECASE),
 ]
 
@@ -1128,13 +1144,22 @@ def extract_discount(title, excerpt, price, old_price):
     return None
 
 
+# Hints that must NOT yield a before-price: "spend £50, get £10
+# bonus" made £50 the "old price" of a £10 bonus deal and showed
+# a fake -80% as Deal of the day (found 2026-12-20). They stay
+# in REFERENCE_PRICE_HINTS only so extract_price skips them.
+_NOT_OLD_PRICE_HINTS = {"save ", "spend ", "get ", "extra ", "off when"}
+OLD_PRICE_HINTS = tuple(
+    h for h in REFERENCE_PRICE_HINTS if h not in _NOT_OLD_PRICE_HINTS)
+
+
 def extract_old_price(title, excerpt):
     """Reference price after hints like 'statt 99,99 €' / 'was £80'."""
     for text in (title, excerpt):
         if not text:
             continue
         lower = text.lower()
-        for hint in REFERENCE_PRICE_HINTS:
+        for hint in OLD_PRICE_HINTS:
             pos = lower.find(hint)
             if pos == -1:
                 continue
@@ -1147,6 +1172,72 @@ def extract_old_price(title, excerpt):
                     if amount is not None:
                         return amount
     return None
+
+# Contexts where a larger amount is a spending/shipping threshold,
+# not a before-price ("free shipping on $50+", "spend £30 ...").
+_THRESHOLD_CONTEXT = (
+    "free shipping", "shipping on", "spend", "orders over",
+    "order over", "minimum", "mindest", "versandkostenfrei",
+    "gratis verzending", "darmowa dostawa", "livraison gratuite",
+    "envío gratis", "envio gratis", "kostenloser versand",
+    "fri frakt", "free delivery on", "delivery on orders",
+)
+_CURRENCY_SYMBOLS = {"EUR": ("€", "eur"), "GBP": ("£", "gbp"),
+                     "PLN": ("zł", "pln"), "USD": ("$", "usd")}
+
+
+def extract_old_price_explicit(texts, price, discount_pct, currency):
+    """Before-price stated explicitly in the text, verified by
+    arithmetic: an amount in the deal's own currency, larger than
+    the price, whose implied discount matches the discount % the
+    source itself states (within 1 point, for rounding). This
+    catches "£44, down from £110" / "on sale for $36.97 - extra
+    25%" (price $27.73) without ever deriving an old price from
+    the percentage alone, which would invent one for "up to X%
+    off" sale-wide posts. Returns None when nothing verifies."""
+    if not price or not discount_pct or discount_pct < 3:
+        return None
+    symbols = _CURRENCY_SYMBOLS.get(currency, ())
+    for text in texts:
+        if not text:
+            continue
+        for idx, pattern in enumerate(PRICE_PATTERNS):
+            for match in pattern.finditer(text):
+                symbol, amount_raw = (
+                    (match.group(1), match.group(2))
+                    if idx in (0, 2)
+                    else (match.group(2), match.group(1))
+                )
+                if symbol.lower() not in symbols:
+                    continue
+                amount = parse_amount(amount_raw)
+                if amount is None or amount <= price * 1.03:
+                    continue
+                if text[match.end():match.end() + 1] == "+":
+                    continue  # "$35+" style threshold
+                context = text[max(0, match.start() - 40):match.start()].lower()
+                if any(word in context for word in _THRESHOLD_CONTEXT):
+                    continue
+                implied = round((1 - price / amount) * 100)
+                if abs(implied - discount_pct) <= 1 and implied <= 92:
+                    return amount
+    return None
+
+
+def sane_old_price(price, old_price):
+    """A before-price must be a plausible discount: 3-92% off."""
+    if not price or not old_price or old_price <= price:
+        return None
+    implied = round((1 - price / old_price) * 100)
+    return old_price if 3 <= implied <= 92 else None
+
+
+# Titles the source itself marks as over (checked on title only,
+# so "not expired" mentions in a description never hide a deal).
+EXPIRED_TITLE = re.compile(
+    r"\b(expired|abgelaufen|expiré|caducado|verlopen|wygasł\w*|"
+    r"utgången|deal ended|offer ended)\b", re.IGNORECASE)
+
 
 def strip_html(text):
     if not text:
@@ -1358,9 +1449,16 @@ def parse_feed(xml_bytes, source):
                     break
         if not title or not link.startswith("http"):
             continue
+        if EXPIRED_TITLE.search(title):
+            continue  # source itself marks the deal as over
         description_raw = child_text(item, {"description", "summary"})
         encoded_raw = child_text(item, {"encoded"})
         excerpt = make_excerpt(description_raw or encoded_raw)
+        # Full description text (capped) for before-price search:
+        # the stored excerpt is only 200 chars and often cuts off
+        # the "down from £110" part. Only the excerpt is stored.
+        full_text = strip_html(
+            (description_raw or "") + " " + (encoded_raw or ""))[:4000]
         published = parse_date(
             child_text(item, {"pubdate", "published", "updated", "date"})
         )
@@ -1374,9 +1472,21 @@ def parse_feed(xml_bytes, source):
         price, currency = extract_price(title, excerpt, source["currency"])
         if price is None:
             continue  # quality filter: no stated price, no card
-        old_price = extract_old_price(title, excerpt)
-        if old_price is not None and price is not None and old_price <= price:
-            old_price = None
+        # Before-price, honestly sourced only: (1) a reference
+        # price after a hint like "statt"/"down from" in the
+        # title, excerpt or full description; (2) an explicit
+        # larger amount whose implied discount matches the %
+        # the source states. Never derived from the % alone.
+        old_price = sane_old_price(
+            price, extract_old_price(title, excerpt)
+            or extract_old_price("", full_text))
+        discount_pct = extract_discount(title, excerpt, price, old_price)
+        if old_price is None and discount_pct:
+            old_price = extract_old_price_explicit(
+                (title, excerpt, full_text), price, discount_pct, currency)
+            if old_price is not None:
+                discount_pct = extract_discount(
+                    title, excerpt, price, old_price)
         deals.append(
             {
                 "id": re.sub(r"[^A-Za-z0-9]+", "-", link).strip("-")[-80:],
@@ -1387,7 +1497,7 @@ def parse_feed(xml_bytes, source):
                 "image_original": raw_image,
                 "price": price,
                 "old_price": old_price,
-                "discount_pct": extract_discount(title, excerpt, price, old_price),
+                "discount_pct": discount_pct,
                 "currency": currency,
                 "country": source["country"],
                 "country_ar": source["country_ar"],
@@ -1628,6 +1738,23 @@ def main(argv=None):
         )
         print(f"{source['name']:<14} {kept:>3} deals   {status}")
 
+    # Expired/old deals never reach selection: anything published
+    # more than MAX_AGE_DAYS ago is dropped, so fresher deals from
+    # the pool take its place and departments refill instead of
+    # emptying. Deals with no date are kept (age unknown, not old).
+    cutoff = datetime.now(timezone.utc).timestamp() - MAX_AGE_DAYS * 86400
+    fresh = []
+    dropped_old = 0
+    for deal in all_deals:
+        published = parse_date(deal.get("published_at") or "")
+        if published and published.timestamp() < cutoff:
+            dropped_old += 1
+        else:
+            fresh.append(deal)
+    print(f"Freshness: dropped {dropped_old} deals older than "
+          f"{MAX_AGE_DAYS} days; {len(fresh)} remain in the pool.")
+    all_deals = fresh
+
     # Quality first within each department/subcategory queue:
     # verified discount, then known brand (generic marketplaces
     # like Amazon/eBay and no-brand deals deprioritised, never
@@ -1641,7 +1768,8 @@ def main(argv=None):
         brand_score = 2 if brand and brand not in generic_brands else \
             (1 if brand else 0)
         return (1 if d.get("discount_pct") else 0,
-                d.get("discount_pct") or 0, brand_score,
+                d.get("discount_pct") or 0,
+                1 if d.get("old_price") else 0, brand_score,
                 d.get("heat") or 0, d["published_at"] or "")
     all_deals.sort(key=deal_quality, reverse=True)
     from collections import deque
@@ -1714,6 +1842,11 @@ def main(argv=None):
     department_counts = dict(Counter(d["department"] for d in all_deals))
     subcategory_counts = dict(Counter(
         f"{d['department']}/{d['subcategory']}" for d in all_deals))
+    print("With clear before-price:",
+          sum(1 for d in all_deals if d.get("old_price")),
+          "of", len(all_deals),
+          "| with discount %:",
+          sum(1 for d in all_deals if d.get("discount_pct")))
     print("Departments:", department_counts)
     print("Subcategories:", subcategory_counts)
     brand_counts = dict(Counter(d["brand"] for d in all_deals if d.get("brand")))

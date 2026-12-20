@@ -48,7 +48,7 @@ const I18N = {
     giftWho:"Who is it for?", giftBudget:"Budget?", anyBudget:"Any budget",
     giftEmpty:"No matching gifts right now — try a bigger budget.",
     forYou:"For you",
-    viewDeal:"View deal", via:"via", featured:"Featured", originalTitle:"Original",
+    viewDeal:"View deal", wasPrice:"was", via:"via", featured:"Featured", originalTitle:"Original",
     filter:"Filter", region:"Region", minDiscount:"Minimum discount",
     sortBy:"Sort by", showResults:"Show results",
     regions:{all:"All regions",europe:"Europe",america:"America"},
@@ -140,7 +140,7 @@ const I18N = {
     giftWho:"لمن الهدية؟", giftBudget:"الميزانية؟", anyBudget:"أي ميزانية",
     giftEmpty:"لا هدايا مطابقة حالياً — جرّب ميزانية أكبر.",
     forYou:"مختار لك",
-    viewDeal:"عرض الصفقة", via:"عبر", featured:"مميزة", originalTitle:"العنوان الأصلي",
+    viewDeal:"عرض الصفقة", wasPrice:"قبل", via:"عبر", featured:"مميزة", originalTitle:"العنوان الأصلي",
     filter:"فلتر", region:"المنطقة", minDiscount:"أقل نسبة خصم",
     sortBy:"الترتيب", showResults:"عرض النتائج",
     regions:{all:"كل المناطق",europe:"أوروبا",america:"أمريكا"},
@@ -232,7 +232,7 @@ const I18N = {
     giftWho:"Vem är den till?", giftBudget:"Budget?", anyBudget:"Valfri budget",
     giftEmpty:"Inga matchande presenter just nu — prova en större budget.",
     forYou:"För dig",
-    viewDeal:"Visa fynd", via:"via", featured:"Utvalt", originalTitle:"Originaltitel",
+    viewDeal:"Visa fynd", wasPrice:"tidigare", via:"via", featured:"Utvalt", originalTitle:"Originaltitel",
     filter:"Filter", region:"Region", minDiscount:"Minsta rabatt",
     sortBy:"Sortera", showResults:"Visa resultat",
     regions:{all:"Alla regioner",europe:"Europa",america:"Amerika"},
@@ -429,6 +429,14 @@ function fmtOld(deal) {
     return fmtConverted(deal.old_price / FX_PER_EUR[deal.currency]);
   return fmtAmount(deal.old_price, deal.currency);
 }
+/* Before-price, only when the source states one (old_price):
+   grey "was" label + strikethrough amount, next to the red new
+   price. Never derived from the discount % alone. */
+function oldPriceHtml(deal) {
+  const old = fmtOld(deal);
+  if (!old) return "";
+  return `<span class="deal-old-wrap">${esc(t().wasPrice)} <s class="deal-old">${esc(old)}</s></span>`;
+}
 /* Exact original-currency price, shown smaller beside converted price. */
 function originalPrice(deal) {
   return isConverted(deal) ? "(" + fmtAmount(deal.price, deal.currency) + ")" : "";
@@ -526,7 +534,7 @@ function imgAttrs(deal, eager) {
   return `src="${esc(src)}"${srcset} alt="" loading="${eager ? "eager" : "lazy"}" decoding="async" referrerpolicy="no-referrer"${fb}`;
 }
 function dealCard(deal, compact) {
-  const price = fmtPrice(deal), old = fmtOld(deal);
+  const price = fmtPrice(deal);
   return `<article class="deal-card${compact ? " compact" : ""}${deal.featured ? " featured" : ""}">
     <div class="deal-media" data-open-deal="${esc(deal.url)}" role="button" tabindex="0"
       aria-label="${esc(dealTitle(deal))}">
@@ -539,7 +547,7 @@ function dealCard(deal, compact) {
         dir="${state.lang === "ar" ? "rtl" : "ltr"}">${esc(dealTitle(deal))}</h3>
       <div class="deal-price-row">
         ${price ? `<span class="deal-price${deal.discount_pct ? " discounted" : ""}">${esc(price)}</span>` : ""}
-        ${old ? `<span class="deal-old">${esc(old)}</span>` : ""}
+        ${oldPriceHtml(deal)}
         ${originalPrice(deal) ? `<span class="deal-approx">${esc(originalPrice(deal))}</span>` : ""}
       </div>
       <div class="deal-meta">${metaLine(deal)}</div>
@@ -556,11 +564,12 @@ function featuredDeal() {
   if (!pool.length) return null;
   return pool.slice().sort((a, b) =>
     (b.discount_pct || 0) - (a.discount_pct || 0) ||
+    (b.old_price ? 1 : 0) - (a.old_price ? 1 : 0) ||
     brandScore(b) - brandScore(a) ||
     (b.published_at || "").localeCompare(a.published_at || ""))[0];
 }
 function featuredCard(deal) {
-  const price = fmtPrice(deal), old = fmtOld(deal);
+  const price = fmtPrice(deal);
   return `<article class="featured-card${deal.featured ? " featured" : ""}">
     <div class="featured-media" data-open-deal="${esc(deal.url)}" role="button" tabindex="0"
       aria-label="${esc(dealTitle(deal))}">
@@ -574,7 +583,7 @@ function featuredCard(deal) {
         dir="${state.lang === "ar" ? "rtl" : "ltr"}">${esc(dealTitle(deal))}</h3>
       <div class="deal-price-row">
         ${price ? `<span class="deal-price${deal.discount_pct ? " discounted" : ""}">${esc(price)}</span>` : ""}
-        ${old ? `<span class="deal-old">${esc(old)}</span>` : ""}
+        ${oldPriceHtml(deal)}
         ${originalPrice(deal) ? `<span class="deal-approx">${esc(originalPrice(deal))}</span>` : ""}
       </div>
       <div class="deal-meta">${metaLine(deal)}</div>
@@ -589,7 +598,7 @@ function openDealDetail(url) {
   const deal = state.deals.find(d => d.url === url);
   if (!deal) return;
   state.detailUrl = url;
-  const price = fmtPrice(deal), old = fmtOld(deal);
+  const price = fmtPrice(deal);
   const label = taxonomyLabel(deal);
   const saved = state.saved.has(deal.url);
   $("detailContent").innerHTML = `
@@ -604,7 +613,7 @@ function openDealDetail(url) {
         ? `<p class="detail-original" dir="auto"><span>${esc(t().originalTitle)}:</span> ${esc(deal.title)}</p>` : ""}
       <div class="deal-price-row">
         ${price ? `<span class="deal-price${deal.discount_pct ? " discounted" : ""}">${esc(price)}</span>` : ""}
-        ${old ? `<span class="deal-old">${esc(old)}</span>` : ""}
+        ${oldPriceHtml(deal)}
         ${deal.discount_pct ? `<span class="detail-off">-${deal.discount_pct}%</span>` : ""}
         ${originalPrice(deal) ? `<span class="deal-approx">${esc(originalPrice(deal))}</span>` : ""}
       </div>
@@ -673,6 +682,7 @@ function filteredDeals() {
     discount: (a, b) =>
       ((b.discount_pct ? 1 : 0) - (a.discount_pct ? 1 : 0)) ||
       (b.discount_pct || 0) - (a.discount_pct || 0) ||
+      (b.old_price ? 1 : 0) - (a.old_price ? 1 : 0) ||
       brandScore(b) - brandScore(a) ||
       (b.heat || 0) - (a.heat || 0) ||
       (b.published_at || "").localeCompare(a.published_at || ""),
@@ -1789,6 +1799,35 @@ function bindInstall() {
 }
 
 /* ---------- data ---------- */
+/* Hide old/expired deals: published more than 14 days before the
+   catalogue was generated (the importer drops them too; this is
+   the safety net for catalogues generated before that rule, and
+   using generated_at means a stalled import never empties the
+   site). Guards: if hiding would leave under 48 deals, or empty
+   a department that had deals, the newest deals are kept — the
+   grid and departments never blank out because of this rule. */
+const MAX_DEAL_AGE_MS = 14 * 24 * 3600 * 1000;
+function hideExpiredDeals(deals) {
+  const ref = state.generatedAt
+    ? new Date(state.generatedAt).getTime() : Date.now();
+  if (!ref || isNaN(ref)) return deals;
+  const fresh = deals.filter(d => {
+    if (!d.published_at) return true;
+    const t = new Date(d.published_at).getTime();
+    return isNaN(t) || ref - t <= MAX_DEAL_AGE_MS;
+  });
+  if (fresh.length < 48) return deals;
+  const kept = new Set(fresh);
+  for (const dept of DEPARTMENTS) {
+    if (deals.some(d => d.department === dept) &&
+        !fresh.some(d => d.department === dept)) {
+      deals.filter(d => d.department === dept)
+        .sort((a, b) => (b.published_at || "").localeCompare(a.published_at || ""))
+        .slice(0, 6).forEach(d => kept.add(d));
+    }
+  }
+  return deals.filter(d => kept.has(d));
+}
 async function loadData() {
   let payload = null, curation = {hidden: [], featured: []};
   if (window.__DEALS__) {           /* single-file preview */
@@ -1816,10 +1855,10 @@ async function loadData() {
   }
   const hidden = new Set([...(curation.hidden || [])]);
   const featured = new Set([...(curation.featured || [])]);
-  state.deals = payload.deals
-    .filter(d => !hidden.has(d.id) && !hidden.has(d.url))
-    .map(d => ({...d, featured: featured.has(d.id) || featured.has(d.url)}));
   state.generatedAt = payload.generated_at || null;
+  state.deals = hideExpiredDeals(payload.deals
+    .filter(d => !hidden.has(d.id) && !hidden.has(d.url))
+    .map(d => ({...d, featured: featured.has(d.id) || featured.has(d.url)})));
   state.countries = new Set(state.deals.map(d => d.country)).size;
   renderMenu(); renderBrowse(); renderSaved(); renderAlerts();
   renderOutfit();

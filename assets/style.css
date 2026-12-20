@@ -486,7 +486,8 @@ body{font-size:16px;line-height:1.5}
 .deal-price{font-family:var(--sans);font-size:1.18rem;font-weight:800;
   letter-spacing:-.01em;color:var(--text)}
 .deal-price.discounted{color:var(--red)}
-.deal-old{color:#9A9186;font-size:.88rem}
+.deal-old-wrap{color:#9A9186;font-size:.85rem;white-space:nowrap}
+.deal-old{color:#9A9186;font-size:.92rem;font-weight:600;text-decoration:line-through}
 .badge-discount{background:var(--red);color:#fff;font-size:.82rem;
   font-weight:800;padding:4px 10px;border-radius:8px;box-shadow:none}
 .detail-off{color:var(--red);font-weight:800;font-size:1.05rem}
