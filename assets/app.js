@@ -46,7 +46,7 @@ const I18N = {
     categories:{all:"All",clothing:"Clothing",shoes:"Shoes",bags:"Bags",makeup:"Makeup",perfume:"Perfume"},
     departments:{all:"All",women:"Women",men:"Men",kids:"Kids",beauty:"Beauty",sports:"Sports",travel:"Travel shopping"},
     subcategories:{clothing:"Clothing",shoes:"Shoes",bags:"Bags",accessories:"Accessories",makeup:"Makeup",perfume:"Perfume",grooming:"Grooming",toys:"Toys",baby:"Baby",skincare:"Skincare",hair:"Hair","personal-care":"Personal care",devices:"Beauty devices",fitness:"Fitness",outdoor:"Outdoor",cycling:"Cycling",tech:"Sports tech",luggage:"Luggage",backpacks:"Backpacks",organizers:"Organizers"},
-    popularBrands:"Popular brands", menu:"Menu", departmentsTitle:"Departments",
+    popularBrands:"Popular brands", knownBrands:"Known brands", menu:"Menu", departmentsTitle:"Departments",
     discountTitle:"Discount", budgetTitle:"Budget", allDiscounts:"All discounts",
     off30:"30%+ off", off70:"70%+ off", close:"Close", allBrands:"All brands", topDeals:"Today's top deals", featuredDeal:"Deal of the day", saveDeal:"Save deal",
     justNow:"just now",
@@ -65,7 +65,7 @@ const I18N = {
     filter:"Filter", region:"Region", minDiscount:"Minimum discount",
     sortBy:"Sort by", showResults:"Show results",
     regions:{all:"All regions",europe:"Europe",america:"America"},
-    sorts:{newest:"Newest",hottest:"Hottest",priceAsc:"Lowest price",priceDesc:"Price: high to low",discount:"Strongest discount"},
+    sorts:{newest:"Newest",hottest:"Hottest",priceAsc:"Lowest price",priceDesc:"Price: high to low",discount:"Best deals"},
     outfitsEyebrow:"OUTFITS", outfitsTitle:"Build a full outfit",
     outfitsText:"We combine real discounted clothing, shoes and a bag from today's deals. Shuffle until you like the combo, then save it.",
     shuffle:"↻ Shuffle outfit", saveOutfit:"Save outfit", savedOutfits:"Saved outfits",
@@ -138,7 +138,7 @@ const I18N = {
     categories:{all:"الكل",clothing:"ملابس",shoes:"أحذية",bags:"حقائب",makeup:"مكياج",perfume:"عطور"},
     departments:{all:"الكل",women:"نساء",men:"رجال",kids:"أطفال",beauty:"الجمال",sports:"رياضة",travel:"تسوق السفر"},
     subcategories:{clothing:"ملابس",shoes:"أحذية",bags:"حقائب",accessories:"إكسسوارات",makeup:"مكياج",perfume:"عطور",grooming:"عناية رجالية",toys:"ألعاب",baby:"رضّع",skincare:"عناية بالبشرة",hair:"شعر","personal-care":"عناية شخصية",devices:"أجهزة تجميل",fitness:"لياقة",outdoor:"أنشطة خارجية",cycling:"دراجات",tech:"تقنية رياضية",luggage:"حقائب سفر",backpacks:"حقائب ظهر",organizers:"منظمات"},
-    popularBrands:"ماركات مشهورة", menu:"القائمة", departmentsTitle:"الأقسام",
+    popularBrands:"ماركات مشهورة", knownBrands:"ماركات معروفة", menu:"القائمة", departmentsTitle:"الأقسام",
     discountTitle:"نسبة الخصم", budgetTitle:"الميزانية", allDiscounts:"كل الخصومات",
     off30:"خصم 30%+", off70:"خصم 70%+", close:"إغلاق", allBrands:"كل الماركات", topDeals:"أقوى صفقات اليوم", featuredDeal:"صفقة اليوم", saveDeal:"حفظ الصفقة",
     justNow:"الآن",
@@ -157,7 +157,7 @@ const I18N = {
     filter:"فلتر", region:"المنطقة", minDiscount:"أقل نسبة خصم",
     sortBy:"الترتيب", showResults:"عرض النتائج",
     regions:{all:"كل المناطق",europe:"أوروبا",america:"أمريكا"},
-    sorts:{newest:"الأحدث",hottest:"الأقوى",priceAsc:"أقل سعر",priceDesc:"السعر: من الأعلى",discount:"أقوى خصم"},
+    sorts:{newest:"الأحدث",hottest:"الأقوى",priceAsc:"أقل سعر",priceDesc:"السعر: من الأعلى",discount:"أفضل العروض"},
     outfitsEyebrow:"إطلالات", outfitsTitle:"ابنِ إطلالة كاملة",
     outfitsText:"نجمع ملابس وأحذية وحقيبة حقيقية مخفضة من صفقات اليوم. بدّل حتى تعجبك المجموعة ثم احفظها.",
     shuffle:"↻ بدّل الإطلالة", saveOutfit:"حفظ الإطلالة", savedOutfits:"الإطلالات المحفوظة",
@@ -230,7 +230,7 @@ const I18N = {
     categories:{all:"Alla",clothing:"Kläder",shoes:"Skor",bags:"Väskor",makeup:"Smink",perfume:"Parfym"},
     departments:{all:"Alla",women:"Dam",men:"Herr",kids:"Barn",beauty:"Skönhet",sports:"Sport",travel:"Reseshopping"},
     subcategories:{clothing:"Kläder",shoes:"Skor",bags:"Väskor",accessories:"Accessoarer",makeup:"Smink",perfume:"Parfym",grooming:"Herrvård",toys:"Leksaker",baby:"Baby",skincare:"Hudvård",hair:"Hår","personal-care":"Personlig vård",devices:"Skönhetsapparater",fitness:"Träning",outdoor:"Friluftsliv",cycling:"Cykling",tech:"Sportteknik",luggage:"Resväskor",backpacks:"Ryggsäckar",organizers:"Organisatörer"},
-    popularBrands:"Populära märken", menu:"Meny", departmentsTitle:"Avdelningar",
+    popularBrands:"Populära märken", knownBrands:"Kända varumärken", menu:"Meny", departmentsTitle:"Avdelningar",
     discountTitle:"Rabatt", budgetTitle:"Budget", allDiscounts:"All rabatt",
     off30:"30%+ rabatt", off70:"70%+ rabatt", close:"Stäng", allBrands:"Alla märken", topDeals:"Dagens bästa fynd", featuredDeal:"Dagens fynd", saveDeal:"Spara fynd",
     justNow:"just nu",
@@ -249,7 +249,7 @@ const I18N = {
     filter:"Filter", region:"Region", minDiscount:"Minsta rabatt",
     sortBy:"Sortera", showResults:"Visa resultat",
     regions:{all:"Alla regioner",europe:"Europa",america:"Amerika"},
-    sorts:{newest:"Nyast",hottest:"Hetast",priceAsc:"Lägsta pris",priceDesc:"Pris: högst först",discount:"Störst rabatt"},
+    sorts:{newest:"Nyast",hottest:"Hetast",priceAsc:"Lägsta pris",priceDesc:"Pris: högst först",discount:"Bästa fynden"},
     outfitsEyebrow:"OUTFITS", outfitsTitle:"Bygg en hel outfit",
     outfitsText:"Vi kombinerar riktiga rabatterade kläder, skor och en väska från dagens fynd. Blanda tills du gillar kombon och spara den.",
     shuffle:"↻ Blanda outfit", saveOutfit:"Spara outfit", savedOutfits:"Sparade outfits",
@@ -546,25 +546,28 @@ function imgAttrs(deal, eager) {
     ? ` onerror="this.onerror=null;this.removeAttribute('srcset');this.src='${esc(deal.image_original)}'"` : ` onerror="this.remove()"`;
   return `src="${esc(src)}"${srcset} alt="" loading="${eager ? "eager" : "lazy"}" decoding="async" referrerpolicy="no-referrer"${fb}`;
 }
+/* Clean card: uniform image, discount badge, brand, full model title
+   (translated, max two lines), old price strikethrough and new price.
+   Country/source/time details live in the detail sheet only — tapping
+   anywhere on the card opens it (icon buttons still work on their own). */
 function dealCard(deal, compact) {
   const price = fmtPrice(deal);
-  return `<article class="deal-card${compact ? " compact" : ""}${deal.featured ? " featured" : ""}">
-    <div class="deal-media" data-open-deal="${esc(deal.url)}" role="button" tabindex="0"
+  const who = deal.brand || deal.source || "";
+  return `<article class="deal-card${compact ? " compact" : ""}${deal.featured ? " featured" : ""}"
+    data-open-deal="${esc(deal.url)}">
+    <div class="deal-media" role="button" tabindex="0"
       aria-label="${esc(dealTitle(deal))}">
       ${deal.image ? `<img ${imgAttrs(deal)}>` : ""}
       ${deal.discount_pct ? `<span class="badge-discount">-${deal.discount_pct}%</span>` : ""}
       ${cardIcons(deal)}
     </div>
     <div class="deal-body">
-      <h3 class="deal-title" data-open-deal="${esc(deal.url)}" role="button" tabindex="0"
-        dir="${state.lang === "ar" ? "rtl" : "ltr"}">${esc(dealTitle(deal))}</h3>
+      <div class="deal-meta deal-brand-line">${esc(who)}</div>
+      <h3 class="deal-card-title" dir="${state.lang === "ar" ? "rtl" : "ltr"}">${esc(dealTitle(deal))}</h3>
+      <div class="deal-old-line">${oldPriceHtml(deal)}</div>
       <div class="deal-price-row">
         ${price ? `<span class="deal-price${deal.discount_pct ? " discounted" : ""}">${esc(price)}</span>` : ""}
-        ${oldPriceHtml(deal)}
-        ${originalPrice(deal) ? `<span class="deal-approx">${esc(originalPrice(deal))}</span>` : ""}
       </div>
-      <div class="deal-meta">${metaLine(deal)}</div>
-      <a class="btn btn-dark deal-cta" href="${esc(dealLink(deal))}" target="_blank" rel="noopener nofollow">${esc(t().viewDeal)}</a>
     </div>
   </article>`;
 }
@@ -576,6 +579,7 @@ function featuredDeal() {
   const pool = state.deals.filter(d => d.image && d.price != null);
   if (!pool.length) return null;
   return pool.slice().sort((a, b) =>
+    dealRankScore(b) - dealRankScore(a) ||
     (b.discount_pct || 0) - (a.discount_pct || 0) ||
     (b.old_price ? 1 : 0) - (a.old_price ? 1 : 0) ||
     brandScore(b) - brandScore(a) ||
@@ -668,6 +672,17 @@ function brandScore(deal) {
   if (!deal.brand) return 0;
   return GENERIC_BRANDS.has(deal.brand) ? 1 : 2;
 }
+function isKnownBrand(deal) { return brandScore(deal) === 2; }
+/* Default ("Best deals") ranking: verified discount first, with a
+   known-brand bonus so the first page leads with names visitors
+   recognise (Adidas, Nike, Decathlon…) instead of random no-brand
+   finds. The bonus only reorders discounted deals among themselves;
+   a deal with no verified discount never jumps ahead of one with. */
+const KNOWN_BRAND_BONUS = 30;
+function dealRankScore(deal) {
+  return (deal.discount_pct || 0) +
+    (isKnownBrand(deal) ? KNOWN_BRAND_BONUS : 0);
+}
 function filteredDeals() {
   let list = state.deals.slice();
   if (state.region !== "all") list = list.filter(d => (d.region || (d.country === "US" ? "america" : "europe")) === state.region);
@@ -694,6 +709,7 @@ function filteredDeals() {
     priceDesc: (a, b) => (eurValue(b) == null ? -1 : eurValue(b)) - (eurValue(a) == null ? -1 : eurValue(a)),
     discount: (a, b) =>
       ((b.discount_pct ? 1 : 0) - (a.discount_pct ? 1 : 0)) ||
+      dealRankScore(b) - dealRankScore(a) ||
       (b.discount_pct || 0) - (a.discount_pct || 0) ||
       (b.old_price ? 1 : 0) - (a.old_price ? 1 : 0) ||
       brandScore(b) - brandScore(a) ||
@@ -828,6 +844,7 @@ function goHome() {
 
 function renderBrowse() {
   renderDeptChips();
+  renderBrandStrip();
   renderPartnerStores();
   const list = filteredDeals();
   let countText = t().results(list.length);
@@ -969,6 +986,26 @@ function renderDeptChips() {
     DEPARTMENTS.filter(d => counts[d] > 0).map(d =>
       `<button type="button" role="tab" class="chip${state.department === d ? " active" : ""}"
         data-dept-chip="${d}" aria-selected="${state.department === d}">${esc(t().departments[d])} <span class="chip-count">${counts[d]}</span></button>`).join("");
+}
+/* Known-brands strip under the department chips: one slim row so a
+   first-time visitor immediately sees names they recognise. Only
+   brands with at least 3 live deals, generic marketplaces (Amazon…)
+   excluded, at most 10, real counts. Tapping a chip filters browse
+   to that brand (same brand filter as the side menu). */
+function renderBrandStrip() {
+  const wrap = $("brandStrip"), box = $("brandChips");
+  if (!wrap || !box) return;
+  const counts = countBy(state.deals, "brand");
+  const brands = Object.keys(counts)
+    .filter(b => counts[b] >= 3 && !GENERIC_BRANDS.has(b))
+    .sort((a, b) => counts[b] - counts[a] || a.localeCompare(b))
+    .slice(0, 10);
+  wrap.hidden = brands.length === 0;
+  wrap.setAttribute("aria-label", t().knownBrands);
+  box.setAttribute("aria-label", t().knownBrands);
+  box.innerHTML = brands.map(b =>
+    `<button type="button" class="chip brand-chip${state.brand === b ? " active" : ""}"
+      data-brand-chip="${esc(b)}" aria-pressed="${state.brand === b}">${esc(b)} <span class="chip-count">${counts[b]}</span></button>`).join("");
 }
 function renderMenu() {
   renderPartnerStores();
@@ -1735,6 +1772,25 @@ function bindEvents() {
     state.minDiscount = 0; state.quick = "all"; state.page = 1;
     const si = $("searchInput"); if (si) si.value = "";
     renderMenu(); renderBrowse();
+  });
+  const brandChips = $("brandChips");
+  if (brandChips) brandChips.addEventListener("click", e => {
+    const btn = e.target.closest("[data-brand-chip]"); if (!btn) return;
+    pushHistory();
+    /* Fresh start like a department chip, then the brand filter, so
+       the chip count always matches the deals shown. Tapping the
+       active brand again clears it. */
+    const brand = state.brand === btn.dataset.brandChip
+      ? "all" : btn.dataset.brandChip;
+    state.department = "all"; state.subcategory = "all";
+    state.expandedDept = null;
+    state.brand = brand; state.query = ""; state.region = "all";
+    state.minDiscount = 0; state.quick = "all"; state.page = 1;
+    const si = $("searchInput"); if (si) si.value = "";
+    renderMenu(); renderBrowse();
+    const head = document.querySelector(".section-head");
+    if (head && head.scrollIntoView)
+      head.scrollIntoView({behavior: "smooth", block: "start"});
   });
   const profile = store.get("profile", {});
   $("profileName").value = profile.name || "";

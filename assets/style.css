@@ -613,3 +613,59 @@ html[dir="rtl"] .back-btn svg{transform:scaleX(-1)}
 .code-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px dashed var(--line,#e5ddcf);border-radius:12px;margin:0 0 8px}
 .code-info{display:flex;flex-direction:column;gap:2px;min-width:0}
 .code-copy{flex-shrink:0}
+
+/* ===== Known-brands strip (homepage, under department chips) ===== */
+.brand-strip{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.brand-strip-label{flex:0 0 auto;color:var(--gold);font-size:.72rem;font-weight:800;
+  letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.brand-chips{flex:1;min-width:0;padding-bottom:2px;margin-bottom:0}
+.brand-chips .chip{height:34px;padding:0 14px;font-size:.9rem;font-weight:700;
+  background:var(--card);border-color:var(--gold)}
+.brand-chips .chip.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+
+/* ===== Clean deal cards: image, price, badge, small brand ===== */
+.deal-card{cursor:pointer}
+.deal-body{padding:10px 13px 12px;gap:2px}
+.deal-price-row{margin-top:0}
+.deal-brand-line{font-size:.78rem;font-weight:600;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+
+/* ===== Uniform deal images + exact clean-card content =====
+   Every card image sits in the same 4:5 frame with the same crop
+   (object-fit:cover, centred) on the same background, so products
+   line up evenly instead of some looking zoomed in or out.
+   Featured deal uses the same frame. */
+.deal-media{aspect-ratio:4/5;background:#F7F3EC;overflow:hidden}
+.deal-media img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.featured-media{aspect-ratio:4/5;min-height:0;align-self:center;background:#F7F3EC;overflow:hidden}
+.featured-media img{object-fit:cover;object-position:center}
+.detail-media{aspect-ratio:4/3;background:#F7F3EC}
+.detail-media img{object-fit:cover;object-position:center}
+/* Card body: brand, old price (strikethrough), new price — three
+   uniform lines on every card, so rows stay even. */
+.deal-body{padding:10px 13px 12px;gap:1px;height:82px;flex:none}
+.deal-brand-line{font-size:.8rem;font-weight:700;color:var(--text);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
+.deal-old-line{min-height:1.15em;font-size:.8rem;color:var(--muted);line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deal-old-line .deal-old{text-decoration:line-through}
+.deal-price-row{margin-top:0;line-height:1.25}
+
+/* ===== Two equal columns on mobile (Aso, 2026-12-20) =====
+   Deal cards always sit in exactly two side-by-side columns of
+   identical width on phones: no wide card next to a narrow one.
+   minmax(0,1fr) stops long brand/price text from stretching one
+   column; stretch + height:100% keeps every card the same height,
+   and the 4:5 media frame keeps every image the same size. */
+.deal-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.deal-grid>.deal-card{width:100%;min-width:0;height:100%}
+.deal-grid .deal-media{width:100%}
+@media(min-width:700px){.deal-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1320px){.deal-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Card model title: full essential name, max two lines, same reserved
+   height on every card so rows stay perfectly even (Aso, 2026-12-20). */
+.deal-card-title{margin:1px 0 2px;font-size:.88rem;font-weight:600;line-height:1.35;
+  min-height:2.7em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  overflow:hidden;text-overflow:ellipsis}
+.deal-body{height:132px}
