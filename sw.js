@@ -1,7 +1,7 @@
 /* SaleRadar service worker.
    App shell: cache-first. Deals data: network-first with cache fallback,
    so the installed app still shows the last deals when offline. */
-const CACHE = "saleradar-v8";
+const CACHE = "saleradar-v9";
 const SHELL = [
   "./", "./index.html", "./assets/style.css", "./assets/app.js",
   "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png",
@@ -33,7 +33,8 @@ self.addEventListener("fetch", event => {
   /* Deals data: fresh first, cached copy when offline. */
   if (url.pathname.endsWith("/data/deals.json") ||
       url.pathname.endsWith("/data/curation.json") ||
-      url.pathname.endsWith("/data/affiliates.json")) {
+      url.pathname.endsWith("/data/affiliates.json") ||
+      url.pathname.endsWith("/data/codes.json")) {
     event.respondWith(
       fetch(event.request)
         .then(res => {

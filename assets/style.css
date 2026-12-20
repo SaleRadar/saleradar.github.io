@@ -608,3 +608,8 @@ html[dir="rtl"] .back-btn svg{transform:scaleX(-1)}
 .country-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
 .country-btn{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text);font:inherit;font-size:.9rem;cursor:pointer;text-align:start}
 .country-btn.active{background:var(--text);color:var(--bg);border-color:var(--text);font-weight:700}
+
+/* Discount codes (side menu) */
+.code-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px dashed var(--line,#e5ddcf);border-radius:12px;margin:0 0 8px}
+.code-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.code-copy{flex-shrink:0}

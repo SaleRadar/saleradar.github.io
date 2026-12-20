@@ -87,7 +87,7 @@ const I18N = {
     installGotIt:"Got it",
     aboutApp:"About the app", contactUs:"Contact us",
     footerText:"Curated deals from trusted EU and global retailers — fashion, beauty, sports and travel shopping.",
-    discoverTitle:"Discover", partnerStores:"Partner stores",
+    discoverTitle:"Discover", partnerStores:"Partner stores", codesTitle:"Discount codes", copyCode:"Copy code", codeCopied:"Copied \u2713", codeExpires:"Expires", codeNote:"Official codes from partner stores. Check terms at checkout.", brandsTitle:"Brands",
     partnerNote:"SaleRadar may earn a commission when you buy through these links — at no extra cost to you.", company:"COMPANY", about:"About", blog:"Blog", privacy:"Privacy",
     contact:"Contact", disclosure:"Disclosure", terms:"Terms", faq:"FAQ",
     timeAgo:mins=>mins<60?mins+" min ago":mins<1440?Math.round(mins/60)+" h ago":Math.round(mins/1440)+" d ago",
@@ -179,7 +179,7 @@ const I18N = {
     installGotIt:"فهمت",
     aboutApp:"عن التطبيق", contactUs:"تواصل معانا",
     footerText:"صفقات مختارة من متاجر موثوقة في أوروبا والعالم — أزياء وجمال ورياضة ومستلزمات سفر.",
-    discoverTitle:"اكتشف", partnerStores:"متاجر شريكة",
+    discoverTitle:"اكتشف", partnerStores:"متاجر شريكة", codesTitle:"أكواد الخصم", copyCode:"انسخ الكود", codeCopied:"تم النسخ \u2713", codeExpires:"ينتهي", codeNote:"أكواد رسمية من المتاجر الشريكة. تحقق من الشروط عند الدفع.", brandsTitle:"الماركات",
     partnerNote:"قد يحصل SaleRadar على عمولة عند الشراء عبر هذه الروابط — دون أي تكلفة إضافية عليك.", company:"الشركة", about:"من نحن", blog:"المدونة", privacy:"الخصوصية",
     contact:"اتصل بنا", disclosure:"الإفصاح", terms:"الشروط", faq:"الأسئلة الشائعة",
     timeAgo:mins=>mins<60?"قبل "+mins+" دقيقة":mins<1440?"قبل "+Math.round(mins/60)+" ساعة":"قبل "+Math.round(mins/1440)+" يوم",
@@ -271,7 +271,7 @@ const I18N = {
     installGotIt:"Förstått",
     aboutApp:"Om appen", contactUs:"Kontakta oss",
     footerText:"Utvalda fynd från betrodda återförsäljare i EU och världen — mode, skönhet, sport och reseshopping.",
-    discoverTitle:"Upptäck", partnerStores:"Partnerbutiker",
+    discoverTitle:"Upptäck", partnerStores:"Partnerbutiker", codesTitle:"Rabattkoder", copyCode:"Kopiera kod", codeCopied:"Kopierad \u2713", codeExpires:"Gäller till", codeNote:"Officiella koder från partnerbutiker. Kontrollera villkoren i kassan.", brandsTitle:"Varumärken",
     partnerNote:"SaleRadar kan få provision när du handlar via dessa länkar — utan extra kostnad för dig.", company:"FÖRETAG", about:"Om oss", blog:"Blogg", privacy:"Integritet",
     contact:"Kontakt", disclosure:"Upplysning", terms:"Villkor", faq:"Vanliga frågor",
     timeAgo:mins=>mins<60?mins+" min sedan":mins<1440?Math.round(mins/60)+" tim sedan":Math.round(mins/1440)+" d sedan",
@@ -342,7 +342,7 @@ const store = {
 const state = {
   lang: store.get("lang", "en"),
   country: store.get("country", null),
-  deals: [], generatedAt: null, countries: 0, affiliates: [],
+  deals: [], generatedAt: null, countries: 0, affiliates: [], codes: [],
   department: "all", subcategory: "all", brand: "all",
   query: "", region: "all", minDiscount: 0, sort: "discount",
   page: 1,
@@ -909,6 +909,41 @@ function renderPartnerStores() {
     homeList.innerHTML = stores.map(row).join("");
   }
 }
+
+/* Discount codes (data/codes.json): official codes only, added by
+   hand after store approval. Empty list = section stays hidden.
+   Expired codes are never shown. */
+function renderCodes() {
+  const wrap = $("discountCodes"), list = $("discountCodeList");
+  if (!wrap || !list) return;
+  const today = new Date().toISOString().slice(0, 10);
+  const codes = (state.codes || []).filter(c => c && c.store && c.code &&
+    (!c.expires || c.expires >= today));
+  wrap.hidden = !codes.length;
+  list.innerHTML = codes.map(c => {
+    const desc = (c.description && (c.description[state.lang] || c.description.en)) || "";
+    return `<div class="code-row">
+      <div class="code-info"><span class="partner-name">${esc(c.store)}</span>
+      ${desc ? `<span class="partner-tag">${esc(desc)}</span>` : ""}
+      ${c.expires ? `<span class="partner-tag">${esc(t().codeExpires)} ${esc(c.expires)}</span>` : ""}</div>
+      <button type="button" class="mini-btn code-copy" data-copy-code="${esc(c.code)}">${esc(t().copyCode)}</button>
+    </div>`;
+  }).join("");
+}
+/* Single-deal deep link: #/deal/<id> opens that deal's sheet, so a
+   shared link lands on the deal itself, not the homepage. */
+function dealDeepLink(deal) {
+  return location.href.split("#")[0] + "#/deal/" + encodeURIComponent(deal.id || deal.url);
+}
+function openDeepLinkedDeal() {
+  const m = location.hash.match(/^#\/deal\/(.+)$/);
+  if (!m || !state.deals.length) return false;
+  const id = decodeURIComponent(m[1]);
+  const deal = state.deals.find(d => String(d.id) === id || d.url === id);
+  if (!deal) return false;
+  openDealDetail(deal.url);
+  return true;
+}
 /* Department chips under search: visible entry to the six
    departments without opening the side menu. */
 function renderDeptChips() {
@@ -924,6 +959,7 @@ function renderDeptChips() {
 }
 function renderMenu() {
   renderPartnerStores();
+  renderCodes();
   const deptCounts = countBy(state.deals, "department");
   /* Departments accordion: expandable to subcategories, counts real,
      empty departments/subcategories hidden. */
@@ -1357,7 +1393,7 @@ function applyLanguage(lang) {
 /* ---------- routing ---------- */
 const VIEWS = ["browse", "outfits", "saved", "alerts", "me", "blog"];
 function route() {
-  let view = (location.hash.replace("#/", "") || "browse").split("?")[0];
+  let view = (location.hash.replace("#/", "") || "browse").split("?")[0].split("/")[0];
   if (!VIEWS.includes(view)) view = "browse";
   const wasRestoring = restoringNav;
   restoringNav = false;
@@ -1374,6 +1410,7 @@ function route() {
   if (view === "outfits") renderOutfit();
   updateBackBtn();
   if (!wasRestoring) window.scrollTo({top: 0});
+  openDeepLinkedDeal();
 }
 
 /* ---------- events ---------- */
@@ -1552,12 +1589,26 @@ function bindEvents() {
       if (state.detailUrl) openDealDetail(state.detailUrl);
       return;
     }
+    const copyBtn = e.target.closest("[data-copy-code]");
+    if (copyBtn) {
+      const code = copyBtn.dataset.copyCode;
+      const done = () => { const old = copyBtn.textContent;
+        copyBtn.textContent = t().codeCopied;
+        setTimeout(() => { copyBtn.textContent = old; }, 2000); };
+      if (navigator.clipboard && navigator.clipboard.writeText)
+        navigator.clipboard.writeText(code).then(done).catch(done);
+      else { const ta = document.createElement("textarea"); ta.value = code;
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); } catch (e2) {}
+        ta.remove(); done(); }
+      return;
+    }
     const shareBtn = e.target.closest("[data-share]");
     if (shareBtn) {
       const deal = state.deals.find(d => d.url === shareBtn.dataset.share);
       if (deal) shareText("SaleRadar",
         dealTitle(deal) + (deal.price != null ? " — " + priceLabel(deal) : "") +
-        " · SaleRadar", deal.url, shareBtn);
+        " · SaleRadar", dealDeepLink(deal), shareBtn);
       return;
     }
     const addBtn = e.target.closest("[data-add-outfit]");
@@ -1833,11 +1884,16 @@ async function loadData() {
   if (window.__DEALS__) {           /* single-file preview */
     payload = window.__DEALS__;
   } else {
-    const [dealsRes, curRes, affRes] = await Promise.allSettled([
+    const [dealsRes, curRes, affRes, codeRes] = await Promise.allSettled([
       fetch("data/deals.json", {cache: "no-cache"}),
       fetch("data/curation.json", {cache: "no-cache"}),
       fetch("data/affiliates.json", {cache: "no-cache"}),
+      fetch("data/codes.json", {cache: "no-cache"}),
     ]);
+    if (codeRes.status === "fulfilled" && codeRes.value.ok) {
+      const cd = await codeRes.value.json().catch(() => null);
+      if (cd && Array.isArray(cd.codes)) state.codes = cd.codes;
+    }
     if (affRes.status === "fulfilled" && affRes.value.ok) {
       const aff = await affRes.value.json().catch(() => null);
       if (aff && Array.isArray(aff.stores)) state.affiliates = aff.stores;
@@ -1860,8 +1916,14 @@ async function loadData() {
     .filter(d => !hidden.has(d.id) && !hidden.has(d.url))
     .map(d => ({...d, featured: featured.has(d.id) || featured.has(d.url)})));
   state.countries = new Set(state.deals.map(d => d.country)).size;
+  /* Brand landing pages link here with ?brand=Name */
+  try {
+    const bp = new URLSearchParams(location.search).get("brand");
+    if (bp && state.deals.some(d => d.brand === bp)) state.brand = bp;
+  } catch (e) {}
   renderMenu(); renderBrowse(); renderSaved(); renderAlerts();
   renderOutfit();
+  openDeepLinkedDeal();
 }
 
 /* ---------- init ---------- */

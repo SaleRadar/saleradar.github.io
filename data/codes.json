@@ -1,0 +1,4 @@
+{
+  "_comment": "Official discount codes only, added by hand after a store approves SaleRadar. Never invent a code. Each entry: {store, code, description:{en,ar,sv}, expires: YYYY-MM-DD, url optional}. Empty list = section hidden on the site.",
+  "codes": []
+}
