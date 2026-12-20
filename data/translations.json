@@ -2592,7 +2592,10 @@
   "on running on cloudspike amplius running spikes - various sizes": {
    "en": "On Running On Cloudspike Amplius Running Spikes - Various Sizes",
    "original": "On Running On Cloudspike Amplius Running Spikes - Various Sizes",
-   "src": "en"
+   "src": "en",
+   "ar": "أحذية الجري أون رنينج أون كلاودسبايك أمبليوس - مقاسات مختلفة",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "sv": "On Running On Cloudspike Amplius löparskor med dubbar – olika storlekar"
   },
   "amazon essentials men's long-sleeve casual poplin shirt - xxl": {
    "en": "Amazon Essentials Men's Long-Sleeve Casual Poplin Shirt - XXL",
@@ -2930,7 +2933,10 @@
   "flurry | wash men's cloudflow 5 running shoes - last season - various sizes": {
    "en": "Flurry | Wash Men's Cloudflow 5 Running Shoes - Last season - Various sizes",
    "original": "Flurry | Wash Men's Cloudflow 5 Running Shoes - Last season - Various sizes",
-   "src": "en"
+   "src": "en",
+   "ar": "فلوري | حذاء الركض كلاودفلو 5 للرجال بلون واش - الموسم الماضي - مقاسات مختلفة",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "sv": "Flurry | Wash – Cloudflow 5 löparskor för herr – Förra säsongen – Olika storlekar"
   },
   "on - cloudrunner 3 women's running shoes - ghost | verdite - available in various sizes - free delivery": {
    "en": "On - Cloudrunner 3 Women's Running Shoes - Ghost | Verdite - Available in Various sizes - Free Delivery",
@@ -7346,7 +7352,10 @@
   "ugreen uk to european plug adapter pd 30w travel adapter with usb c gan fast 4-in-1, sold by ugreen group limited uk / fba - prime exclusive": {
    "en": "UGREEN UK to European Plug Adapter PD 30W Travel Adapter with USB C GaN Fast 4-in-1, Sold by UGREEN GROUP LIMITED UK / FBA - Prime Exclusive",
    "original": "UGREEN UK to European Plug Adapter PD 30W Travel Adapter with USB C GaN Fast 4-in-1, Sold by UGREEN GROUP LIMITED UK / FBA - Prime Exclusive",
-   "src": "en"
+   "src": "en",
+   "ar": "محول قابس UGREEN من المملكة المتحدة إلى أوروبا PD 30 واط محول سفر مع USB C GaN سريع 4 في 1، يباع بواسطة UGREEN GROUP LIMITED UK / FBA - حصريًا على برايم",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "sv": "UGREEN brittisk till europeisk kontaktadapter PD 30 W reseadapter med USB-C GaN snabbladdning 4-i-1, säljs av UGREEN GROUP LIMITED UK / FBA – Prime Exclusive"
   },
   "gillette series sensitive skin shaving gel 200ml - clubcard price": {
    "en": "Gillette Series Sensitive Skin Shaving Gel 200ml - Clubcard Price",
@@ -7669,6 +7678,598 @@
    "updated_at": "2026-12-20T14:20:39.749143+00:00",
    "ar": "حقيبة يد سوزان - جلد",
    "sv": "Handväska Suzanne – Läder"
+  },
+  "shokz openrun pro 2 mini wireless headphones (grey/orange)": {
+   "en": "Shokz OpenRun Pro 2 Mini Wireless Headphones (Grey/Orange)",
+   "original": "Shokz OpenRun Pro 2 Mini Wireless Headphones (Grey/Orange)",
+   "src": "en",
+   "ar": "سماعات رأس لاسلكية Shokz OpenRun Pro 2 Mini (رمادي/برتقالي)",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "sv": "Shokz OpenRun Pro 2 Mini trådlösa hörlurar (grå/orange)"
+  },
+  "shokz openrun pro 2 wireless headphones (grey/orange)": {
+   "en": "Shokz OpenRun Pro 2 Wireless Headphones (Grey/Orange)",
+   "original": "Shokz OpenRun Pro 2 Wireless Headphones (Grey/Orange)",
+   "src": "en",
+   "ar": "سماعات رأس شوكز أوبن رن برو 2 اللاسلكية (رمادي/برتقالي)",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "sv": "Shokz OpenRun Pro 2 trådlösa hörlurar (grå/orange)"
+  },
+  "lego marvel iron man mech vs ultron 76307 / frozen & mandalorian sets £5.99": {
+   "en": "LEGO Marvel Iron Man Mech vs Ultron 76307 / Frozen & Mandalorian Sets £5.99",
+   "original": "LEGO Marvel Iron Man Mech vs Ultron 76307 / Frozen & Mandalorian Sets £5.99",
+   "src": "en",
+   "ar": "ليغو مارفل آيرون مان ميك ضد أولترون 76307 / مجموعات فروزن وماندالوريان 5.99 جنيه إسترليني",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "sv": "LEGO Marvel Iron Man Mech mot Ultron 76307 / Frozen- och Mandalorian-set 5,99 £"
+  },
+  "end of season sale - boots added & reductions e.g. lorenza lace £27.50, clarks school cica goal youth - free delivery £50+": {
+   "en": "End of Season Sale - Boots Added & Reductions e.g. Lorenza Lace £27.50, Clarks School CICA Goal Youth - Free Delivery £50+",
+   "original": "End of Season Sale - Boots Added & Reductions e.g. Lorenza Lace £27.50, Clarks School CICA Goal Youth - Free Delivery £50+",
+   "src": "en",
+   "ar": "تخفيضات نهاية الموسم - إضافة أحذية طويلة وخصومات، على سبيل المثال: حذاء لورينزا دانتيل بسعر 27.50 جنيهًا إسترلينيًا، وحذاء كلاركس سكول سيكا جول للشباب - توصيل مجاني للطلبات التي تزيد قيمتها عن 50 جنيهًا إسترلينيًا",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "sv": "Rea vid säsongsslut – Stövlar har lagts till och prissänkningar, t.ex. Lorenza Lace 27,50 £, Clarks School CICA Goal Youth – Fri frakt över 50 £"
+  },
+  "nyx professional makeup pro fix stick correcting concealer (various) from $4.27 w/ s&s + free shipping w/ prime or on $35+": {
+   "en": "NYX Professional Makeup Pro Fix Stick Correcting Concealer (Various) from $4.27 w/ S&S + Free Shipping w/ Prime or on $35+",
+   "original": "NYX Professional Makeup Pro Fix Stick Correcting Concealer (Various) from $4.27 w/ S&S + Free Shipping w/ Prime or on $35+",
+   "src": "en",
+   "ar": "كونسيلر تصحيحي برو فيكس ستيك من نيكس بروفيشنال ميك أب (متنوع) ابتداءً من 4.27 دولار مع الاشتراك والادخار + شحن مجاني مع برايم أو عند الشراء بقيمة 35 دولارًا أو أكثر",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "sv": "NYX Professional Makeup Pro Fix Stick Correcting Concealer (olika) från 4,27 USD med S&S + fri frakt med Prime eller vid köp för över 35 USD"
+  },
+  "lego star wars kylo ren helmet building set for adults 75415": {
+   "en": "LEGO Star Wars Kylo Ren Helmet Building Set for Adults 75415",
+   "original": "LEGO Star Wars Kylo Ren Helmet Building Set for Adults 75415",
+   "src": "en",
+   "ar": "مجموعة بناء خوذة كايلو رين من ليغو ستار وورز للبالغين 75415",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "sv": "LEGO Star Wars Kylo Ren-hjälm – byggset för vuxna 75415"
+  },
+  "lynx fine fragrance marshmallow smoke premium body wash 6x 400 ml (£2.56 / £2.15 max s&s) at checkout": {
+   "en": "LYNX Fine Fragrance Marshmallow Smoke Premium Body Wash 6x 400 ml (£2.56 / £2.15 max S&S) at checkout",
+   "original": "LYNX Fine Fragrance Marshmallow Smoke Premium Body Wash 6x 400 ml (£2.56 / £2.15 max S&S) at checkout",
+   "src": "en",
+   "ar": "غسول الجسم الفاخر LYNX Fine Fragrance Marshmallow Smoke 6 × 400 مل (2.56 جنيه إسترليني / 2.15 جنيه إسترليني كحد أقصى مع خدمة الاشتراك والتوفير) عند الدفع",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "sv": "LYNX Fine Fragrance Marshmallow Smoke Premium duschkräm 6 x 400 ml (2,56 £ / 2,15 £ max S&S) i kassan"
+  },
+  "skechers men's flex advantage 77125-blk low-top sneakers -10.5uk": {
+   "en": "Skechers Men's Flex Advantage 77125-blk Low-Top Sneakers -10.5UK",
+   "original": "Skechers Men's Flex Advantage 77125-blk Low-Top Sneakers -10.5UK",
+   "src": "en",
+   "ar": "حذاء رياضي منخفض من سكيتشرز فليكس أدفانتج 77125-أسود - مقاس 10.5UK للرجال",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "sv": "Skechers Flex Advantage 77125-blk låga sneakers för herr – 10,5 UK"
+  },
+  "lego christmas table decoration building toy, 433 pcs 40743 $20": {
+   "en": "LEGO Christmas Table Decoration Building Toy, 433 Pcs 40743 $20",
+   "original": "LEGO Christmas Table Decoration Building Toy, 433 Pcs 40743 $20",
+   "src": "en",
+   "ar": "لعبة بناء زينة طاولة الكريسماس من ليغو، 433 قطعة 40743 20 دولارًا",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "sv": "LEGO Byggleksak för bordsdekoration till jul, 433 delar 40743 20 $"
+  },
+  "men's golf polo shirts dry fit moisture wicking performance short sleeve w/ promo code $12.99 w/ prime": {
+   "en": "Men's Golf Polo Shirts Dry Fit Moisture Wicking Performance Short Sleeve w/ Promo Code $12.99 w/ Prime",
+   "original": "Men's Golf Polo Shirts Dry Fit Moisture Wicking Performance Short Sleeve w/ Promo Code $12.99 w/ Prime",
+   "src": "en",
+   "ar": "قمصان بولو للغولف للرجال بقصة ضيقة وممتصة للرطوبة وأداء عالي وأكمام قصيرة مع رمز ترويجي بسعر 12.99 دولارًا مع Prime",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "sv": "Pikétröjor för golf för herr, Dry Fit, fuktavledande, prestanda, kortärmad med rabattkod 12,99 $ med Prime"
+  },
+  "head & shoulders classic clean shampoo, 400ml - discount at checkout": {
+   "en": "Head & Shoulders Classic Clean Shampoo, 400ml - Discount at Checkout",
+   "original": "Head & Shoulders Classic Clean Shampoo, 400ml - Discount at Checkout",
+   "src": "en",
+   "ar": "شامبو هيد آند شولدرز كلاسيك كلين، 400 مل - خصم عند الدفع",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "sv": "Head & Shoulders Classic Clean-schampo, 400 ml – rabatt i kassan"
+  },
+  "[+$4.50 wm cash] lego botanicals cosmos flowers , 171 pcs- 11514 $7.82": {
+   "en": "[+$4.50 WM Cash] LEGO Botanicals Cosmos Flowers , 171 Pcs- 11514 $7.82",
+   "original": "[+$4.50 WM Cash] LEGO Botanicals Cosmos Flowers , 171 Pcs- 11514 $7.82",
+   "src": "en",
+   "ar": "[+$4.50 رصيد WM] ليغو بوتانيكالز كوزموس فلاورز، 171 قطعة - 11514 $7.82",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "sv": "[+$4,50 WM Cash] LEGO Botanicals Cosmos Flowers, 171 delar – 11514 $7,82"
+  },
+  "rab mens cinder ridgeline jacket (graphene)": {
+   "en": "Rab Mens Cinder Ridgeline Jacket (Graphene)",
+   "original": "Rab Mens Cinder Ridgeline Jacket (Graphene)",
+   "src": "en",
+   "ar": "جاكيت راب سيندر ريدجلاين للرجال (جرافين)",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "sv": "Rab Cinder Ridgeline-jacka för herr (Graphene)"
+  },
+  "rubies official marvel avengers assemble iron man child gloves - one size, red": {
+   "en": "Rubies Official Marvel Avengers Assemble Iron Man Child Gloves - One Size, Red",
+   "original": "Rubies Official Marvel Avengers Assemble Iron Man Child Gloves - One Size, Red",
+   "src": "en",
+   "ar": "قفازات أطفال رسمية من روبيز من مجموعة مارفل أفنجرز أسمبل آيرون مان - مقاس واحد، لون أحمر",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "sv": "Rubies officiella Marvel Avengers Assemble Iron Man-handskar för barn – en storlek, röda"
+  },
+  "344-piece lego minecraft: buildable figures - chicken jockey (21582, 2026) $23.99 + free shipping w/ prime or on $35+": {
+   "en": "344-Piece LEGO Minecraft: Buildable Figures - Chicken Jockey (21582, 2026) $23.99 + Free Shipping w/ Prime or on $35+",
+   "original": "344-Piece LEGO Minecraft: Buildable Figures - Chicken Jockey (21582, 2026) $23.99 + Free Shipping w/ Prime or on $35+",
+   "src": "en",
+   "ar": "ليغو ماينكرافت 344 قطعة: شخصيات قابلة للبناء - راكب الدجاجة (21582، 2026) 23.99 دولارًا + شحن مجاني مع برايم أو عند الشراء بقيمة 35 دولارًا أو أكثر",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "sv": "LEGO Minecraft med 344 delar: Byggbara figurer – Kycklingryttare (21582, 2026) 23,99 $ + fri frakt med Prime eller vid köp för över 35 $"
+  },
+  "cacharel, amor amor eau de toilette, women's floral perfume, 50ml": {
+   "en": "Cacharel, Amor Amor Eau de Toilette, Women's Floral Perfume, 50ml",
+   "original": "Cacharel, Amor Amor Eau de Toilette, Women's Floral Perfume, 50ml",
+   "src": "en",
+   "ar": "كاشاريل، أمور أمور أو دي تواليت، عطر زهري للنساء، 50 مل",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "sv": "Cacharel, Amor Amor Eau de Toilette, blommig damparfym, 50 ml"
+  },
+  "lego harry potter flying ford anglia 76424 - w/voucher": {
+   "en": "LEGO Harry Potter Flying Ford Anglia 76424 - w/Voucher",
+   "original": "LEGO Harry Potter Flying Ford Anglia 76424 - w/Voucher",
+   "src": "en",
+   "ar": "ليغو هاري بوتر سيارة فورد أنجليا الطائرة 76424 - مع قسيمة",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "sv": "LEGO Harry Potter Flygande Ford Anglia 76424 – med kupong"
+  },
+  "intrtlockinging tiles 2x45lb olympic bumper plate pair, 2-inch rubber weight plates for olympic barbell, low bounce weightlifting plates for home gym, black $62 fs @ walmart": {
+   "en": "INTRTLOCKINGING TILES 2x45lb Olympic Bumper Plate Pair, 2-Inch Rubber Weight Plates for Olympic Barbell, Low Bounce Weightlifting Plates for Home Gym, Black $62 FS @ Walmart",
+   "original": "INTRTLOCKINGING TILES 2x45lb Olympic Bumper Plate Pair, 2-Inch Rubber Weight Plates for Olympic Barbell, Low Bounce Weightlifting Plates for Home Gym, Black $62 FS @ Walmart",
+   "src": "en",
+   "ar": "زوج من الألواح المصدة الأولمبية المتشابكة 2 × 45 رطلاً، ألواح أثقال مطاطية مقاس 2 بوصة للبار الأولمبي، ألواح رفع الأثقال منخفضة الارتداد لصالة الألعاب الرياضية المنزلية، سوداء 62 دولارًا مع شحن مجاني في وول مارت",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "sv": "SAMMANKOPPLINGSBARA VIKTSKIVOR 2 x 45 lb olympiska stötdämpande viktskivor, 2-tums gummiviktskivor för olympisk skivstång, viktskivor med låg studs för tyngdlyftning i hemmagymmet, svarta 62 $ FRI FRAKT på Walmart"
+  },
+  "antler icon backpack 20l (khaki green)": {
+   "en": "Antler Icon Backpack 20L (Khaki Green)",
+   "original": "Antler Icon Backpack 20L (Khaki Green)",
+   "src": "en",
+   "ar": "حقيبة ظهر أيقونية من أنتلر بسعة 20 لترًا (أخضر كاكي)",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "sv": "Antler Icon-ryggsäck 20 l (khakigrön)"
+  },
+  "clinique take the day off make-up remover for lids, lashes & lips 125ml": {
+   "en": "Clinique Take The Day Off Make-Up Remover for Lids, Lashes & Lips 125ml",
+   "original": "Clinique Take The Day Off Make-Up Remover for Lids, Lashes & Lips 125ml",
+   "src": "en",
+   "ar": "مزيل مكياج الجفون والرموش والشفاه من كلينيك 125 مل",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "sv": "Clinique Take The Day Off Make-Up Remover for Lids, Lashes & Lips 125 ml"
+  },
+  "women's thermal underwear long johns set (fleece lined) w/ promo code $15.29 w/ prime": {
+   "en": "Women's Thermal Underwear Long Johns Set (Fleece Lined) w/ Promo Code $15.29 w/ Prime",
+   "original": "Women's Thermal Underwear Long Johns Set (Fleece Lined) w/ Promo Code $15.29 w/ Prime",
+   "src": "en",
+   "ar": "طقم ملابس داخلية حرارية طويلة للنساء (مبطنة بالفرو) مع رمز العرض 15.29 دولارًا مع Prime",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "sv": "Set med termiska långkalsonger för damer (fodrade med fleece) med rabattkod 15,29 $ med Prime"
+  },
+  "philips sonicare 4000 series hx4042/41 electric toothbrush (white, pressure sensor) - free c&c": {
+   "en": "Philips Sonicare 4000 Series HX4042/41 Electric Toothbrush (White, pressure sensor) - Free C&C",
+   "original": "Philips Sonicare 4000 Series HX4042/41 Electric Toothbrush (White, pressure sensor) - Free C&C",
+   "src": "en",
+   "ar": "فرشاة أسنان كهربائية فيليبس سونيكير سلسلة 4000 HX4042/41 (أبيض، مستشعر ضغط) - خدمة \"التقط من المتجر\" مجانًا",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "sv": "Philips Sonicare 4000-serien HX4042/41 eltandborste (vit, trycksensor) – Gratis klicka-och-hämta"
+  },
+  "men's fleece-lined thermal underwear set (long johns top & bottom) w/ promo code from $9 w/ prime": {
+   "en": "Men's Fleece-Lined Thermal Underwear Set (Long Johns Top & Bottom) w/ Promo Code from $9 w/ Prime",
+   "original": "Men's Fleece-Lined Thermal Underwear Set (Long Johns Top & Bottom) w/ Promo Code from $9 w/ Prime",
+   "src": "en",
+   "ar": "طقم ملابس داخلية حرارية مبطنة بالفليس للرجال (بنطال داخلي طويل وبلوزة) مع رمز ترويجي ابتداءً من 9 دولارات مع برايم",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "sv": "Set med termiska underkläder med fleecefoder för herr (långkalsonger och överdel) med rabattkod från 9 $ med Prime"
+  },
+  "sephora extra 20% off all scents: vacation body mist $9.60 & more + free shipping": {
+   "en": "Sephora Extra 20% Off All Scents: Vacation Body Mist $9.60 & More + Free Shipping",
+   "original": "Sephora Extra 20% Off All Scents: Vacation Body Mist $9.60 & More + Free Shipping",
+   "src": "en",
+   "ar": "خصم إضافي 20% من سيفورا على جميع العطور: بخاخ الجسم للعطلات بسعر 9.60 دولار وأكثر + شحن مجاني",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "sv": "Ytterligare 20 % rabatt på alla dofter hos Sephora: Vacation Body Mist 9,60 $ och mer + fri frakt"
+  },
+  "remington coconut smooth ionic hair dryer with diffuser d5901 - free c&c": {
+   "en": "Remington Coconut Smooth Ionic Hair Dryer with Diffuser D5901 - Free C&C",
+   "original": "Remington Coconut Smooth Ionic Hair Dryer with Diffuser D5901 - Free C&C",
+   "src": "en",
+   "ar": "مجفف شعر ريمنجتون كوكو نات سموث أيونيك مع موزع D5901 - خدمة \"التقط من المتجر\" مجانًا",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "sv": "Remington Coconut Smooth Ionic hårtork med diffuser D5901 – Gratis klicka-och-hämta"
+  },
+  "karl lagerfeld paris adele small bucket handbag $74.25 (62% off, reg $198) at macy's": {
+   "en": "KARL LAGERFELD PARIS Adele Small Bucket Handbag $74.25 (62% Off, Reg $198) at Macy's",
+   "original": "KARL LAGERFELD PARIS Adele Small Bucket Handbag $74.25 (62% Off, Reg $198) at Macy's",
+   "src": "en",
+   "ar": "حقيبة يد صغيرة من نوع باكت من مجموعة أديل من كارل لاغرفيلد باريس بسعر 74.25 دولارًا (خصم 62%، السعر الأصلي 198 دولارًا) في مايزيز",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "sv": "KARL LAGERFELD PARIS Adele liten hinkväska 74,25 $ (62 % rabatt, ord. pris 198 $) hos Macy's"
+  },
+  "$69.00: michael kors jet set large crossbody bag, black saffiano leather, gold-tone hardware": {
+   "en": "$69.00: Michael Kors Jet Set Large Crossbody Bag, Black Saffiano Leather, Gold-Tone Hardware",
+   "original": "$69.00: Michael Kors Jet Set Large Crossbody Bag, Black Saffiano Leather, Gold-Tone Hardware",
+   "src": "en",
+   "ar": "69.00 دولارًا: حقيبة كروس كبيرة من مجموعة جيت سيت من مايكل كورس، جلد سافيانو أسود، إكسسوارات ذهبية اللون",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "sv": "69,00 $: Michael Kors Jet Set stor crossbody-väska, svart saffianoläder, guldfärgade detaljer"
+  },
+  "samsonite 24\" omni 2 hardside expandable spinner wheel luggage (teal) $65 & more + free s&h w/ prime": {
+   "en": "Samsonite 24\" Omni 2 Hardside Expandable Spinner Wheel Luggage (Teal) $65 & More + Free S&H w/ Prime",
+   "original": "Samsonite 24\" Omni 2 Hardside Expandable Spinner Wheel Luggage (Teal) $65 & More + Free S&H w/ Prime",
+   "src": "en",
+   "ar": "حقيبة سفر سامسونايت 24 بوصة Omni 2 صلبة الجوانب قابلة للتوسيع بعجلات دوارة (فيروزي) 65 دولارًا وأكثر + شحن وتوصيل مجاني مع برايم",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "sv": "Samsonite 24\" Omni 2 Hardside utdragbar resväska med spinnerhjul (turkos) 65 $ och mer + fri frakt och hantering med Prime"
+  },
+  "saco de dormir c.a.m.p. - xd 200": {
+   "original": "Saco de Dormir C.A.M.P. - XD 200",
+   "src": "es",
+   "en": "C.A.M.P. Sleeping Bag - XD 200",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "كيس النوم C.A.M.P. - XD 200",
+   "sv": "C.A.M.P. sovsäck – XD 200"
+  },
+  "casco ciclismo bollé avio pure mips": {
+   "original": "Casco Ciclismo bollé Avio Pure MIPS",
+   "src": "es",
+   "en": "Bollé Avio Pure MIPS Cycling Helmet",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "خوذة ركوب الدراجات بوليي أفيو بيور MIPS",
+   "sv": "Bollé Avio Pure MIPS cykelhjälm"
+  },
+  "bolso bandolera impermeable": {
+   "original": "Bolso Bandolera Impermeable",
+   "src": "es",
+   "en": "Waterproof Crossbody Bag",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "حقيبة كروس مقاومة للماء",
+   "sv": "Vattentät axelremsväska"
+  },
+  "saco de dormir ultraligero travel bird": {
+   "original": "Saco de Dormir Ultraligero Travel Bird",
+   "src": "es",
+   "en": "Travel Bird Ultralight Sleeping Bag",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "كيس النوم خفيف الوزن للغاية ترافل بيرد",
+   "sv": "Travel Bird ultralätt sovsäck"
+  },
+  "botella térmica con pajita para niños 500ml acero inoxidable doble pared": {
+   "original": "Botella Térmica con pajita para Niños 500ml Acero Inoxidable Doble Pared",
+   "src": "es",
+   "en": "500ml Double-Wall Stainless Steel Thermal Bottle with Straw for Kids",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "زجاجة حرارية مع ماصة للأطفال 500 مل من الفولاذ المقاوم للصدأ بجدار مزدوج",
+   "sv": "Termosflaska med sugrör för barn 500 ml rostfritt stål med dubbla väggar"
+  },
+  "garmin forerunner 165, reloj inteligente para correr con gps, blanco pantalla táctil amoled": {
+   "original": "Garmin Forerunner 165, Reloj Inteligente para Correr con GPS, Blanco Pantalla Táctil AMOLED",
+   "src": "es",
+   "en": "Garmin Forerunner 165, GPS Running Smartwatch, White AMOLED Touchscreen",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "غارمين فورerunner 165، ساعة ذكية للجري مزودة بنظام تحديد المواقع العالمي (GPS)، بيضاء بشاشة لمس AMOLED",
+   "sv": "Garmin Forerunner 165, smartklocka för löpning med GPS, vit AMOLED-pekskärm"
+  },
+  "lego speed champions - zeitmaschine aus zurück in die zukunft (77256) durch füllartikel [amazon haul]": {
+   "original": "LEGO Speed Champions - Zeitmaschine aus Zurück in die Zukunft (77256) durch Füllartikel [Amazon Haul]",
+   "src": "de",
+   "en": "LEGO Speed Champions – Time Machine from Back to the Future (77256) with filler items [Amazon Haul]",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "ليغو سبيد تشامبيونز - آلة الزمن من فيلم العودة إلى المستقبل (77256) من خلال منتجات التعبئة [Amazon Haul]",
+   "sv": "LEGO Speed Champions – Tidsmaskin från Tillbaka till framtiden (77256) genom fyllnadsartikel [Amazon Haul]"
+  },
+  "jajko kinder niespodzianka 20 g cena przy zakupie 4 @lidl": {
+   "original": "Jajko Kinder Niespodzianka 20 g cena przy zakupie 4 @Lidl",
+   "src": "pl",
+   "en": "Kinder Surprise Egg 20 g price when buying 4 @Lidl",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "بيضة كيندر سربرايز 20 جم السعر عند شراء 4 @Lidl",
+   "sv": "Kinderägg med överraskning 20 g pris vid köp av 4 @Lidl"
+  },
+  "sélection de jeans levi's homme en promotion : 511 slim, 512, 502 taper, 501 '54 - tailles limitées": {
+   "original": "Sélection de jeans Levi's homme en promotion : 511 Slim, 512, 502 Taper, 501 '54 - Tailles limitées",
+   "src": "fr",
+   "en": "Selection of Levi's men's jeans on sale: 511 Slim, 512, 502 Taper, 501 '54 - Limited sizes",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "مجموعة من بناطيل جينز ليفي'ز للرجال في عروض ترويجية: 511 بقصة ضيقة، 512، 502 بقصة مستدقة، 501 '54 - مقاسات محدودة",
+   "sv": "Urval av Levi's jeans för herr på rea: 511 Slim, 512, 502 Taper, 501 '54 – Begränsade storlekar"
+  },
+  "kask rowerowy mtb giro source mips, rozmiary s, m i l, z kodem kubica": {
+   "original": "Kask rowerowy MTB Giro Source MIPS, rozmiary S, M i L, z kodem KUBICA",
+   "src": "pl",
+   "en": "Giro Source MIPS MTB bike helmet, sizes S, M and L, with KUBICA code",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "خوذة دراجات جبلية جيرو سورس MIPS، المقاسات S وM وL، مع رمز KUBICA",
+   "sv": "Giro Source MIPS MTB-cykelhjälm, storlekarna S, M och L, med koden KUBICA"
+  },
+  "chaqueta de esquí quechua 500 long de mujer por 44,99 € y dos modelos más de nieve en decathlon": {
+   "original": "Chaqueta de esquí Quechua 500 Long de mujer por 44,99 € y dos modelos más de nieve en Decathlon",
+   "src": "es",
+   "en": "Quechua 500 Long women's ski jacket for €44.99 and two more snow models at Decathlon",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "جاكيت تزلج كويتشوا 500 لونج للنساء بسعر 44.99 يورو واثنان من موديلات الثلج الأخرى في دكاتلون",
+   "sv": "Quechua 500 Long skidjacka för damer för 44,99 € och två andra vintermodeller på Decathlon"
+  },
+  "lego icons 11380 rower szosowy": {
+   "original": "LEGO Icons 11380 Rower Szosowy",
+   "src": "pl",
+   "en": "LEGO Icons 11380 Road Bike",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "ليغو آيكونز 11380 دراجة هوائية للطرق",
+   "sv": "LEGO Icons 11380 Racercykel"
+  },
+  "nearbyk schlussverkauf: e-bikes bis zu 65 % reduziert, ab 649 € inkl. versand + 50 € extra-rabatt (sale50)": {
+   "original": "NEARBYK Schlussverkauf: E-Bikes bis zu 65 % reduziert, ab 649 € inkl. Versand + 50 € Extra-Rabatt (SALE50)",
+   "src": "de",
+   "en": "NEARBYK Clearance Sale: E-bikes reduced by up to 65%, starting at €649 incl. Shipping + €50 extra discount (SALE50)",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "تخفيضات NEARBYK: خصم يصل إلى 65% على الدراجات الكهربائية، بدءًا من 649 يورو شاملة الشحن + خصم إضافي بقيمة 50 يورو (SALE50)",
+   "sv": "NEARBYK-utförsäljning: Elcyklar med upp till 65 % rabatt, från 649 € inkl. Frakt + 50 € extra rabatt (SALE50)"
+  },
+  "chandal hummel para hombre disponible en varios colores (tallas desde xs hasta xxl)": {
+   "original": "Chandal Hummel para hombre disponible en varios colores (tallas desde XS hasta XXL)",
+   "src": "es",
+   "en": "Hummel tracksuit for men available in various colors (sizes from XS to XXL)",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "بدلة رياضية من هومل للرجال متوفرة بألوان مختلفة (مقاسات من XS إلى XXL)",
+   "sv": "Hummel-träningsdräkt för herr finns i flera färger (storlekar från XS till XXL)"
+  },
+  "polaire de randonnée montagne quechua mh500 - tailles s à 3xl": {
+   "original": "Polaire de randonnée montagne Quechua MH500 - tailles S à 3XL",
+   "src": "fr",
+   "en": "Quechua MH500 Mountain Hiking Fleece - Sizes S to 3XL",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "جاكيت صوف للتنزه في الجبال من كويتشوا MH500 - المقاسات من S إلى 3XL",
+   "sv": "Fleecejacka för vandring i bergen Quechua MH500 – storlekarna S till 3XL"
+  },
+  "poussette combiné cybex pack naissance eos 3-en-1": {
+   "original": "Poussette combiné Cybex Pack naissance EOS 3-en-1",
+   "src": "fr",
+   "en": "Cybex EOS 3-in-1 Newborn Travel System Stroller",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "عربة أطفال كومبو سايبكس باك نايس EOS 3 في 1",
+   "sv": "Kombinerad barnvagn Cybex Pack naissance EOS 3-i-1"
+  },
+  "bracelet lacoste à maillons - acier inoxydable": {
+   "original": "Bracelet Lacoste à maillons - Acier inoxydable",
+   "src": "fr",
+   "en": "Lacoste Link Bracelet - Stainless Steel",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "سوار لاكوست بحلقات - فولاذ مقاوم للصدأ",
+   "sv": "Lacoste-armband med länkar – Rostfritt stål"
+  },
+  "zestaw french avenue: liquid brun 100ml + vulcan feu 100ml | perfumy (dusk till dawn set)": {
+   "original": "Zestaw French Avenue: Liquid Brun 100ml + Vulcan Feu 100ml | perfumy (Dusk Till Dawn Set)",
+   "src": "pl",
+   "en": "French Avenue Set: Liquid Brun 100 ml + Vulcan Feu 100 ml | Perfume (Dusk Till Dawn Set)",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "مجموعة فرينش أفينيو: ليكويد برون 100 مل + فولكان فو 100 مل | عطور (مجموعة Dusk Till Dawn)",
+   "sv": "French Avenue-set: Liquid Brun 100 ml + Vulcan Feu 100 ml | parfym (Dusk Till Dawn Set)"
+  },
+  "[decathlon abholung] wedze bl500 skiunterhemd für kinder, 113–172 cm, rauchschwarz für 8,99 € | 13,98 € mit versand": {
+   "original": "[Decathlon Abholung] WEDZE BL500 Skiunterhemd für Kinder, 113–172 cm, rauchschwarz für 8,99 € | 13,98 € mit Versand",
+   "src": "de",
+   "en": "[Decathlon Pickup] WEDZE BL500 Kids' Base Layer Ski Top, 113–172 cm, Smoke Black for €8.99 | €13.98 with shipping",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "[استلام من ديكاتلون] قميص داخلي للتزلج للأطفال WEDZE BL500، 113–172 سم، أسود دخاني بسعر 8.99 يورو | 13.98 يورو مع الشحن",
+   "sv": "[Decathlon-upphämtning] WEDZE BL500 Skidunderställströja för barn, 113–172 cm, röksvart för 8,99 € | 13,98 € med frakt"
+  },
+  "yves saint laurent black opium | woda perfumowana 50ml - 229,99zł // 30ml - 169,99zł": {
+   "original": "Yves Saint Laurent Black Opium | woda perfumowana 50ml - 229,99zł // 30ml - 169,99zł",
+   "src": "pl",
+   "en": "Yves Saint Laurent Black Opium | Eau de Parfum 50 ml – PLN 229.99 // 30 ml – PLN 169.99",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "إيف سان لوران بلاك أوبيوم | عطر 50 مل - 229.99 زلوتي // 30 مل - 169.99 زلوتي",
+   "sv": "Yves Saint Laurent Black Opium | Eau de Parfum 50 ml – 229,99 zł // 30 ml – 169,99 zł"
+  },
+  "veste randonnée imperméable homme quechua nh500 - marron ou vert, 5000mm, coutures étanchées, 4 poches, 480g, s à 4xl": {
+   "original": "Veste Randonnée Imperméable Homme Quechua NH500 - Marron ou Vert, 5000mm, Coutures Étanchées, 4 Poches, 480g, S à 4XL",
+   "src": "fr",
+   "en": "Quechua NH500 Men's Waterproof Hiking Jacket - Brown or Green, 5000 mm, Taped Seams, 4 Pockets, 480 g, S to 4XL",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "جاكيت المشي لمسافات طويلة المقاوم للماء للرجال من كويتشوا NH500 - بني أو أخضر، 5000 مم، درزات مقاومة للماء، 4 جيوب، 480 جم، من مقاس S إلى 4XL",
+   "sv": "Quechua NH500 vattentät vandringsjacka för herr – brun eller grön, 5 000 mm, tejpade sömmar, 4 fickor, 480 g, S till 4XL"
+  },
+  "spodnie wspinaczkowe trekkingowe górskie turystyczne damskie simond vertika": {
+   "original": "Spodnie wspinaczkowe trekkingowe górskie turystyczne damskie Simond Vertika",
+   "src": "pl",
+   "en": "Simond Vertika women's climbing, trekking, mountain, and hiking pants",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "بنطال نسائي للتسلق والمشي لمسافات طويلة والجبال والسياحة سيموند فيرتيكا",
+   "sv": "Damklätterbyxor för vandring och bergsbestigning Simond Vertika"
+  },
+  "doudoune enfant schott nyc utah2b jacket - taille 10 ans": {
+   "original": "Doudoune Enfant Schott NYC Utah2b Jacket - Taille 10 ans",
+   "src": "fr",
+   "en": "Schott NYC Utah2b Jacket Children's Down Jacket - Size 10 years",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "جاكيت منفوخ للأطفال من شوت إن واي سي يوتاه 2 بي - مقاس 10 سنوات",
+   "sv": "Schott NYC Utah2b Jacket – dunjacka för barn – storlek 10 år"
+  },
+  "supernova m99 mini pro 25 e-bike led-scheinwerfer | 1.150 lumen | 260 lux | fernlicht | stvzo | oem": {
+   "original": "Supernova M99 Mini Pro 25 E-Bike LED-Scheinwerfer | 1.150 Lumen | 260 Lux | Fernlicht | StVZO | OEM",
+   "src": "de",
+   "en": "Supernova M99 Mini Pro 25 E-Bike LED Headlight | 1,150 lumens | 260 lux | High beam | StVZO | OEM",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "مصباح أمامي LED للدراجات الكهربائية سوبرنوفا M99 ميني برو 25 | 1150 لومن | 260 لوكس | ضوء عالي | معتمد من لائحة ترخيص حركة المركبات على الطرق (StVZO) | الشركة المصنعة للمعدات الأصلية (OEM)",
+   "sv": "Supernova M99 Mini Pro 25 LED-strålkastare för elcykel | 1 150 lumen | 260 lux | Helljus | StVZO | OEM"
+  },
+  "polo côtelé en laine mérinos mélangée uniqlo pour femme - maille 3d, tailles du xxs au xxl, 5 coloris": {
+   "original": "Polo Côtelé en Laine Mérinos Mélangée Uniqlo pour Femme - Maille 3D, Tailles du XXS au XXL, 5 coloris",
+   "src": "fr",
+   "en": "Uniqlo Women's Merino Wool Blend Ribbed Polo Shirt - 3D Knit, Sizes XXS to XXL, 5 Colors",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "تيشيرت بولو من صوف المارينو المخلوط من UNIQLO للنساء - تريكو ثلاثي الأبعاد، مقاسات من XXS إلى XXL، 5 ألوان",
+   "sv": "Uniqlo ribbad pikétröja i merinoullblandning för dam – 3D-stickad, storlekar från XXS till XXL, 5 färger"
+  },
+  "adidas originals reflective trefoil rucksack für 13,95€ inkl. versand (jd sports)": {
+   "original": "adidas Originals Reflective Trefoil Rucksack für 13,95€ inkl. Versand (JD Sports)",
+   "src": "de",
+   "en": "adidas Originals Reflective Trefoil Backpack for €13.95 incl. shipping (JD Sports)",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "حقيبة ظهر أديداس أوريجينالز ريفليكتيف تريفويل بسعر 13.95 يورو شاملة الشحن (جي دي سبورتس)",
+   "sv": "adidas Originals Reflective Trefoil-ryggsäck för 13,95 € inkl. frakt (JD Sports)"
+  },
+  "cb + payback + paypal shark flexstyle 5-in-1 haarstyler & haartrockner - beige hd446sleu": {
+   "original": "CB + Payback + Paypal Shark FlexStyle 5-in-1 Haarstyler & Haartrockner - Beige HD446SLEU",
+   "src": "de",
+   "en": "CB + Payback + PayPal Shark FlexStyle 5-in-1 Hair Styler & Hair Dryer – Beige HD446SLEU",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "CB + Payback + Paypal Shark FlexStyle 5 في 1 جهاز تصفيف الشعر ومجفف الشعر - بيج HD446SLEU",
+   "sv": "CB + Payback + Paypal Shark FlexStyle 5-i-1 hårstylare och hårtork – beige HD446SLEU"
+  },
+  "born this way ethereal light concealer - korektor pod oczy odcień chocolate truffle": {
+   "original": "Born This Way Ethereal Light Concealer - Korektor pod oczy odcień Chocolate Truffle",
+   "src": "pl",
+   "en": "Born This Way Ethereal Light Concealer - Under-Eye Concealer in Chocolate Truffle Shade",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "Born This Way Ethereal Light Concealer - كونسيلر تحت العين بدرجة لون شوكولاتة ترافل",
+   "sv": "Born This Way Ethereal Light Concealer – Concealer för området under ögonen, nyans Chocolate Truffle"
+  },
+  "(douglas) sol de janeiro brazilian crush sol & cheer set": {
+   "original": "(Douglas) Sol de Janeiro Brazilian Crush Sol & Cheer Set",
+   "src": "nl",
+   "en": "(Douglas) Sol de Janeiro Brazilian Crush Sol & Cheer Set",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "(دوجلاس) مجموعة Sol de Janeiro Brazilian Crush Sol & Cheer",
+   "sv": "(Douglas) Sol de Janeiro Brazilian Crush Sol & Cheer-set"
+  },
+  "michael kors - skórzana torebka typu tote/shopper": {
+   "original": "Michael Kors - skórzana torebka typu tote/shopper",
+   "src": "pl",
+   "en": "Michael Kors - Leather Tote/Shopper Bag",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "مايكل كورس - حقيبة يد جلدية من نوع توت/شوبر",
+   "sv": "Michael Kors – handväska i läder av typen tote/shopper"
+  },
+  "skechers slade ultra ronan schoenen voor heren": {
+   "original": "Skechers Slade Ultra Ronan schoenen voor heren",
+   "src": "nl",
+   "en": "Skechers Slade Ultra Ronan shoes for men",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "حذاء سكيتشرز سلايد ألترا رونان للرجال",
+   "sv": "Skechers Slade Ultra Ronan-skor för herr"
+  },
+  "plecak na co dzień / na laptopa icepeak glenville 26l (czarny) @ lounge by zalando": {
+   "original": "Plecak na co dzień / na laptopa Icepeak Glenville 26L (czarny) @ Lounge by Zalando",
+   "src": "pl",
+   "en": "Icepeak Glenville 26L Everyday / Laptop Backpack (Black) @ Lounge by Zalando",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "حقيبة ظهر للاستخدام اليومي / لحمل الكمبيوتر المحمول Icepeak Glenville 26L (أسود) @ Lounge by Zalando",
+   "sv": "Icepeak Glenville 26L vardags-/laptopryggsäck (svart) @ Lounge by Zalando"
+  },
+  "sac à main brown michael khors laila satchel": {
+   "original": "Sac à main Brown Michael Khors Laila Satchel",
+   "src": "fr",
+   "en": "Michael Kors Laila Brown Satchel Handbag",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "حقيبة يد براون مايكل كورس لايلا ساتشيل",
+   "sv": "Handväska Brown Michael Kors Laila Satchel"
+  },
+  "sportspar puma xmas sale mit viele trikots, formula 1 hoodies und mehr z.b. formula 1 puma essentials logo f1 herren hoodie für 30,99€": {
+   "original": "Sportspar Puma Xmas Sale mit viele Trikots, Formula 1 Hoodies und mehr z.B. Formula 1 PUMA Essentials Logo F1 Herren Hoodie für 30,99€",
+   "src": "de",
+   "en": "Sportspar Puma Xmas Sale with lots of jerseys, Formula 1 hoodies and more, e.g., the Formula 1 PUMA Essentials Logo F1 Men's Hoodie for €30.99",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "تخفيضات عيد الميلاد من سبورتسبار بوما على العديد من القمصان وبلوزات هودي الفورمولا 1 وغيرها، على سبيل المثال بلوزة هودي رجالي بوما إسنشيالز بشعار الفورمولا 1 بسعر 30.99 يورو",
+   "sv": "Sportspar Puma Xmas Sale med många tröjor, Formula 1-huvtröjor och mer, t.ex. Formula 1 PUMA Essentials Logo F1 huvtröja för herr för 30,99 €"
+  },
+  "sélection de valises burton en promotion - ex : valise rigide burton low cost liverpool - burgundy (47 × 32 × 20 cm)": {
+   "original": "Sélection de valises Burton en promotion - Ex : Valise rigide Burton Low Cost Liverpool - Burgundy (47 × 32 × 20 cm)",
+   "src": "fr",
+   "en": "Selection of Burton suitcases on sale - E.g.: Burton Low Cost Liverpool hard-shell suitcase - Burgundy (47 × 32 × 20 cm)",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "مجموعة مختارة من حقائب السفر من برتون بأسعار مخفضة - مثال: حقيبة سفر صلبة من برتون بسعر منخفض ليفربول - لون عنابي (47 × 32 × 20 سم)",
+   "sv": "Utvalda Burton-resväskor på rea – t.ex. Burton Low Cost Liverpool hård resväska – Burgundy (47 × 32 × 20 cm)"
+  },
+  "valise cabine eastpak transverz s - 42l, souple à roulettes, noir": {
+   "original": "Valise Cabine Eastpak Transverz S - 42L, Souple à Roulettes, Noir",
+   "src": "fr",
+   "en": "Eastpak Transverz S Carry-On Suitcase - 42L, Soft-Sided with Wheels, Black",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "حقيبة المقصورة إيستباك ترانفيرز S - 42 لترًا، ناعمة بعجلات، سوداء",
+   "sv": "Eastpak Transverz S kabinväska – 42 l, mjuk med hjul, svart"
+  },
+  "[alina-cosmetics] prada l'homme eau de toilette | 50ml für 50,07 €": {
+   "original": "[Alina-Cosmetics] Prada L'Homme Eau de Toilette | 50ml für 50,07 €",
+   "src": "de",
+   "en": "[Alina-Cosmetics] Prada L'Homme Eau de Toilette | 50 ml for €50.07",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "[ألينا كوزميتيكس] عطر برادا لوم أو دو تواليت | 50 مل بسعر 50.07 يورو",
+   "sv": "[Alina-Cosmetics] Prada L'Homme Eau de Toilette | 50 ml för 50,07 €"
+  },
+  "[sammeldeal] t3 premium lockenstäbe und glätteisen bei tk maxx ab 59,99 € | twirl convertible, curl id und lucea id": {
+   "original": "[SAMMELDEAL] T3 Premium Lockenstäbe und Glätteisen bei TK Maxx ab 59,99 € | Twirl Convertible, Curl ID und Lucea ID",
+   "src": "de",
+   "en": "[BUNDLE DEAL] T3 Premium Curling Irons and Straighteners at TK Maxx from €59.99 | Twirl Convertible, Curl ID and Lucea ID",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "[عرض تجميعي] مكاوي تجعيد الشعر ومكاوي فرد الشعر T3 بريميوم من تي كيه ماكس بدءًا من 59.99 يورو | تويرل كونفيرتيبل، كيرل آي دي، لوسيا آي دي",
+   "sv": "[SAMLINGSDEAL] T3 Premium-locktänger och plattänger hos TK Maxx från 59,99 € | Twirl Convertible, Curl ID och Lucea ID"
+  },
+  "adidas men's terrex skychaser ax5 wandelschoenen, shadow olive (niet gore-tex)": {
+   "original": "adidas Men's Terrex Skychaser Ax5 Wandelschoenen, Shadow Olive (Niet GORE-TEX)",
+   "src": "nl",
+   "en": "adidas Men's Terrex Skychaser Ax5 Hiking Shoes, Shadow Olive (Not GORE-TEX)",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "حذاء المشي تيريكس سكاي تشيسر Ax5 للرجال من أديداس، لون زيتوني داكن (غير مصنوع من قماش الجور-تيكس)",
+   "sv": "adidas Terrex Skychaser Ax5 vandringsskor för herr, Shadow Olive (inte GORE-TEX)"
+  },
+  "zestawienie torby i plecaki (np. silver monkey trippack plecak na laptopa 15,6\" za 79 zł) więcej w opisie @ x-kom": {
+   "original": "Zestawienie torby i plecaki (np. Silver Monkey TripPack plecak na laptopa 15,6\" za 79 zł) więcej w opisie @ x-kom",
+   "src": "pl",
+   "en": "Selection of bags and backpacks (e.g., Silver Monkey TripPack 15.6\" laptop backpack for PLN 79) – more details in the description @ x-kom",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "مجموعة حقائب وحقائب ظهر (على سبيل المثال، حقيبة ظهر Silver Monkey TripPack للكمبيوتر المحمول مقاس 15.6 بوصة بسعر 79 زلوتي) المزيد في الوصف @ x-kom",
+   "sv": "Kombination av väska och ryggsäckar (t.ex. Silver Monkey TripPack ryggsäck för 15,6\" laptop för 79 PLN) mer i beskrivningen @ x-kom"
+  },
+  "15% extra rabatt auf ausgewählte bereits reduzierte gesichtspflege produkte von medicube k-beauty z.b. triple collagen creme 50g (prime)": {
+   "original": "15% Extra Rabatt auf ausgewählte bereits reduzierte Gesichtspflege Produkte von medicube K-Beauty z.B. Triple Collagen Creme 50g (Prime)",
+   "src": "de",
+   "en": "15% extra discount on selected already reduced facial care products from medicube K-Beauty, e.g. Triple Collagen Cream 50g (Prime)",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "خصم إضافي بنسبة 15% على منتجات العناية بالبشرة المختارة من ميديكوب كيه-بيوتي والتي تم تخفيض أسعارها بالفعل، على سبيل المثال كريم تريبل كولاجين 50 جم (برايم)",
+   "sv": "15 % extra rabatt på utvalda redan nedsatta ansiktsvårdsprodukter från medicube K-Beauty, t.ex. Triple Collagen Cream 50 g (Prime)"
+  },
+  "[bestsecret] michael kors heather xs damen leder-umhängetasche | schwarz mit goldfarbenem kettenhenkel | 32s2g7hc0l (103,20 € ohne vsk)": {
+   "original": "[BESTSECRET] Michael Kors Heather XS Damen Leder-Umhängetasche | Schwarz mit goldfarbenem Kettenhenkel | 32S2G7HC0L (103,20 € ohne VSK)",
+   "src": "de",
+   "en": "[BESTSECRET] Michael Kors Heather XS Women's Leather Shoulder Bag | Black with Gold-Tone Chain Strap | 32S2G7HC0L (€103.20 excluding shipping costs)",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "[BESTSECRET] حقيبة كتف نسائية من الجلد من مايكل كورس هيذر مقاس XS | سوداء مع حزام سلسلة ذهبي اللون | 32S2G7HC0L (103.20 يورو بدون رسوم الشحن)",
+   "sv": "[BESTSECRET] Michael Kors Heather XS Axelremsväska i läder för damer | Svart med guldfärgat kedjehandtag | 32S2G7HC0L (103,20 € exkl. frakt)"
+  },
+  "adidas linear organizer umhängetasche in 3 farben erhältlich je 8,93€ (prime)": {
+   "original": "Adidas Linear Organizer Umhängetasche in 3 Farben erhältlich je 8,93€ (Prime)",
+   "src": "de",
+   "en": "Adidas Linear Organizer Shoulder Bag available in 3 colors for €8.93 each (Prime)",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "حقيبة كتف أديداس لينير أورجانايزر متوفرة بـ 3 ألوان بسعر 8.93 يورو لكل منها (برايم)",
+   "sv": "Adidas Linear Organizer axelväska finns i 3 färger för 8,93 € styck (Prime)"
+  },
+  "sac à main baguette - noir": {
+   "original": "Sac à main baguette - Noir",
+   "src": "fr",
+   "en": "Baguette Handbag – Black",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "حقيبة يد باجيت - أسود",
+   "sv": "Baguette-handväska – Svart"
+  },
+  "decathlon handbagage reis-/sporttas": {
+   "original": "Decathlon Handbagage Reis-/Sporttas",
+   "src": "nl",
+   "en": "Decathlon Carry-on Luggage Travel/Sports Bag",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "حقيبة يد/حقيبة سفر/حقيبة رياضية من ديكاتلون",
+   "sv": "Decathlon handbagage Rese-/sportväska"
+  },
+  "tommy hilfiger crossbody bag daily – creme - handtasche (kunstleder, 28x8x13,5 cm, abnehmbarer tragegurt, reißverschluss & monogramm-logo)": {
+   "original": "Tommy Hilfiger Crossbody Bag Daily – Creme - Handtasche (Kunstleder, 28x8x13,5 cm, abnehmbarer Tragegurt, Reißverschluss & Monogramm-Logo)",
+   "src": "de",
+   "en": "Tommy Hilfiger Daily Crossbody Bag – Cream – Handbag (Faux Leather, 28x8x13.5 cm, Detachable Shoulder Strap, Zipper & Monogram Logo)",
+   "updated_at": "2026-12-20T17:56:35.853338+00:00",
+   "ar": "حقيبة كروس دايلي من تومي هيلفيغر – كريمي - حقيبة يد (جلد صناعي، 28 × 8 × 13.5 سم، حزام حمل قابل للإزالة، سحاب وشعار أحرف اسم العلامة التجارية)",
+   "sv": "Tommy Hilfiger Crossbody Bag Daily – Creme – Handväska (konstläder, 28 x 8 x 13,5 cm, avtagbar axelrem, dragkedja och monogramlogotyp)"
   }
  }
 }
