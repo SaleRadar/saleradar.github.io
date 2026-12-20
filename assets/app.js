@@ -5,7 +5,7 @@
 const I18N = {
   en: {
     browse:"Browse", outfits:"Outfits", saved:"Saved", alerts:"Watchlist", me:"Me",
-    homeIntro:"SaleRadar collects fashion, beauty, sports and kids deals across Europe. You buy at the original store — SaleRadar is free to use.", telegram:"Telegram channel",
+    homeIntro:"Europe fashion, beauty & sports deals — buy at the original store, free to use.", telegram:"Telegram channel",
     searchPh:"Search brands, products…", newBadge:"NEW",
     outfitBannerTitle:"Build a full outfit",
     outfitBannerText:"Combine today's discounted picks into a complete look — in seconds.",
@@ -85,7 +85,7 @@ const I18N = {
   },
   ar: {
     browse:"تصفح", outfits:"إطلالات", saved:"المحفوظة", alerts:"المتابعة", me:"حسابي",
-    homeIntro:"SaleRadar يجمع عروض الأزياء والجمال والرياضة والأطفال من أوروبا. الشراء يتم عند المتجر الأصلي، واستخدام SaleRadar مجاني.", telegram:"قناة Telegram",
+    homeIntro:"عروض أوروبا للأزياء والجمال والرياضة — الشراء عند المتجر الأصلي، ومجاناً.", telegram:"قناة Telegram",
     searchPh:"ابحث عن ماركات ومنتجات…", newBadge:"جديد",
     outfitBannerTitle:"ابنِ إطلالة كاملة",
     outfitBannerText:"اجمع مختارات اليوم المخفضة في إطلالة كاملة — بثوانٍ.",
@@ -165,7 +165,7 @@ const I18N = {
   },
   sv: {
     browse:"Bläddra", outfits:"Outfits", saved:"Sparat", alerts:"Bevakning", me:"Jag",
-    homeIntro:"SaleRadar samlar fynd inom mode, skönhet, sport och barn i Europa. Du köper hos originalbutiken — SaleRadar är gratis att använda.", telegram:"Telegram-kanal",
+    homeIntro:"Mode-, skönhets- och sportfynd i Europa — köp hos originalbutiken, gratis.", telegram:"Telegram-kanal",
     searchPh:"Sök märken, produkter…", newBadge:"NYTT",
     outfitBannerTitle:"Bygg en hel outfit",
     outfitBannerText:"Kombinera dagens rabatterade fynd till en komplett look — på sekunder.",
@@ -954,8 +954,7 @@ function renderHeading() {
   }
   $("browseTitle").textContent = title;
   const chips = [];
-  if (state.department !== "all")
-    chips.push(["department", title]);
+  /* Department is shown by the chip row + heading — no duplicate pill. */
   if (state.brand !== "all") chips.push(["brand", state.brand]);
   if (state.minDiscount > 0) chips.push(["discount", state.minDiscount + "%+"]);
   if (state.quick !== "all") chips.push(["quick", t().quick[state.quick]]);
@@ -965,9 +964,7 @@ function renderHeading() {
   box.hidden = chips.length === 0;
   box.innerHTML = chips.map(([key, label]) =>
     `<button type="button" class="active-chip" data-clear-filter="${key}"
-      aria-label="${esc(t().clearFilters)}: ${esc(label)}">${esc(label)} <span aria-hidden="true">✕</span></button>`).join("") +
-    (chips.length ? `<button type="button" class="active-chip clear-all"
-      data-clear-filter="all">${esc(t().clearFilters)}</button>` : "");
+      aria-label="${esc(t().clearFilters)}: ${esc(label)}">${esc(label)} <span aria-hidden="true">✕</span></button>`).join("");
 }
 function clearAllFilters(push = true) {
   if (push) pushHistory();
@@ -1368,7 +1365,9 @@ function bindEvents() {
       state.department = dept; state.subcategory = "all";
       state.expandedDept = dept;
     }
-    state.brand = "all"; state.page = 1;
+    state.brand = "all"; state.query = ""; state.region = "all";
+    state.minDiscount = 0; state.quick = "all"; state.page = 1;
+    const si2 = $("searchInput"); if (si2) si2.value = "";
     goBrowse(); renderMenu(); renderBrowse();
     if (dept === "all") closeDrawerIfMobile();
   });
@@ -1562,11 +1561,16 @@ function bindEvents() {
   if (deptChips) deptChips.addEventListener("click", e => {
     const btn = e.target.closest("[data-dept-chip]"); if (!btn) return;
     const dept = btn.dataset.deptChip;
-    if (dept === state.department && state.subcategory === "all") return;
     pushHistory();
+    /* A department chip is a fresh start: clear every other filter
+       (search/discount/budget/region/brand) so the chip count always
+       matches the deals shown — leftover hidden filters caused
+       "Women 41" to render 0 results. */
     state.department = dept; state.subcategory = "all";
     state.expandedDept = dept === "all" ? null : dept;
-    state.brand = "all"; state.page = 1;
+    state.brand = "all"; state.query = ""; state.region = "all";
+    state.minDiscount = 0; state.quick = "all"; state.page = 1;
+    const si = $("searchInput"); if (si) si.value = "";
     renderMenu(); renderBrowse();
   });
   const profile = store.get("profile", {});
