@@ -62,6 +62,9 @@
     <button class="icon-btn small-btn" id="drawerClose" type="button" aria-label="Close">✕</button>
   </div>
   <nav class="side-menu-body" aria-label="Departments and filters">
+    <div class="dept-circles menu-circles" id="deptChips" role="tablist" aria-label="Departments"></div>
+    <h4 class="menu-title" data-i18n="quickTabsLabel">Quick views</h4>
+    <div class="chips wrap quick-tabs" id="quickTabs" role="tablist" aria-label="Quick views"></div>
     <h4 class="menu-title" data-i18n="departmentsTitle">Departments</h4>
     <div id="deptMenu"></div>
 
@@ -80,7 +83,12 @@
     <div class="menu-section-body" id="budgetSection" hidden><div id="budgetMenu"></div></div>
 
     <h4 class="menu-title menu-collapse"><button type="button" class="menu-collapse-btn" aria-expanded="false" aria-controls="brandSection"><span data-i18n="popularBrands">Popular brands</span><span class="collapse-arrow" aria-hidden="true">›</span></button></h4>
-    <div class="menu-section-body" id="brandSection" hidden><div id="brandMenu"></div></div>
+    <div class="menu-section-body" id="brandSection" hidden>
+      <section class="brand-strip menu-brand-strip" id="brandStrip" hidden aria-label="Known brands">
+        <span class="brand-strip-label" data-i18n="knownBrands">Known brands</span>
+        <div class="chips wrap brand-chips" id="brandChips" role="group" aria-label="Known brands"></div>
+      </section>
+      <div id="brandMenu"></div></div>
 
     <h4 class="menu-title" data-i18n="region">Region</h4>
     <div class="chips wrap" id="regionChips"></div>
@@ -141,17 +149,13 @@
       <input id="searchInput" type="search" autocomplete="off" data-i18n-ph="searchPh" placeholder="Search brands, products…">
     </div>
     <p class="home-intro" data-i18n="homeIntro">Europe fashion, beauty &amp; sports deals — buy at the original store, free to use.</p>
-    <div class="dept-circles" id="deptChips" role="tablist" aria-label="Departments"></div>
-    <div class="chips quick-tabs" id="quickTabs" role="tablist" aria-label="Quick views"></div>
-    <p class="ending-note" id="endingNote" hidden></p>
-    <div class="ticker" id="ticker" hidden dir="ltr" aria-label="Announcements">
-      <div class="ticker-track" id="tickerTrack"></div>
-    </div>
-    <section class="brand-strip" id="brandStrip" hidden aria-label="Known brands">
-      <span class="brand-strip-label" data-i18n="knownBrands">Known brands</span>
-      <div class="chips brand-chips" id="brandChips" role="group" aria-label="Known brands"></div>
+    <section class="hero-slider" id="heroSlider" hidden dir="ltr"
+      aria-roledescription="carousel" aria-label="Today's top deals">
+      <div class="hero-viewport" id="heroViewport">
+        <div class="hero-track" id="heroTrack"></div>
+      </div>
+      <div class="hero-dots" id="heroDots" role="tablist" aria-label="Top deals"></div>
     </section>
-    <p class="trust-line" data-i18n="trustLine">Ranked by discount, brand and your country — not by our commission.</p>
 
     <div class="season-banner" id="seasonBanner" hidden>
       <a class="season-banner-link" href="seasons.html">
@@ -161,17 +165,6 @@
       </a>
       <button class="season-banner-close" id="seasonBannerClose" type="button" aria-label="Dismiss">×</button>
     </div>
-
-
-
-
-    <section class="hero-slider" id="heroSlider" hidden dir="ltr"
-      aria-roledescription="carousel" aria-label="Today's top deals">
-      <div class="hero-viewport" id="heroViewport">
-        <div class="hero-track" id="heroTrack"></div>
-      </div>
-      <div class="hero-dots" id="heroDots" role="tablist" aria-label="Top deals"></div>
-    </section>
 
     <section class="featured-wrap" id="topDealsSection" hidden>
       <div id="featuredDeal"></div>
@@ -185,6 +178,7 @@
       <span class="result-count" id="resultCount"></span>
     </div>
     <div class="active-filters" id="activeFilters" hidden></div>
+    <p class="ending-note" id="endingNote" hidden></p>
 
     <div class="deal-grid" id="dealGrid" aria-live="polite"></div>
     <div class="empty-state" id="emptyState" hidden>

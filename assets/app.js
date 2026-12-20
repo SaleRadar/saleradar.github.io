@@ -104,7 +104,6 @@ const I18N = {
     quickTabsLabel:"Quick views", tabEndingSoon:"Ending soon",
     endingNote:"Oldest deals first — closest to leaving SaleRadar (deals are removed after 14 days). Each store sets its own end time, so check the price there.",
     trustLine:"Ranked by discount, brand and your country — not by our commission.",
-    tickerDeals:n=>n+" live deals across Europe", tickerNew:n=>n+" new in the last 24 hours",
     seasonBannerMore:"Sale seasons ›", seasonDismiss:"Dismiss",
     seasonBanners:{mellandagsreaTeaser:"Mellandagsrea starts 26 December — Sweden's big after-Christmas sale is coming.",mellandagsrea:"Mellandagsrea is on — Sweden's after-Christmas sale runs until 6 January. Each store sets its own dates.",january:"January sales are on across Europe — many stores clear winter stock this month.",summer:"Summer sales are on across Europe — many stores discount spring and summer stock now.",backToSchool:"Back-to-school season — kids' clothing, shoes and backpacks are often discounted now.",singlesDay:"Singles Day (11.11) is here — many online stores run short sales around 11 November.",blackFriday:"Black Friday week — many stores discount heavily this week. Check the final price at the store."},
     partnerStores:"Partner stores", codesTitle:"Discount codes", copyCode:"Copy code", codeCopied:"Copied \u2713", codeExpires:"Expires", codeNote:"Official codes from partner stores. Check terms at checkout.", brandsTitle:"Brands",
@@ -203,7 +202,6 @@ const I18N = {
     quickTabsLabel:"عروض سريعة", tabEndingSoon:"ينتهي قريباً",
     endingNote:"العروض الأقدم أولاً — الأقرب لمغادرة SaleRadar (تُحذف العروض بعد 14 يوماً). كل متجر يحدد وقت انتهائه بنفسه، فتحقق من السعر عنده.",
     trustLine:"يُرتَّب حسب الخصم والماركة وبلدك — لا حسب عمولتنا.",
-    tickerDeals:n=>n+" عرضاً حياً في أوروبا", tickerNew:n=>n+" عرضاً جديداً خلال آخر 24 ساعة",
     seasonBannerMore:"مواسم التخفيضات ›", seasonDismiss:"إغلاق",
     seasonBanners:{mellandagsreaTeaser:"تبدأ تخفيضات Mellandagsrea في 26 ديسمبر — تخفيضات ما بعد عيد الميلاد الكبرى في السويد قادمة.",mellandagsrea:"بدأت تخفيضات Mellandagsrea — تخفيضات ما بعد عيد الميلاد في السويد مستمرة حتى 6 يناير، وكل متجر يحدد مواعيده بنفسه.",january:"تخفيضات يناير جارية في أوروبا — متاجر كثيرة تصفّي بضاعة الشتاء هذا الشهر.",summer:"تخفيضات الصيف جارية في أوروبا — متاجر كثيرة تخفّض بضاعة الربيع والصيف الآن.",backToSchool:"موسم العودة إلى المدارس — ملابس الأطفال والأحذية والحقائب المدرسية غالباً ما تكون مخفّضة الآن.",singlesDay:"يوم العزّاب 11.11 وصل — متاجر إلكترونية كثيرة تقدّم تخفيضات قصيرة حول 11 نوفمبر.",blackFriday:"أسبوع الجمعة السوداء — متاجر كثيرة تقدّم خصومات كبيرة هذا الأسبوع، تحققوا من السعر النهائي عند المتجر."},
     partnerStores:"متاجر شريكة", codesTitle:"أكواد الخصم", copyCode:"انسخ الكود", codeCopied:"تم النسخ \u2713", codeExpires:"ينتهي", codeNote:"أكواد رسمية من المتاجر الشريكة. تحقق من الشروط عند الدفع.", brandsTitle:"الماركات",
@@ -302,7 +300,6 @@ const I18N = {
     quickTabsLabel:"Snabbvyer", tabEndingSoon:"Slutar snart",
     endingNote:"Äldsta fynden först — närmast att lämna SaleRadar (fynd tas bort efter 14 dagar). Varje butik sätter sin egen sluttid, så kontrollera priset där.",
     trustLine:"Sorterat efter rabatt, varumärke och ditt land — inte efter vår provision.",
-    tickerDeals:n=>n+" aktuella fynd i Europa", tickerNew:n=>n+" nya senaste dygnet",
     seasonBannerMore:"Reasäsonger ›", seasonDismiss:"Stäng",
     seasonBanners:{mellandagsreaTeaser:"Mellandagsrean börjar 26 december — Sveriges stora rea efter jul är på väg.",mellandagsrea:"Mellandagsrean är igång — pågår till 6 januari. Varje butik sätter sina egna datum.",january:"Januarirean är igång i Europa — många butiker rear ut vintervaror den här månaden.",summer:"Sommarrean är igång i Europa — många butiker rear vår- och sommarvaror nu.",backToSchool:"Skolstartssäsong — barnkläder, skor och ryggsäckar är ofta på rea nu.",singlesDay:"Singles Day (11.11) är här — många nätbutiker har korta reor runt 11 november.",blackFriday:"Black Friday-veckan — många butiker rear kraftigt den här veckan. Kontrollera slutpriset hos butiken."},
     partnerStores:"Partnerbutiker", codesTitle:"Rabattkoder", copyCode:"Kopiera kod", codeCopied:"Kopierad \u2713", codeExpires:"Gäller till", codeNote:"Officiella koder från partnerbutiker. Kontrollera villkoren i kassan.", brandsTitle:"Varumärken",
@@ -1137,9 +1134,10 @@ function renderQuickTabs() {
     note.textContent = t().endingNote;
   }
 }
-/* Department circles under search (SHEIN-style, Aso 2026-12-20):
-   visible entry to the six departments without opening the side
-   menu. Each circle shows the best discounted deal image in that
+/* Department circles at the top of the side menu (SHEIN-style,
+   Aso 2026-12-20; moved off the homepage the same evening so the
+   first screen stays clean). Each circle shows the best
+   discounted deal image in that
    department from the live catalogue, so pictures refresh with
    every import. "All deals" circle first, featured deal image.
    Tap behaviour is unchanged: fresh-start department filter. */
@@ -1220,8 +1218,8 @@ function renderDeptChips() {
     DEPARTMENTS.filter(d => counts[d] > 0)
       .map(d => deptCircle(d, t().departments[d], counts[d], allImg)).join("");
 }
-/* Known-brands strip under the department chips: one slim row so a
-   first-time visitor immediately sees names they recognise. Only
+/* Known-brands chips inside the side menu's Popular brands
+   section (moved off the homepage 2026-12-20 evening). Only
    brands with at least 3 live deals, generic marketplaces (Amazon…)
    excluded, at most 10, real counts. Tapping a chip filters browse
    to that brand (same brand filter as the side menu). */
@@ -1241,14 +1239,15 @@ function renderBrandStrip() {
       data-brand-chip="${esc(b)}" aria-pressed="${state.brand === b}">${esc(b)} <span class="chip-count">${counts[b]}</span></button>`).join("");
 }
 
-/* ---------- hero slider + moving ticker (Aso, 2026-12-20) ----------
-   SHEIN-style life on the homepage without clutter: a compact
-   auto-rotating banner of the strongest discounted known-brand
-   deals (tap opens the deal sheet) and a slim moving-text ticker
-   with honest announcements only — season, real deal count, real
-   new-today count, trust line. Both rebuild from the catalogue on
-   every import, show only on the unfiltered homepage, and respect
-   prefers-reduced-motion. */
+/* ---------- hero slider (Aso, 2026-12-20) ----------
+   Clean homepage (Aso, 2026-12-20 evening): search, intro, this
+   compact auto-rotating banner of the strongest discounted
+   known-brand deals (tap opens the deal sheet), slim season
+   banner, featured deal, grid. Department circles, quick tabs
+   and known brands live in the side menu; the moving ticker and
+   trust line left the homepage (trust line stays in the footer).
+   Rebuilds from the catalogue on every import, shows only on the
+   unfiltered homepage, respects prefers-reduced-motion. */
 let heroIndex = 0, heroCount = 0, heroTimer = null;
 let heroPaused = false, heroSignature = "";
 function heroDeals() {
@@ -1266,17 +1265,6 @@ function heroDeals() {
   pool.filter(isKnownBrand).forEach(take);
   if (picked.length < 4) pool.forEach(take);
   return picked;
-}
-function tickerItems() {
-  const items = [];
-  const season = currentSeason(new Date());
-  if (season && t().seasonBanners[season.key])
-    items.push(t().seasonBanners[season.key]);
-  items.push(t().tickerDeals(state.deals.length));
-  const fresh = state.deals.filter(isNew).length;
-  if (fresh > 0) items.push(t().tickerNew(fresh));
-  items.push(t().trustLine);
-  return items;
 }
 function reducedMotion() {
   return typeof window.matchMedia === "function" &&
@@ -1305,21 +1293,15 @@ function startHeroTimer() {
   }, 4200);
 }
 function renderHeroTicker(show) {
-  const ticker = $("ticker"), slider = $("heroSlider");
-  if (!ticker || !slider) return;
+  const slider = $("heroSlider");
+  if (!slider) return;
   const deals = show ? heroDeals() : [];
-  const items = show ? tickerItems() : [];
   const signature = [show, state.lang, state.country || "",
-    state.deals.length, items.join("|"),
+    state.deals.length,
     deals.map(d => d.url).join("|")].join("::");
-  ticker.hidden = !show || !items.length;
   slider.hidden = !show || !deals.length;
   if (signature === heroSignature) { startHeroTimer(); return; }
   heroSignature = signature;
-  const copy = hiddenCopy => `<span class="ticker-copy"${hiddenCopy ? ' aria-hidden="true"' : ""}>` +
-    items.map(x => `<span class="ticker-item" dir="auto">${esc(x)}</span>` +
-      `<span class="ticker-sep" aria-hidden="true">✦</span>`).join("") + "</span>";
-  $("tickerTrack").innerHTML = items.length ? copy(false) + copy(true) : "";
   heroCount = deals.length;
   heroIndex = 0;
   slider.setAttribute("aria-label", t().topDeals);
@@ -2202,7 +2184,7 @@ function bindEvents() {
     state.minDiscount = 0; state.quick = "all"; state.tab = "best";
     state.sort = "discount"; state.page = 1;
     const si = $("searchInput"); if (si) si.value = "";
-    renderMenu(); renderBrowse();
+    goBrowse(); renderMenu(); renderBrowse(); closeDrawerIfMobile();
   });
   const quickTabs = $("quickTabs");
   if (quickTabs) quickTabs.addEventListener("click", e => {
@@ -2210,7 +2192,7 @@ function bindEvents() {
     if (btn.dataset.quickTab === state.tab) return;
     pushHistory();
     state.tab = btn.dataset.quickTab; state.page = 1;
-    renderMenu(); renderBrowse();
+    goBrowse(); renderMenu(); renderBrowse(); closeDrawerIfMobile();
   });
   const brandChips = $("brandChips");
   if (brandChips) brandChips.addEventListener("click", e => {
@@ -2227,10 +2209,7 @@ function bindEvents() {
     state.minDiscount = 0; state.quick = "all"; state.tab = "best";
     state.sort = "discount"; state.page = 1;
     const si = $("searchInput"); if (si) si.value = "";
-    renderMenu(); renderBrowse();
-    const head = document.querySelector(".section-head");
-    if (head && head.scrollIntoView)
-      head.scrollIntoView({behavior: "smooth", block: "start"});
+    goBrowse(); renderMenu(); renderBrowse(); closeDrawerIfMobile();
   });
   const profile = store.get("profile", {});
   $("profileName").value = profile.name || "";

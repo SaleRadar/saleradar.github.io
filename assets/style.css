@@ -745,23 +745,9 @@ html[dir="rtl"] .back-btn svg{transform:scaleX(-1)}
 .brand-chips{gap:5px}
 .brand-strip-label{font-size:.58rem}
 
-/* ===== Hero slider + moving ticker (Aso, 2026-12-20) =====
-   SHEIN-style living homepage: compact rotating banner of the
-   strongest discounted known-brand deals + slim moving-text
-   announcements. Homepage only; reduced-motion turns both still. */
-.ticker{overflow:hidden;background:var(--beige,#F3EAD9);
-  border:1px solid rgba(201,151,47,.45);border-radius:999px;
-  margin:0 0 8px;padding:5px 0;font-size:.72rem;font-weight:700;
-  color:var(--text);white-space:nowrap}
-.ticker-track{display:flex;width:max-content;
-  animation:ticker-move 36s linear infinite;will-change:transform}
-.ticker:hover .ticker-track,.ticker:active .ticker-track,
-.ticker:focus-within .ticker-track{animation-play-state:paused}
-.ticker-copy{display:inline-flex;align-items:center}
-.ticker-item{padding:0 10px;unicode-bidi:plaintext}
-.ticker-sep{color:var(--gold);font-size:.6rem}
-@keyframes ticker-move{from{transform:translateX(0)}
-  to{transform:translateX(-50%)}}
+/* ===== Hero slider (Aso, 2026-12-20) =====
+   Compact rotating banner of the strongest discounted known-brand
+   deals. Homepage only; reduced-motion turns it still. */
 
 .hero-slider{position:relative;margin:0 0 10px}
 .hero-viewport{overflow:hidden;border-radius:16px;
@@ -795,9 +781,19 @@ html[dir="rtl"] .back-btn svg{transform:scaleX(-1)}
 .hero-dot.active{width:18px;background:var(--gold)}
 
 @media (prefers-reduced-motion: reduce){
-  .ticker-track{animation:none}
-  .ticker{overflow-x:auto}
-  .ticker-copy[aria-hidden="true"]{display:none}
+      .ticker-copy[aria-hidden="true"]{display:none}
   .hero-track{transition:none}
   .hero-dot{transition:none}
 }
+
+/* ===== Clean homepage (Aso, 2026-12-20 evening) =====
+   Homepage top: search, intro, hero banner, slim season banner,
+   featured deal, grid. Department circles, quick tabs and known
+   brands moved into the side menu; ticker + trust line removed
+   from the homepage (trust line stays in the footer). */
+.home-intro{margin:0 2px 8px}
+.menu-circles{padding:2px 2px 8px;margin:0 0 4px}
+.side-menu .quick-tabs{padding:1px 1px 8px}
+.menu-brand-strip{flex-direction:column;align-items:flex-start;gap:5px;
+  margin:0 0 8px}
+.menu-brand-strip .brand-chips{padding:1px 1px 2px}
