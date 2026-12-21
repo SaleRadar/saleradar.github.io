@@ -847,6 +847,10 @@ EXCLUDE_PATTERNS = [
     r"\b(lawn mower|rasenmäher|tondeuse à gazon|cortacésped|grasmaaier|kosiarka|gräsklippare|hedge trimmer|heckenschere)\b",
     r"\b(ironing station|dampfbügelstation|centrale vapeur|centro de planchado|stoomstrijkijzer|stacja parowa|ångstation|steam iron|dampfbügeleisen)\b",
     r"\b(dishwasher tablets|vaatwastabletten|spülmaschinentabs|pastilles lave-vaisselle|pastillas lavavajillas|tabletki do zmywarki|diskmaskinstabletter)\b",
+    # household cleaning products (not facial cleansers / makeup removers):
+    # floor & multi-purpose cleaners, laundry detergent, bleach, dish soap
+    r"\b(produit nettoyant (sol|multi-usage)|nettoyant (sol|multi-usage|ménager)|floor (cleaner|& multi-purpose)|multi-purpose cleaner|allzweckreiniger|bodenreiniger|haushaltsreiniger|limpiador (de suelos|multiusos)|vloerreiniger|allesreiniger|płyn do (podłóg|mycia podłóg)|golvrengöring|allrengöring)\b",
+    r"\b(laundry detergent|washing powder|waschmittel|lessive liquide|detergente para ropa|wasmiddel|proszek do prania|tvättmedel|bleach|javel|bleichmittel|dish soap|spülmittel|liquide vaisselle|lavavajillas líquido|afwasmiddel|płyn do naczyń|diskmedel)\b",
     r"\b(storage basket|storage box|aufbewahrungskorb|aufbewahrungsbox|panier de rangement|cesta de almacenaje|opbergmand|kosz do przechowywania|förvaringskorg)\b",
     # bathroom / vanity FURNITURE (not eau de toilette, toiletry bags,
     # shower gel, makeup itself, or small portable makeup mirrors)
