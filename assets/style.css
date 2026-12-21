@@ -827,3 +827,25 @@ html[dir="ltr"] .ticker-item{direction:ltr}
 .menu-brand-strip{flex-direction:column;align-items:flex-start;gap:5px;
   margin:0 0 8px}
 .menu-brand-strip .brand-chips{padding:1px 1px 2px}
+
+/* Pull to refresh (Aso, 2026-12-21): slim gold pill that slides
+   down from under the topbar during a strong pull at the very
+   top of the homepage; overscroll-behavior stops the browser's
+   own pull-to-reload so deals rotate in place without a flash. */
+html,body{overscroll-behavior-y:contain}
+.pull-refresh{position:fixed;top:0;left:50%;z-index:60;
+  transform:translate(-50%,-56px);opacity:0;pointer-events:none;
+  display:flex;align-items:center;gap:7px;white-space:nowrap;
+  background:var(--dark);color:#FFF8EC;border:1px solid rgba(201,151,47,.65);
+  border-radius:999px;padding:7px 14px;font-size:.78rem;font-weight:700;
+  box-shadow:0 6px 18px rgba(26,15,8,.28);
+  transition:opacity .18s ease}
+.pull-refresh-arrow{color:var(--gold);font-size:.95rem;line-height:1;
+  transition:transform .18s ease}
+.pull-refresh.ready .pull-refresh-arrow{transform:rotate(180deg)}
+.pull-refresh.refreshing .pull-refresh-arrow{animation:pull-spin .7s linear infinite}
+@keyframes pull-spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){
+  .pull-refresh,.pull-refresh-arrow{transition:none}
+  .pull-refresh.refreshing .pull-refresh-arrow{animation:none}
+}

@@ -49,7 +49,7 @@ const I18N = {
     popularBrands:"Popular brands", knownBrands:"Known brands", menu:"Menu", departmentsTitle:"Departments",
     discountTitle:"Discount", budgetTitle:"Budget", allDiscounts:"All discounts",
     off30:"30%+ off", off70:"70%+ off", close:"Close", allBrands:"All brands", topDeals:"Today's top deals", featuredDeal:"Deal of the day", saveDeal:"Save deal",
-    justNow:"just now",
+    justNow:"just now", pullRefresh:"Pull to refresh deals", releaseRefresh:"Release for new deals", refreshingDeals:"New deals…",
     addToOutfit:"+ Outfit", share:"Share", copied:"Link copied ✓",
     suggestedOutfits:"Suggested outfits", outfitBoard:"Your outfit board",
     slotTop:"Top", slotBottom:"Bottom", slotPerfume:"Perfume / beauty",
@@ -148,7 +148,7 @@ const I18N = {
     popularBrands:"ماركات مشهورة", knownBrands:"ماركات معروفة", menu:"القائمة", departmentsTitle:"الأقسام",
     discountTitle:"نسبة الخصم", budgetTitle:"الميزانية", allDiscounts:"كل الخصومات",
     off30:"خصم 30%+", off70:"خصم 70%+", close:"إغلاق", allBrands:"كل الماركات", topDeals:"أقوى صفقات اليوم", featuredDeal:"صفقة اليوم", saveDeal:"حفظ الصفقة",
-    justNow:"الآن",
+    justNow:"الآن", pullRefresh:"اسحب لتجديد العروض", releaseRefresh:"اترك لعروض جديدة", refreshingDeals:"عروض جديدة…",
     addToOutfit:"+ إطلالة", share:"مشاركة", copied:"تم نسخ الرابط ✓",
     suggestedOutfits:"إطلالات مقترحة", outfitBoard:"لوحة إطلالتك",
     slotTop:"قطعة علوية", slotBottom:"قطعة سفلية", slotPerfume:"عطر / جمال",
@@ -247,7 +247,7 @@ const I18N = {
     popularBrands:"Populära märken", knownBrands:"Kända varumärken", menu:"Meny", departmentsTitle:"Avdelningar",
     discountTitle:"Rabatt", budgetTitle:"Budget", allDiscounts:"All rabatt",
     off30:"30%+ rabatt", off70:"70%+ rabatt", close:"Stäng", allBrands:"Alla märken", topDeals:"Dagens bästa fynd", featuredDeal:"Dagens fynd", saveDeal:"Spara fynd",
-    justNow:"just nu",
+    justNow:"just nu", pullRefresh:"Dra för att uppdatera fynden", releaseRefresh:"Släpp för nya fynd", refreshingDeals:"Nya fynd…",
     addToOutfit:"+ Outfit", share:"Dela", copied:"Länk kopierad ✓",
     suggestedOutfits:"Föreslagna outfits", outfitBoard:"Din outfit-tavla",
     slotTop:"Överdel", slotBottom:"Underdel", slotPerfume:"Parfym / skönhet",
@@ -2020,8 +2020,101 @@ function route() {
   openDeepLinkedDeal();
 }
 
+/* ---------- pull to refresh (Aso, 2026-12-21) ----------
+   A strong downward pull from the very top of the unfiltered
+   homepage rotates the deals immediately — new seed, new hero,
+   featured and first grid page — without reloading the page.
+   Ordinary scrolling is untouched: the gesture only arms at
+   scrollTop 0 on the homepage with no filter active, needs an
+   80px pull, and filtered/department/search views keep their
+   stable discounted-first order. */
+const PULL_REFRESH_THRESHOLD = 80;
+function pullRefreshEligible() {
+  return currentView === "browse" && isUnfilteredHomepage() &&
+    window.scrollY <= 0 && state.deals.length > 0 &&
+    !document.body.classList.contains("drawer-open") &&
+    !document.body.classList.contains("detail-open");
+}
+function rotateHomepageNow() {
+  const beforeFeatured = featuredDeal() ? featuredDeal().url : "";
+  const beforeHero = heroDeals().map(d => d.url).join("|");
+  const beforeGrid = filteredDeals().slice(0, PAGE_SIZE)
+    .map(d => d.url).join("|");
+  /* Regenerate the seed until the visible face actually changes
+     (featured, hero order and first page), so a pull never looks
+     like it did nothing. A few tries always suffice. */
+  for (let i = 0; i < 12; i++) {
+    state.homeSeed = homepageRotationSeed();
+    const feat = featuredDeal();
+    const hero = heroDeals().map(d => d.url).join("|");
+    const grid = filteredDeals().slice(0, PAGE_SIZE)
+      .map(d => d.url).join("|");
+    if ((!feat || feat.url !== beforeFeatured) &&
+        hero !== beforeHero && grid !== beforeGrid) break;
+  }
+  state.page = 1;
+  renderBrowse();
+}
+function bindPullRefresh() {
+  const indicator = $("pullRefresh");
+  if (!indicator) return;
+  const label = indicator.querySelector(".pull-refresh-label");
+  let startY = null, startX = null, pull = 0, armed = false;
+  const setIndicator = (dy, ready, refreshing) => {
+    const shown = Math.min(dy, 110);
+    indicator.style.transform =
+      "translate(-50%, " + (shown - 56) + "px)";
+    indicator.style.opacity = dy > 8 || refreshing ? "1" : "0";
+    indicator.classList.toggle("ready", !!ready);
+    indicator.classList.toggle("refreshing", !!refreshing);
+    if (label) label.textContent = refreshing
+      ? t().refreshingDeals
+      : ready ? t().releaseRefresh : t().pullRefresh;
+  };
+  const reset = () => {
+    startY = null; startX = null; pull = 0; armed = false;
+    setIndicator(0, false, false);
+  };
+  document.addEventListener("touchstart", e => {
+    if (e.touches.length !== 1 || !pullRefreshEligible()) return;
+    if (e.target.closest &&
+        e.target.closest("input, textarea, select, .side-menu, " +
+          ".detail-sheet, .install-sheet")) return;
+    startY = e.touches[0].clientY;
+    startX = e.touches[0].clientX;
+    pull = 0; armed = true;
+  }, {passive: true});
+  document.addEventListener("touchmove", e => {
+    if (!armed || startY === null || e.touches.length !== 1) return;
+    const dy = e.touches[0].clientY - startY;
+    const dx = e.touches[0].clientX - startX;
+    /* Upward or sideways movement is ordinary scrolling/swiping:
+       disarm and let the page behave normally. */
+    if (dy <= 0 || Math.abs(dx) > Math.abs(dy)) { reset(); return; }
+    if (window.scrollY > 0) { reset(); return; }
+    pull = dy;
+    /* Stop the browser's own pull-to-reload / rubber-banding so
+       the page does not flash; we rotate in place instead. */
+    if (e.cancelable) e.preventDefault();
+    setIndicator(pull, pull >= PULL_REFRESH_THRESHOLD, false);
+  }, {passive: false});
+  const finish = () => {
+    if (!armed) return;
+    const shouldRefresh = pull >= PULL_REFRESH_THRESHOLD &&
+      pullRefreshEligible();
+    armed = false; startY = null; startX = null; pull = 0;
+    if (!shouldRefresh) { setIndicator(0, false, false); return; }
+    setIndicator(64, true, true);
+    rotateHomepageNow();
+    setTimeout(() => setIndicator(0, false, false), 650);
+  };
+  document.addEventListener("touchend", finish, {passive: true});
+  document.addEventListener("touchcancel", reset, {passive: true});
+}
+
 /* ---------- events ---------- */
 function bindEvents() {
+  bindPullRefresh();
   bindNewsTicker();
   bindHeroTicker();
   $("seasonBannerClose").addEventListener("click", () => {
