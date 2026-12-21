@@ -1398,7 +1398,7 @@ KNOWN_BRANDS = [
     ("Rowenta", ["rowenta"]), ("Braun", ["braun"]), ("Oral-B", ["oral-b", "oral b"]),
     ("Nintendo", ["nintendo"]), ("PlayStation", ["playstation", "ps5", "ps4"]),
     ("Xbox", ["xbox"]), ("Steam", ["steam"]), ("LEGO", ["lego"]),
-    ("Playmobil", ["playmobil"]), ("Barbie", ["barbie"]),
+    ("Playmobil", ["playmobil"]), ("Barbie", ["barbie"]), ("NICI", ["nici"]),
     ("Samsonite", ["samsonite"]), ("American Tourister", ["american tourister"]),
     ("Eastpak", ["eastpak"]), ("Herschel", ["herschel"]),
     ("Kipling", ["kipling"]), ("Rains", ["rains"]),

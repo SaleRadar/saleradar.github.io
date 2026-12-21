@@ -744,6 +744,31 @@ function featuredCard(deal) {
 }
 
 /* ---------- deal detail sheet ---------- */
+/* Partner stores inside the detail sheet, below the buy CTA:
+   Amazon first, then up to three stores matching the deal's
+   department. Links come only from data/affiliates.json. */
+function detailPartnerHtml(deal) {
+  const stores = (state.affiliates || []).filter(x => x && x.name && x.url);
+  if (!stores.length) return "";
+  const amazon = stores.filter(x => x.name === "Amazon");
+  const matching = stores.filter(x => x.name !== "Amazon" &&
+    Array.isArray(x.departments) && x.departments.includes(deal.department));
+  const picked = amazon.concat(matching).slice(0, 4);
+  if (!picked.length) return "";
+  const row = x => {
+    const tag = (x.tagline && (x.tagline[state.lang] || x.tagline.en)) || "";
+    return `<a class="detail-partner-row" href="${esc(x.url)}"
+      target="_blank" rel="sponsored nofollow noopener">
+      <span><span class="partner-name">${esc(x.name)}</span>
+      ${tag ? `<span class="partner-tag">${esc(tag)}</span>` : ""}</span>
+      <span aria-hidden="true">↗</span></a>`;
+  };
+  return `<div class="detail-partners">
+    <div class="detail-partners-title">${esc(t().partnerStores)}</div>
+    ${picked.map(row).join("")}
+    <p class="partner-note">${esc(t().partnerNote)}</p>
+  </div>`;
+}
 let detailLastFocus = null;
 function openDealDetail(url) {
   const deal = state.deals.find(d => d.url === url);
@@ -773,6 +798,7 @@ function openDealDetail(url) {
       ${deal.excerpt ? `<p class="detail-excerpt" dir="auto">${esc(deal.excerpt)}</p>` : ""}
       <p class="detail-note">${esc(t().sourceNote)}</p>
       <a class="btn btn-dark deal-cta" href="${esc(dealLink(deal))}" target="_blank" rel="noopener nofollow">${esc(ctaLabel(deal))}</a>
+      ${detailPartnerHtml(deal)}
       <div class="detail-actions">
         <button type="button" class="mini-btn" data-save="${esc(deal.url)}" aria-pressed="${saved}">${saved ? "♥" : "♡"} ${esc(t().saveDeal)}</button>
         <button type="button" class="mini-btn" data-share="${esc(deal.url)}">${esc(t().share)}</button>
@@ -1172,7 +1198,7 @@ function poolExcept(except) {
     list = list.filter(d => d.brand === state.brand);
   return list;
 }
-/* Partner stores (data/affiliates.json): side menu only — the
+/* Partner stores (data/affiliates.json): side menu + detail sheet — the
    homepage stays deals-first. Affiliate links open in a new tab.
    Add a store by editing that JSON only. */
 function renderPartnerStores() {
