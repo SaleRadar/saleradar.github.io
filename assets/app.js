@@ -373,7 +373,32 @@ const store = {
   },
   set(k, v) { try { localStorage.setItem("saleradar:" + k, JSON.stringify(v)); } catch (e) {} },
 };
+/* Homepage freshness seed: local day + per-day visit counter +
+   a fresh random value on every page load. Even entries seconds
+   apart therefore rotate, while re-renders in the same visit
+   stay stable because the seed is calculated only once. */
+function homepageRotationSeed() {
+  const now = new Date();
+  const day = [now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, "0"),
+    String(now.getDate()).padStart(2, "0")].join("-");
+  const prev = store.get("homeVisit", null);
+  const count = prev && prev.day === day && Number.isFinite(prev.count)
+    ? prev.count + 1 : 1;
+  store.set("homeVisit", {day, count});
+  let random = "";
+  try {
+    const values = new Uint32Array(2);
+    crypto.getRandomValues(values);
+    random = values[0].toString(36) + values[1].toString(36);
+  } catch (e) {
+    random = Date.now().toString(36) +
+      Math.floor(Math.random() * 1e9).toString(36);
+  }
+  return day + ":" + count + ":" + random;
+}
 const state = {
+  homeSeed: homepageRotationSeed(),
   lang: store.get("lang", "en"),
   country: store.get("country", null),
   deals: [], generatedAt: null, countries: 0, affiliates: [], codes: [],
@@ -651,20 +676,48 @@ function dealCard(deal, compact) {
 /* One featured deal instead of a top-deals strip: the strongest
    verified discount (known-brand boost, then recency) as a single
    announcement card, so the grid starts right below it. */
+let featuredRotationCache = {key: "", url: null};
 function featuredDeal() {
   const pool = state.deals.filter(d => d.image && d.price != null);
   if (!pool.length) return null;
   /* Deal of the day must carry a verified discount whenever one
-     exists in the catalogue — brand/country boosts and curation
-     only order deals inside the discounted group. */
-  return pool.slice().sort((a, b) =>
-    (hasVerifiedDiscount(b) ? 1 : 0) - (hasVerifiedDiscount(a) ? 1 : 0) ||
-    (b.featured ? 1 : 0) - (a.featured ? 1 : 0) ||
-    dealRankScore(b) - dealRankScore(a) ||
-    effectiveDiscountPct(b) - effectiveDiscountPct(a) ||
-    (b.old_price ? 1 : 0) - (a.old_price ? 1 : 0) ||
-    brandScore(b) - brandScore(a) ||
-    (b.published_at || "").localeCompare(a.published_at || ""))[0];
+     exists in the catalogue. It rotates by visit/day inside the
+     strongest discounted known-brand pool, with newer deals
+     boosted, instead of showing the same face on every open. */
+  const discounted = pool.filter(hasVerifiedDiscount);
+  const candidates = discounted.length ? discounted : pool;
+  const known = candidates.filter(isKnownBrand);
+  const ranked = (known.length ? known : candidates).slice().sort((a, b) =>
+    (dealRankScore(b) + recencyBoost(b) + (b.featured ? 20 : 0)) -
+    (dealRankScore(a) + recencyBoost(a) + (a.featured ? 20 : 0)) ||
+    bestDealsCompare(a, b));
+  /* Cycle deterministically through the top 12 by day + visit
+     count (step 5), so consecutive opens do not repeat the same
+     featured face while every choice stays a strong known-brand
+     discounted deal. */
+  const pool12 = ranked.slice(0, 12);
+  if (!pool12.length) return null;
+  const seedParts = String(state.homeSeed).split(":");
+  const visitCount = Number(seedParts[1]) || 1;
+  const dayOffset = Math.floor(
+    seededUnit((seedParts[0] || "") + ":featured") * pool12.length);
+  const cacheKey = [state.homeSeed, state.country || "",
+    state.generatedAt || "", state.deals.length].join("::");
+  if (featuredRotationCache.key === cacheKey) {
+    const cached = ranked.find(d => d.url === featuredRotationCache.url);
+    if (cached) return cached;
+  }
+  let chosenIndex = (dayOffset + visitCount * 5) % pool12.length;
+  let chosen = pool12[chosenIndex];
+  /* Never repeat the previous entry's featured deal when another
+     strong choice exists. */
+  if (pool12.length > 1 && chosen.url === store.get("lastFeatured", null)) {
+    chosenIndex = (chosenIndex + 1) % pool12.length;
+    chosen = pool12[chosenIndex];
+  }
+  store.set("lastFeatured", chosen.url);
+  featuredRotationCache = {key: cacheKey, url: chosen.url};
+  return chosen;
 }
 function featuredCard(deal) {
   const price = fmtPrice(deal);
@@ -815,6 +868,57 @@ function bestDealsCompare(a, b) {
     (b.heat || 0) - (a.heat || 0) ||
     (b.published_at || "").localeCompare(a.published_at || "");
 }
+/* Homepage rotation: quality still decides the pool and most of
+   the score (verified discount, known brand, selected country),
+   while recency and a deterministic per-visit jitter change which
+   strong deals lead. The same seed is used for the whole visit. */
+function seededUnit(text) {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  h ^= h >>> 13;
+  h = Math.imul(h, 2246822519);
+  h ^= h >>> 16;
+  return (h >>> 0) / 4294967296;
+}
+function recencyBoost(deal) {
+  if (!deal.published_at) return 0;
+  const ageMs = Date.now() - new Date(deal.published_at).getTime();
+  if (isNaN(ageMs)) return 0;
+  if (ageMs <= 24 * 3600 * 1000) return 18;
+  if (ageMs <= 72 * 3600 * 1000) return 10;
+  if (ageMs <= 7 * 24 * 3600 * 1000) return 4;
+  return 0;
+}
+function rotationScore(deal, salt) {
+  return dealRankScore(deal) + recencyBoost(deal) +
+    (deal.featured ? 20 : 0) + (deal.old_price ? 4 : 0) +
+    seededUnit(state.homeSeed + ":" + salt + ":" +
+      (deal.id || deal.url || deal.title || "")) * 58;
+}
+function rotatedDeals(list, salt) {
+  return list.slice().sort((a, b) =>
+    rotationScore(b, salt) - rotationScore(a, salt) ||
+    bestDealsCompare(a, b));
+}
+function isUnfilteredHomepage() {
+  return state.department === "all" && state.subcategory === "all" &&
+    state.brand === "all" && !state.query && state.minDiscount === 0 &&
+    state.quick === "all" && state.tab === "best" &&
+    state.region === "all" && state.sort === "discount";
+}
+/* Rotate only inside the top 60 discounted deals. Remaining
+   discounted deals and then plain-price deals keep the stable
+   best-deals order, so pagination still reaches every deal and
+   no plain-price deal can jump into the discounted group. */
+function rotateHomepageGrid(list) {
+  const discounted = list.filter(hasVerifiedDiscount);
+  const plain = list.filter(d => !hasVerifiedDiscount(d));
+  return [...rotatedDeals(discounted.slice(0, 60), "grid"),
+    ...discounted.slice(60), ...plain];
+}
 /* Deals after every filter except the quick tab, so tab counts
    always match what tapping the tab will show. */
 function baseFilteredDeals() {
@@ -862,6 +966,9 @@ function filteredDeals() {
     discount: bestDealsCompare,
   }[state.sort] || bestDealsCompare;
   list.sort(by);
+  /* Fresh faces on the unfiltered homepage only. Departments,
+     brand/search/filter views and explicit sorts stay stable. */
+  if (isUnfilteredHomepage()) list = rotateHomepageGrid(list);
   return list;
 }
 
@@ -1309,6 +1416,11 @@ function heroDeals() {
   const pool = state.deals.filter(d => d.image && d.price != null &&
     hasVerifiedDiscount(d) && (!feat || d.url !== feat.url))
     .sort(bestDealsCompare);
+  /* Rotate the strongest discounted known-brand pool by visit/day;
+     the rest remains as fallback so the slider still fills. */
+  const knownPool = pool.filter(isKnownBrand);
+  const orderedPool = [...rotatedDeals(knownPool.slice(0, 30), "hero"),
+    ...knownPool.slice(30), ...pool.filter(d => !isKnownBrand(d))];
   const picked = [], brands = new Set(), images = new Set();
   const take = d => {
     if (picked.length >= 5 || images.has(d.image)) return;
@@ -1316,8 +1428,8 @@ function heroDeals() {
     picked.push(d); images.add(d.image);
     if (d.brand) brands.add(d.brand);
   };
-  pool.filter(isKnownBrand).forEach(take);
-  if (picked.length < 4) pool.forEach(take);
+  orderedPool.filter(isKnownBrand).forEach(take);
+  if (picked.length < 4) orderedPool.forEach(take);
   return picked;
 }
 function reducedMotion() {
