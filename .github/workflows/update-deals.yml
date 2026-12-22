@@ -1,31 +1,59 @@
 name: Update deals
+
+# Runs the RSS importer every 30 minutes and commits data/deals.json +
+# data/translations.json (title translation cache) if they changed.
+# GitHub Pages then serves the updated site automatically.
+# Free for public repositories (Actions minutes + Pages hosting).
+
 on:
   schedule:
-    - cron: "7 * * * *"
-  workflow_dispatch:
+    - cron: "7,37 * * * *"   # every 30 min, off the top of the hour (UTC)
+  workflow_dispatch:       # allows manual runs from the Actions tab
+
 permissions:
   contents: write
+
 concurrency:
   group: update-deals
   cancel-in-progress: false
+
 jobs:
   import:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - env:
+
+      - name: Import deals from RSS feeds
+        env:
+          # Optional: set a repo variable TRANSLATE_EMAIL to the site
+          # owner's own email to raise the free MyMemory translation
+          # quota (50,000 chars/day instead of 5,000). Settings >
+          # Secrets and variables > Actions > Variables.
           TRANSLATE_EMAIL: ${{ vars.TRANSLATE_EMAIL }}
+          # Partner product feed (Allegra K via Admitad). The feed
+          # address carries a private code, so it lives only in a
+          # repository secret: Settings > Secrets and variables >
+          # Actions > New repository secret, name exactly
+          # ADMITAD_FEED_ALLEGRA_K. Missing secret = partner step
+          # skipped, community import still runs.
+          ADMITAD_FEED_ALLEGRA_K: ${{ secrets.ADMITAD_FEED_ALLEGRA_K }}
         run: python3 tools/import_deals.py
-      - run: |
+
+      - name: Commit updated deals (only if changed)
+        run: |
           git config user.name "saleradar-bot"
           git config user.email "saleradar-bot@users.noreply.github.com"
           if git diff --quiet -- data/deals.json data/translations.json; then
-            echo "No changes"
+            echo "No changes to deals/translations"
           else
             git add data/deals.json data/translations.json
-            git commit -m "Update deals"
+            git commit -m "Update deals $(date -u +'%Y-%m-%d %H:%M UTC')"
             git push
           fi
