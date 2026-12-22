@@ -44,6 +44,12 @@ jobs:
           # ADMITAD_FEED_ALLEGRA_K. Missing secret = partner step
           # skipped, community import still runs.
           ADMITAD_FEED_ALLEGRA_K: ${{ secrets.ADMITAD_FEED_ALLEGRA_K }}
+          # Same pattern for the other partner stores; each secret
+          # holds that store's Admitad feed address (private code).
+          ADMITAD_FEED_CHICME: ${{ secrets.ADMITAD_FEED_CHICME }}
+          ADMITAD_FEED_SYMBOL: ${{ secrets.ADMITAD_FEED_SYMBOL }}
+          ADMITAD_FEED_ITALOJEWELRY: ${{ secrets.ADMITAD_FEED_ITALOJEWELRY }}
+          ADMITAD_FEED_GLASSESLIT: ${{ secrets.ADMITAD_FEED_GLASSESLIT }}
         run: python3 tools/import_deals.py
 
       - name: Commit updated deals (only if changed)
