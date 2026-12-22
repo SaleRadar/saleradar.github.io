@@ -20,7 +20,10 @@ the free daily quota. On quota/failure the original title is kept and
 translation is retried on the next run.
 """
 
+import csv
+import hashlib
 import html
+import io
 import json
 import os
 import time
@@ -1768,6 +1771,174 @@ def apply_translations(deals, dry_run=False):
 
 
 
+# ---------- partner product feeds (Admitad) ----------
+# Partner products carry the site owner's own tracked deeplinks, so
+# they earn commission; community deals do not. The feed address
+# contains a private code, so it is read ONLY from an environment
+# variable (a GitHub Actions secret in production) and never stored
+# in this repository. Missing/unreachable feed = skipped, the
+# community import still runs.
+PARTNER_FEEDS = [
+    {
+        "env": "ADMITAD_FEED_ALLEGRA_K",
+        "store": "Allegra K",
+        "brand": "Allegra K",
+        "department": "women",
+        "subcategory": "clothing",
+        "country": "EU", "country_en": "Europe", "country_ar": "أوروبا",
+        "limit": 40,
+    },
+]
+# Eye-catching women's pieces first, round-robin so the front page
+# mixes dresses, coats and tops instead of 40 near-identical items.
+_PARTNER_TYPE_KEYWORDS = [
+    "dress", "coat", "blazer", "jumpsuit", "skirt", "cardigan",
+    "sweater", "jacket", "blouse", "top", "shirt", "pants",
+    "trousers", "romper", "vest", "suit", "hoodie",
+]
+
+
+def _partner_type(name):
+    low = name.lower()
+    for keyword in _PARTNER_TYPE_KEYWORDS:
+        if keyword in low:
+            return keyword
+    return "other"
+
+
+def _partner_base_title(name):
+    # Feed names end with "/<size>" (e.g. "... Coat Pink/M"): the
+    # size is a variant, not part of the product name visitors see.
+    title = re.sub(r"/[A-Za-z0-9.]+$", "", (name or "").strip())
+    return re.sub(r"\s+", " ", title).strip()
+
+
+def parse_partner_feed(csv_bytes, config, now=None):
+    """Select a varied, honest slice of one Admitad CSV feed.
+
+    Only available products with a real price and picture; size
+    variants of one product collapse to a single card. The feed
+    states no old price, so no discount is claimed — partner cards
+    show the plain store price. Selection rotates weekly (ISO
+    week seed) so the front page gets fresh partner pieces without
+    daily translation-cache churn.
+    """
+    now = now or datetime.now(timezone.utc)
+    text = csv_bytes.decode("utf-8", errors="replace")
+    reader = csv.DictReader(io.StringIO(text), delimiter=";")
+    if not reader.fieldnames or "price" not in reader.fieldnames:
+        raise ValueError("unexpected partner feed format")
+    week_seed = now.strftime("%G-W%V")
+    buckets = {}
+    seen_bases = set()
+    for row in reader:
+        if (row.get("available") or "").strip().lower() != "true":
+            continue
+        try:
+            price = float(row.get("price") or 0)
+            old_price = float(row.get("oldprice") or 0)
+        except ValueError:
+            continue
+        picture = (row.get("picture") or "").strip()
+        url = (row.get("url") or "").strip()
+        title = _partner_base_title(row.get("name") or "")
+        if not (5 <= price <= 150) or not picture.startswith("http") \
+                or not url.startswith("http") or len(title) < 8:
+            continue
+        base_key = re.sub(r"\W+", "", title.lower())
+        if base_key in seen_bases:
+            continue
+        seen_bases.add(base_key)
+        # A discount only when the feed itself states both prices.
+        discount_pct = None
+        if old_price > price > 0:
+            discount_pct = round((1 - price / old_price) * 100)
+            if not (1 <= discount_pct <= 90):
+                old_price, discount_pct = None, None
+        else:
+            old_price = None
+        deal = {
+            "id": "partner-" + re.sub(
+                r"[^a-z0-9]+", "-", config["store"].lower()).strip("-")
+                + "-" + (row.get("id") or base_key[:40]),
+            "title": title,
+            "excerpt": make_excerpt(row.get("description") or ""),
+            "url": url,
+            "image": picture,
+            "image_original": picture,
+            "price": round(price, 2),
+            "old_price": round(old_price, 2) if old_price else None,
+            "discount_pct": discount_pct,
+            "currency": (row.get("currencyId") or "EUR").strip() or "EUR",
+            "country": config["country"],
+            "country_ar": config["country_ar"],
+            "country_en": config["country_en"],
+            "source": config["store"],
+            "region": "europe",
+            "source_lang": "en",
+            "category": config["subcategory"],
+            "department": config["department"],
+            "subcategory": config["subcategory"],
+            "brand": config["brand"],
+            "heat": None,
+            # Catalogue refresh time: the feed is re-read on every
+            # import, so this is when the product was last verified
+            # present in the store's own catalogue.
+            "published_at": now.isoformat(),
+            "partner": True,
+            "store": config["store"],
+        }
+        sort_key = hashlib.sha256(
+            f"{week_seed}:{deal['id']}".encode()).hexdigest()
+        buckets.setdefault(_partner_type(title), []).append(
+            (sort_key, deal))
+    for bucket in buckets.values():
+        bucket.sort(key=lambda item: item[0])
+    selected = []
+    type_order = _PARTNER_TYPE_KEYWORDS + ["other"]
+    while len(selected) < config["limit"]:
+        progressed = False
+        for kind in type_order:
+            bucket = buckets.get(kind)
+            if bucket and len(selected) < config["limit"]:
+                selected.append(bucket.pop(0)[1])
+                progressed = True
+        if not progressed:
+            break
+    return selected
+
+
+def import_partner_products():
+    """Fetch every configured partner feed; failures are reported
+    and skipped, never breaking the community import."""
+    products = []
+    for config in PARTNER_FEEDS:
+        feed_url = os.environ.get(config["env"], "").strip()
+        if not feed_url:
+            print(f"{config['store']:<14} skipped "
+                  f"({config['env']} not set)")
+            continue
+        try:
+            if feed_url.startswith("file://"):
+                # Offline testing only; production uses the secret.
+                raw = Path(feed_url[7:]).read_bytes()
+            else:
+                request = urllib.request.Request(
+                    feed_url, headers={"User-Agent": USER_AGENT})
+                with urllib.request.urlopen(
+                        request, timeout=60) as response:
+                    raw = response.read()
+            picked = parse_partner_feed(raw, config)
+        except Exception as exc:  # feed down/changed: keep site alive
+            print(f"{config['store']:<14} feed failed "
+                  f"({type(exc).__name__}); skipped")
+            continue
+        print(f"{config['store']:<14} {len(picked):>3} partner "
+              f"products (tracked deeplinks)")
+        products.extend(picked)
+    return products
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     dry_run = "--dry-run" in argv
@@ -1886,7 +2057,10 @@ def main(argv=None):
             break
     # Display order: newest first (selection was for balance).
     selected.sort(key=lambda d: d["published_at"] or "", reverse=True)
-    all_deals = selected
+    # Partner products (tracked links, real commission) join on top
+    # of the community catalogue; the frontend ranks them first.
+    partner_products = import_partner_products()
+    all_deals = partner_products + selected
 
     if no_translate:
         cache = load_translation_cache()

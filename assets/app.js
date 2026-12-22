@@ -103,7 +103,7 @@ const I18N = {
     discoverTitle:"Discover", seasonsTitle:"Sale seasons", guideBest:"Best deals in Europe", guideCalendar:"Sale calendar", guideHow:"How SaleRadar works",
     quickTabsLabel:"Quick views", tabEndingSoon:"Ending soon",
     endingNote:"Oldest deals first — closest to leaving SaleRadar (deals are removed after 14 days). Each store sets its own end time, so check the price there.",
-    trustLine:"Ranked by discount, brand and your country — not by our commission.",
+    trustLine:"Partner products first, then ranked by discount, brand and your country.", partnerBadge:"Partner", partnerSourceNote:"\u201cView deal\u201d opens this product at the partner store. SaleRadar may earn a commission \u2014 at no extra cost to you. Always confirm the final price there.",
     tickerLabel:"SaleRadar announcements", tickerLive:n=>n+" live deals right now", tickerNew:n=>n+" new deals in the last 24 hours",
     seasonBannerMore:"Sale seasons ›", seasonDismiss:"Dismiss",
     seasonBanners:{mellandagsreaTeaser:"Mellandagsrea starts 26 December — Sweden's big after-Christmas sale is coming.",mellandagsrea:"Mellandagsrea is on — Sweden's after-Christmas sale runs until 6 January. Each store sets its own dates.",january:"January sales are on across Europe — many stores clear winter stock this month.",summer:"Summer sales are on across Europe — many stores discount spring and summer stock now.",backToSchool:"Back-to-school season — kids' clothing, shoes and backpacks are often discounted now.",singlesDay:"Singles Day (11.11) is here — many online stores run short sales around 11 November.",blackFriday:"Black Friday week — many stores discount heavily this week. Check the final price at the store."},
@@ -202,7 +202,7 @@ const I18N = {
     discoverTitle:"اكتشف", seasonsTitle:"مواسم التخفيضات", guideBest:"أفضل التخفيضات في أوروبا", guideCalendar:"تقويم التخفيضات", guideHow:"كيف يعمل SaleRadar",
     quickTabsLabel:"عروض سريعة", tabEndingSoon:"ينتهي قريباً",
     endingNote:"العروض الأقدم أولاً — الأقرب لمغادرة SaleRadar (تُحذف العروض بعد 14 يوماً). كل متجر يحدد وقت انتهائه بنفسه، فتحقق من السعر عنده.",
-    trustLine:"يُرتَّب حسب الخصم والماركة وبلدك — لا حسب عمولتنا.",
+    trustLine:"منتجات الشركاء أولاً، ثم الترتيب حسب الخصم والماركة وبلدك.", partnerBadge:"شريك", partnerSourceNote:"زر «عرض الصفقة» يفتح هذا المنتج لدى المتجر الشريك. قد يحصل SaleRadar على عمولة — دون أي كلفة إضافية عليك. تأكد دائماً من السعر النهائي هناك.",
     tickerLabel:"إعلانات SaleRadar", tickerLive:n=>n+" عرضاً متاحاً الآن", tickerNew:n=>"عروض جديدة خلال آخر 24 ساعة: "+n,
     seasonBannerMore:"مواسم التخفيضات ›", seasonDismiss:"إغلاق",
     seasonBanners:{mellandagsreaTeaser:"تبدأ تخفيضات Mellandagsrea في 26 ديسمبر — تخفيضات ما بعد عيد الميلاد الكبرى في السويد قادمة.",mellandagsrea:"بدأت تخفيضات Mellandagsrea — تخفيضات ما بعد عيد الميلاد في السويد مستمرة حتى 6 يناير، وكل متجر يحدد مواعيده بنفسه.",january:"تخفيضات يناير جارية في أوروبا — متاجر كثيرة تصفّي بضاعة الشتاء هذا الشهر.",summer:"تخفيضات الصيف جارية في أوروبا — متاجر كثيرة تخفّض بضاعة الربيع والصيف الآن.",backToSchool:"موسم العودة إلى المدارس — ملابس الأطفال والأحذية والحقائب المدرسية غالباً ما تكون مخفّضة الآن.",singlesDay:"يوم العزّاب 11.11 وصل — متاجر إلكترونية كثيرة تقدّم تخفيضات قصيرة حول 11 نوفمبر.",blackFriday:"أسبوع الجمعة السوداء — متاجر كثيرة تقدّم خصومات كبيرة هذا الأسبوع، تحققوا من السعر النهائي عند المتجر."},
@@ -301,7 +301,7 @@ const I18N = {
     discoverTitle:"Upptäck", seasonsTitle:"Reasäsonger", guideBest:"Bästa reorna i Europa", guideCalendar:"Reakalender", guideHow:"Så fungerar SaleRadar",
     quickTabsLabel:"Snabbvyer", tabEndingSoon:"Slutar snart",
     endingNote:"Äldsta fynden först — närmast att lämna SaleRadar (fynd tas bort efter 14 dagar). Varje butik sätter sin egen sluttid, så kontrollera priset där.",
-    trustLine:"Sorterat efter rabatt, varumärke och ditt land — inte efter vår provision.",
+    trustLine:"Partnerprodukter först, sedan sorterat efter rabatt, varumärke och ditt land.", partnerBadge:"Partner", partnerSourceNote:"\u201dVisa fynd\u201d öppnar produkten hos partnerbutiken. SaleRadar kan få provision \u2014 utan extra kostnad för dig. Bekräfta alltid slutpriset där.",
     tickerLabel:"Meddelanden från SaleRadar", tickerLive:n=>n+" aktuella fynd just nu", tickerNew:n=>n+" nya fynd senaste dygnet",
     seasonBannerMore:"Reasäsonger ›", seasonDismiss:"Stäng",
     seasonBanners:{mellandagsreaTeaser:"Mellandagsrean börjar 26 december — Sveriges stora rea efter jul är på väg.",mellandagsrea:"Mellandagsrean är igång — pågår till 6 januari. Varje butik sätter sina egna datum.",january:"Januarirean är igång i Europa — många butiker rear ut vintervaror den här månaden.",summer:"Sommarrean är igång i Europa — många butiker rear vår- och sommarvaror nu.",backToSchool:"Skolstartssäsong — barnkläder, skor och ryggsäckar är ofta på rea nu.",singlesDay:"Singles Day (11.11) är här — många nätbutiker har korta reor runt 11 november.",blackFriday:"Black Friday-veckan — många butiker rear kraftigt den här veckan. Kontrollera slutpriset hos butiken."},
@@ -567,11 +567,11 @@ function isBottom(deal) {
   const text = (deal.title + " " + (deal.title_en || "")).toLowerCase();
   return BOTTOM_WORDS.some(w => text.includes(w));
 }
-const COUNTRY_NAMES_SV = {SE:"Sverige",DE:"Tyskland",GB:"Storbritannien",
+const COUNTRY_NAMES_SV = {EU:"Europa",SE:"Sverige",DE:"Tyskland",GB:"Storbritannien",
   FR:"Frankrike",ES:"Spanien",NL:"Nederländerna",PL:"Polen",AT:"Österrike",
   IT:"Italien",BE:"Belgien",DK:"Danmark",NO:"Norge",CH:"Schweiz",
   US:"USA",IE:"Irland",PT:"Portugal",FI:"Finland"};
-const COUNTRY_NAMES_AR = {SE:"السويد",DE:"ألمانيا",GB:"بريطانيا",
+const COUNTRY_NAMES_AR = {EU:"أوروبا",SE:"السويد",DE:"ألمانيا",GB:"بريطانيا",
   FR:"فرنسا",ES:"إسبانيا",NL:"هولندا",PL:"بولندا",AT:"النمسا",
   IT:"إيطاليا",BE:"بلجيكا",DK:"الدنمارك",NO:"النرويج",CH:"سويسرا",
   US:"أمريكا",IE:"أيرلندا",PT:"البرتغال",FI:"فنلندا"};
@@ -660,6 +660,7 @@ function dealCard(deal, compact) {
       aria-label="${esc(dealTitle(deal))}">
       ${deal.image ? `<img ${imgAttrs(deal)}>` : ""}
       ${deal.discount_pct ? `<span class="badge-discount">-${deal.discount_pct}%</span>` : ""}
+      ${deal.partner ? `<span class="badge-partner">${esc(t().partnerBadge)}</span>` : ""}
       ${cardIcons(deal)}
     </div>
     <div class="deal-body">
@@ -667,7 +668,7 @@ function dealCard(deal, compact) {
       <h3 class="deal-card-title" dir="${state.lang === "ar" ? "rtl" : "ltr"}">${esc(dealTitle(deal))}</h3>
       <div class="deal-old-line">${oldPriceHtml(deal)}</div>
       <div class="deal-price-row">
-        ${price ? `<span class="deal-price${deal.discount_pct ? " discounted" : ""}">${esc(price)}</span>` : ""}
+        ${price ? `<span class="deal-price${deal.discount_pct ? " discounted" : deal.partner ? " partner-price" : ""}">${esc(price)}</span>` : ""}
       </div>
     </div>
   </article>`;
@@ -733,7 +734,7 @@ function featuredCard(deal) {
       <h3 class="featured-title" data-open-deal="${esc(deal.url)}" role="button" tabindex="0"
         dir="${state.lang === "ar" ? "rtl" : "ltr"}">${esc(dealTitle(deal))}</h3>
       <div class="deal-price-row">
-        ${price ? `<span class="deal-price${deal.discount_pct ? " discounted" : ""}">${esc(price)}</span>` : ""}
+        ${price ? `<span class="deal-price${deal.discount_pct ? " discounted" : deal.partner ? " partner-price" : ""}">${esc(price)}</span>` : ""}
         ${oldPriceHtml(deal)}
         ${originalPrice(deal) ? `<span class="deal-approx">${esc(originalPrice(deal))}</span>` : ""}
       </div>
@@ -781,6 +782,7 @@ function openDealDetail(url) {
     <div class="detail-media">
       ${deal.image ? `<img ${imgAttrs(deal, true)}>` : ""}
       ${deal.discount_pct ? `<span class="badge-discount">-${deal.discount_pct}%</span>` : ""}
+      ${deal.partner ? `<span class="badge-partner">${esc(t().partnerBadge)}</span>` : ""}
     </div>
     <div class="detail-body">
       ${label || deal.brand ? `<div class="detail-eyebrow">${esc([label, deal.brand].filter(Boolean).join(" · "))}</div>` : ""}
@@ -788,7 +790,7 @@ function openDealDetail(url) {
       ${dealTitle(deal) !== deal.title
         ? `<p class="detail-original" dir="auto"><span>${esc(t().originalTitle)}:</span> ${esc(deal.title)}</p>` : ""}
       <div class="deal-price-row">
-        ${price ? `<span class="deal-price${deal.discount_pct ? " discounted" : ""}">${esc(price)}</span>` : ""}
+        ${price ? `<span class="deal-price${deal.discount_pct ? " discounted" : deal.partner ? " partner-price" : ""}">${esc(price)}</span>` : ""}
         ${oldPriceHtml(deal)}
         ${deal.discount_pct ? `<span class="detail-off">-${deal.discount_pct}%</span>` : ""}
         ${originalPrice(deal) ? `<span class="deal-approx">${esc(originalPrice(deal))}</span>` : ""}
@@ -796,8 +798,8 @@ function openDealDetail(url) {
       ${isConverted(deal) ? `<p class="detail-note">${esc(t().approxNote)}</p>` : ""}
       <div class="deal-meta">${esc(deal.source)} · ${esc(countryLabel(deal))}${deal.published_at ? " · " + esc(timeAgo(deal.published_at)) : ""}${isNew(deal) ? ` · <span class="meta-new">● ${esc(t().newBadge)}</span>` : ""}</div>
       ${deal.excerpt ? `<p class="detail-excerpt" dir="auto">${esc(deal.excerpt)}</p>` : ""}
-      <p class="detail-note">${esc(t().sourceNote)}</p>
-      <a class="btn btn-dark deal-cta" href="${esc(dealLink(deal))}" target="_blank" rel="noopener nofollow">${esc(ctaLabel(deal))}</a>
+      <p class="detail-note">${esc(deal.partner ? t().partnerSourceNote : t().sourceNote)}</p>
+      <a class="btn btn-dark deal-cta" href="${esc(dealLink(deal))}" target="_blank" rel="${deal.partner ? "sponsored nofollow noopener" : "noopener nofollow"}">${esc(ctaLabel(deal))}</a>
       ${detailPartnerHtml(deal)}
       <div class="detail-actions">
         <button type="button" class="mini-btn" data-save="${esc(deal.url)}" aria-pressed="${saved}">${saved ? "♥" : "♡"} ${esc(t().saveDeal)}</button>
@@ -885,7 +887,12 @@ function dealRankScore(deal) {
    only reorder inside each group — they can never lift a
    no-discount deal above a discounted one. */
 function bestDealsCompare(a, b) {
-  return (hasVerifiedDiscount(b) ? 1 : 0) - (hasVerifiedDiscount(a) ? 1 : 0) ||
+  /* Partner products first: their tracked links are what earns,
+     and the eye sees the front of the page. Community deals then
+     keep the verified-discount-first order. The footer trust line
+     states this placement openly. */
+  return (b.partner ? 1 : 0) - (a.partner ? 1 : 0) ||
+    (hasVerifiedDiscount(b) ? 1 : 0) - (hasVerifiedDiscount(a) ? 1 : 0) ||
     (b.featured ? 1 : 0) - (a.featured ? 1 : 0) ||
     dealRankScore(b) - dealRankScore(a) ||
     effectiveDiscountPct(b) - effectiveDiscountPct(a) ||
@@ -940,9 +947,14 @@ function isUnfilteredHomepage() {
    best-deals order, so pagination still reaches every deal and
    no plain-price deal can jump into the discounted group. */
 function rotateHomepageGrid(list) {
-  const discounted = list.filter(hasVerifiedDiscount);
-  const plain = list.filter(d => !hasVerifiedDiscount(d));
-  return [...rotatedDeals(discounted.slice(0, 60), "grid"),
+  /* Partner products lead and rotate among themselves each entry;
+     then the top discounted community deals rotate as before. */
+  const partner = list.filter(d => d.partner);
+  const rest = list.filter(d => !d.partner);
+  const discounted = rest.filter(hasVerifiedDiscount);
+  const plain = rest.filter(d => !hasVerifiedDiscount(d));
+  return [...rotatedDeals(partner, "partner"),
+    ...rotatedDeals(discounted.slice(0, 60), "grid"),
     ...discounted.slice(60), ...plain];
 }
 /* Deals after every filter except the quick tab, so tab counts
@@ -1462,6 +1474,13 @@ function heroDeals() {
     picked.push(d); images.add(d.image);
     if (d.brand) brands.add(d.brand);
   };
+  /* One partner product leads the slider (tracked link, rotates
+     per entry); the remaining slides stay strongest discounted
+     known-brand deals. */
+  const partnerPool = rotatedDeals(state.deals.filter(d =>
+    d.partner && d.image && d.price != null &&
+    (!feat || d.url !== feat.url)), "hero-partner");
+  if (partnerPool.length) take(partnerPool[0]);
   orderedPool.filter(isKnownBrand).forEach(take);
   if (picked.length < 4) orderedPool.forEach(take);
   return picked;
@@ -1510,7 +1529,7 @@ function renderHeroTicker(show) {
     return `<article class="hero-slide" data-open-deal="${esc(d.url)}"
       role="button" tabindex="0" aria-label="${esc(dealTitle(d))}">
       <div class="hero-copy" dir="${state.lang === "ar" ? "rtl" : "ltr"}">
-        <div class="hero-eyebrow">${esc(t().topDeals)}</div>
+        <div class="hero-eyebrow">${esc(d.partner ? t().partnerBadge + " · " + (d.store || d.brand || "") : t().topDeals)}</div>
         <div class="hero-brand">${esc(d.brand || d.source || "")}</div>
         <h3 class="hero-title">${esc(dealTitle(d))}</h3>
         <div class="hero-price-row">

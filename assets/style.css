@@ -85,6 +85,9 @@ input,select{font-family:inherit;font-size:16px}
 .deal-media img{width:100%;height:100%;object-fit:cover;display:block}
 .badge-discount{position:absolute;top:10px;inset-inline-start:10px;background:var(--gold);
   color:#fff;font-weight:800;font-size:.8rem;padding:3px 9px;border-radius:999px}
+.badge-partner{position:absolute;bottom:10px;inset-inline-start:10px;
+  background:#1a1408;color:#e8c877;font-size:.7rem;font-weight:700;
+  letter-spacing:.04em;padding:3px 9px;border-radius:999px}
 .badge-country{position:absolute;bottom:10px;inset-inline-start:10px;
   background:rgba(26,15,8,.78);color:#fff;font-size:.72rem;font-weight:600;
   padding:3px 9px;border-radius:999px}
@@ -485,7 +488,7 @@ body{font-size:16px;line-height:1.5}
 .deal-meta{font-size:.78rem;color:var(--muted)}
 .deal-price{font-family:var(--sans);font-size:1.18rem;font-weight:800;
   letter-spacing:-.01em;color:var(--text)}
-.deal-price.discounted{color:var(--red)}
+.deal-price.discounted,.deal-price.partner-price{color:var(--red)}
 .deal-old-wrap{color:#9A9186;font-size:.85rem;white-space:nowrap}
 .deal-old{color:#9A9186;font-size:.92rem;font-weight:600;text-decoration:line-through}
 .badge-discount{background:var(--red);color:#fff;font-size:.82rem;
