@@ -23,18 +23,18 @@ const I18N = {
     outfitBannerTitle:"Build a full outfit",
     outfitBannerText:"Combine today's discounted picks into a complete look — in seconds.",
     createOutfit:"Create outfit →", allDeals:"All deals",
-    results:n=>n+" results", updated:when=>"updated "+when,
+    results:n=>n+" results", loadingDeals:"Loading today's deals…", updated:when=>"updated "+when,
     emptyDeals:"No deals match your filters yet. Try another category or region.",
     clearFilters:"Clear filters", loadMore:"Show more deals", prevPage:"Previous", nextPage:"Next", pageOf:(x,y)=>"Page "+x+" of "+y, back:"Back",
     welcomeEyebrow:"WELCOME TO SALERADAR", welcomeTitle:"Honest deals. No noise.",
-    welcomeText:"Discounts from deal communities across Europe plus selected US offers, refreshed every hour. Prices shown in your country's currency with the original currency beside them, expired finds removed, affiliate links disclosed.",
+    welcomeText:"Discounts from deal communities across Europe plus selected US offers, refreshed regularly throughout the day. Prices shown in your country's currency with the original currency beside them, expired finds removed, affiliate links disclosed.",
     howEyebrow:"HOW IT WORKS", howTitle:"From scroll to saved in three taps",
     how:[
-      ["🏷️","Browse curated deals","Fresh finds in every department, updated hourly."],
+      ["🏷️","Browse curated deals","Fresh finds in every department, updated regularly throughout the day."],
       ["🌐","Compare across regions","See where each deal ships from; every price shown in your currency."],
       ["♥","Save what you love","Tap the heart to keep deals on this device — no account."],
       ["🛡️","Shop with confidence","You check out with the retailer. Their price is what you pay."]],
-    stats:(deals,countries)=>[[String(deals),"Live deals right now"],[String(countries),"Countries covered"],["Hourly","Automatic refresh"],["100%","Free to use"]],
+    stats:(deals,countries)=>[[String(deals),"Live deals right now"],[String(countries),"Countries covered"],["Daily","Automatic refresh"],["100%","Free to use"]],
     trustEyebrow:"WHY TRUST US", trustTitle:"Built for smart shoppers",
     trust:["Prices in your currency, original currency shown beside — never invented",
       "No fake countdown timers or pressure tactics",
@@ -55,7 +55,7 @@ const I18N = {
     slotTop:"Top", slotBottom:"Bottom", slotPerfume:"Perfume / beauty",
     pickFor:"Pick for", clearBoard:"Clear board", useOutfit:"Use this outfit",
     boardTotal:"Board total", tapSlot:"Tap a slot to add a piece",
-    noSuggested:"Not enough priced clothing, shoes and accessories right now to build a full outfit — check back after the next hourly update.",
+    noSuggested:"Not enough priced clothing, shoes and accessories right now to build a full outfit — check back after the next update.",
     quick:{all:"All",under20:"Under €20",under50:"Under €50",off50:"50%+ off",newToday:"New today"},
     giftEyebrow:"GIFT FINDER", giftTitle:"Find a gift in two taps",
     giftWho:"Who is it for?", giftBudget:"Budget?", anyBudget:"Any budget",
@@ -122,18 +122,18 @@ const I18N = {
     outfitBannerTitle:"ابنِ إطلالة كاملة",
     outfitBannerText:"اجمع مختارات اليوم المخفضة في إطلالة كاملة — بثوانٍ.",
     createOutfit:"أنشئ إطلالة ←", allDeals:"كل الصفقات",
-    results:n=>n+" نتيجة", updated:when=>"آخر تحديث "+when,
+    results:n=>n+" نتيجة", loadingDeals:"جارٍ تحميل صفقات اليوم…", updated:when=>"آخر تحديث "+when,
     emptyDeals:"لا توجد صفقات تطابق فلاترك بعد. جرّب فئة أو منطقة أخرى.",
     clearFilters:"مسح الفلاتر", loadMore:"عرض المزيد من الصفقات", prevPage:"السابق", nextPage:"التالي", pageOf:(x,y)=>"صفحة "+x+" من "+y, back:"رجوع",
     welcomeEyebrow:"أهلاً بك في SaleRadar", welcomeTitle:"صفقات صادقة. بدون ضجيج.",
-    welcomeText:"تخفيضات من مجتمعات الصفقات في أوروبا، تتحدث كل ساعة. الأسعار بعملة بلدك مع العملة الأصلية بجانبها، والصفقات المنتهية تُحذف، وروابط الأفيلييت معلنة بوضوح.",
+    welcomeText:"تخفيضات من مجتمعات الصفقات في أوروبا، تتحدث بانتظام طوال اليوم. الأسعار بعملة بلدك مع العملة الأصلية بجانبها، والصفقات المنتهية تُحذف، وروابط الأفيلييت معلنة بوضوح.",
     howEyebrow:"كيف يعمل", howTitle:"من التصفح إلى الحفظ بثلاث لمسات",
     how:[
-      ["🏷️","تصفح صفقات مختارة","صفقات جديدة في كل الأقسام، تتحدث كل ساعة."],
+      ["🏷️","تصفح صفقات مختارة","صفقات جديدة في كل الأقسام، تتحدث بانتظام طوال اليوم."],
       ["🌐","قارن بين المناطق","اعرف بلد الشحن، وكل الأسعار معروضة بعملة بلدك."],
       ["♥","احفظ ما يعجبك","اضغط القلب لحفظ الصفقات على جهازك — بدون حساب."],
       ["🛡️","تسوّق بثقة","تكمل الشراء عند المتجر، وسعره هو ما تدفعه."]],
-    stats:(deals,countries)=>[[String(deals),"صفقة متاحة الآن"],[String(countries),"دولة مغطاة"],["كل ساعة","تحديث تلقائي"],["100%","مجاني بالكامل"]],
+    stats:(deals,countries)=>[[String(deals),"صفقة متاحة الآن"],[String(countries),"دولة مغطاة"],["يومياً","تحديث تلقائي"],["100%","مجاني بالكامل"]],
     trustEyebrow:"لماذا تثق بنا", trustTitle:"مصمم للمتسوقين الأذكياء",
     trust:["الأسعار بعملة بلدك والعملة الأصلية بجانبها — لا نخترعها أبداً",
       "لا عدّادات وهمية ولا أساليب ضغط",
@@ -221,18 +221,18 @@ const I18N = {
     outfitBannerTitle:"Bygg en hel outfit",
     outfitBannerText:"Kombinera dagens rabatterade fynd till en komplett look — på sekunder.",
     createOutfit:"Skapa outfit →", allDeals:"Alla fynd",
-    results:n=>n+" resultat", updated:when=>"uppdaterad "+when,
+    results:n=>n+" resultat", loadingDeals:"Laddar dagens fynd…", updated:when=>"uppdaterad "+when,
     emptyDeals:"Inga fynd matchar dina filter ännu. Prova en annan kategori eller region.",
     clearFilters:"Rensa filter", loadMore:"Visa fler fynd", prevPage:"Föregående", nextPage:"Nästa", pageOf:(x,y)=>"Sida "+x+" av "+y, back:"Tillbaka",
     welcomeEyebrow:"VÄLKOMMEN TILL SALERADAR", welcomeTitle:"Ärliga fynd. Inget brus.",
-    welcomeText:"Rabatter från fyndgemenskaper i Europa, uppdaterade varje timme. Priser i din valuta med originalvalutan bredvid, utgångna fynd tas bort och affiliatelänkar redovisas öppet.",
+    welcomeText:"Rabatter från fyndgemenskaper i Europa, uppdaterade regelbundet under dagen. Priser i din valuta med originalvalutan bredvid, utgångna fynd tas bort och affiliatelänkar redovisas öppet.",
     howEyebrow:"SÅ FUNKAR DET", howTitle:"Från scroll till sparat på tre tryck",
     how:[
-      ["🏷️","Bläddra bland utvalda fynd","Färska fynd i alla avdelningar, uppdaterat varje timme."],
+      ["🏷️","Bläddra bland utvalda fynd","Färska fynd i alla avdelningar, uppdaterat regelbundet under dagen."],
       ["🌐","Jämför mellan regioner","Se varifrån fyndet skickas; alla priser visas i din valuta."],
       ["♥","Spara det du älskar","Tryck på hjärtat för att spara fynd — inget konto behövs."],
       ["🛡️","Handla med förtroende","Du betalar hos återförsäljaren. Deras pris gäller."]],
-    stats:(deals,countries)=>[[String(deals),"Aktiva fynd just nu"],[String(countries),"Länder täckta"],["Varje timme","Automatisk uppdatering"],["100%","Gratis att använda"]],
+    stats:(deals,countries)=>[[String(deals),"Aktiva fynd just nu"],[String(countries),"Länder täckta"],["Dagligen","Automatisk uppdatering"],["100%","Gratis att använda"]],
     trustEyebrow:"VARFÖR LITA PÅ OSS", trustTitle:"Byggt för smarta shoppare",
     trust:["Priser i din valuta, originalvalutan visas bredvid — aldrig påhittade",
       "Inga falska nedräkningar eller påtryckningar",
@@ -253,7 +253,7 @@ const I18N = {
     slotTop:"Överdel", slotBottom:"Underdel", slotPerfume:"Parfym / skönhet",
     pickFor:"Välj till", clearBoard:"Rensa tavlan", useOutfit:"Använd den här outfiten",
     boardTotal:"Tavlan totalt", tapSlot:"Tryck på en ruta för att lägga till en del",
-    noSuggested:"Inte tillräckligt med prissatta kläder, skor och accessoarer just nu för en hel outfit — kolla igen efter nästa timuppdatering.",
+    noSuggested:"Inte tillräckligt med prissatta kläder, skor och accessoarer just nu för en hel outfit — kolla igen efter nästa uppdatering.",
     quick:{all:"Alla",under20:"Under €20",under50:"Under €50",off50:"50%+ rabatt",newToday:"Nytt idag"},
     giftEyebrow:"PRESENTHJÄLP", giftTitle:"Hitta en present på två tryck",
     giftWho:"Vem är den till?", giftBudget:"Budget?", anyBudget:"Valfri budget",
@@ -401,7 +401,7 @@ const state = {
   homeSeed: homepageRotationSeed(),
   lang: store.get("lang", "en"),
   country: store.get("country", null),
-  deals: [], generatedAt: null, countries: 0, affiliates: [], codes: [],
+  deals: [], loaded: false, generatedAt: null, countries: 0, affiliates: [], codes: [],
   department: "all", subcategory: "all", brand: "all",
   query: "", region: "all", minDiscount: 0, sort: "discount",
   page: 1,
@@ -1122,6 +1122,14 @@ function goHome() {
 }
 
 function renderBrowse() {
+  if (!state.loaded) {
+    $("resultCount").textContent = t().loadingDeals;
+    $("emptyState").hidden = true;
+    $("dealGrid").innerHTML =
+      `<p class="muted loading-deals" role="status">${esc(t().loadingDeals)}</p>`;
+    renderPagination(1);
+    return;
+  }
   renderDeptChips();
   renderQuickTabs();
   renderBrandStrip();
@@ -1351,7 +1359,7 @@ function renderDeptChips() {
   const counts = countBy(state.deals, "department");
   const allImg = deptCircleImage("all");
   box.innerHTML =
-    deptCircle("all", t().allDeals, state.deals.length) +
+    deptCircle("all", t().allDeals, state.loaded ? state.deals.length : null) +
     DEPARTMENTS.filter(d => counts[d] > 0)
       .map(d => deptCircle(d, t().departments[d], counts[d], allImg)).join("");
 }
@@ -1559,7 +1567,7 @@ function renderMenu() {
   /* Departments accordion: expandable to subcategories, counts real,
      empty departments/subcategories hidden. */
   let deptHtml = menuRow(state.department === "all", "department", "all",
-    t().allDeals, state.deals.length);
+    t().allDeals, state.loaded ? state.deals.length : null);
   DEPARTMENTS.filter(d => deptCounts[d] > 0).forEach(d => {
     const expanded = state.expandedDept === d;
     deptHtml += `<div class="dept-group">
@@ -1594,7 +1602,7 @@ function renderMenu() {
   $("discountMenu").innerHTML = bands
     .filter(([band]) => band === 0 || bandCount(band) > 0)
     .map(([band, label]) => menuRow(state.minDiscount === band, "discount-band",
-      band, label, band === 0 ? discPool.length : bandCount(band))).join("");
+      band, label, !state.loaded ? null : band === 0 ? discPool.length : bandCount(band))).join("");
   $("discountVal").textContent = state.minDiscount + "%";
   const range = $("discountRange");
   if (document.activeElement !== range) range.value = state.minDiscount;
@@ -1624,7 +1632,7 @@ function renderMenu() {
     const n = r === "all" ? state.deals.length
       : state.deals.filter(d => (d.region || (d.country === "US" ? "america" : "europe")) === r).length;
     return `<button type="button" class="chip${state.region === r ? " active" : ""}"
-      data-region="${r}">${esc(t().regions[r])} <span class="chip-count">${n}</span></button>`;
+      data-region="${r}">${esc(t().regions[r])}${state.loaded ? ` <span class="chip-count">${n}</span>` : ""}</button>`;
   }).join("");
   $("sortChips").innerHTML = MAIN_SORTS.map(so =>
     `<button type="button" class="chip${state.sort === so ? " active" : ""}"
@@ -1644,6 +1652,11 @@ function renderMenu() {
       .map(d => `<option value="${d}">${esc(t().departments[d])}</option>`).join("");
   alertSel.value = [...alertSel.options].some(o => o.value === prevAlert)
     ? prevAlert : "all";
+  const clearBtn = $("drawerClearBtn");
+  if (clearBtn) clearBtn.hidden = !(state.department !== "all" ||
+    state.subcategory !== "all" || state.brand !== "all" || state.query ||
+    state.minDiscount > 0 || state.quick !== "all" ||
+    state.region !== "all" || state.tab !== "best");
   renderHeading();
 }
 function renderHeading() {
@@ -2712,6 +2725,8 @@ async function loadData() {
       curation = await curRes.value.json().catch(() => curation);
   }
   if (!payload || !Array.isArray(payload.deals)) {
+    state.loaded = true;
+    $("resultCount").textContent = "";
     $("dealGrid").innerHTML = "";
     $("emptyState").hidden = false;
     $("emptyState").querySelector("p").textContent = t().loadError;
@@ -2729,6 +2744,7 @@ async function loadData() {
     const bp = new URLSearchParams(location.search).get("brand");
     if (bp && state.deals.some(d => d.brand === bp)) state.brand = bp;
   } catch (e) {}
+  state.loaded = true;
   renderMenu(); renderBrowse(); renderSaved(); renderAlerts();
   renderOutfit();
   openDeepLinkedDeal();

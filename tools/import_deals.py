@@ -32,7 +32,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -871,6 +871,10 @@ EXCLUDE_PATTERNS = [
     r"\b(zoo|zoos|tierpark|tierparks|eintritt|free entry|entrée gratuite|entrada gratuita|gratis entree|darmowy wstęp|gratis inträde|admission)\b",
     r"\b(warranty extension|extended warranty|garantieverlängerung|extension de garantie|extensión de garantía|garantieverlenging|dodatkowy darmowy rok gwarancji|rok gwarancji|förlängd garanti|garantie (verlängern|aktivieren)|po rejestracji)\b",
     r"\b(kostenloser eintritt|offert à vie|free for life|lebenslang kostenlos|gratis voor het leven|darmowa na zawsze)\b",
+    # books / e-books (no Books department; "lookbook" unaffected)
+    r"\b(books? collection|book set|box set|hardcover|paperback|e-?book|kindle|buchsammlung|bücher|roman|livre|livres|libro|libros|novela|boek|boeken|książka|książki|powieść|bokpaket|böcker)\b",
+    # artificial plants / botanical decor sets (home decor, incl. LEGO Botanicals)
+    r"\b(botanicals|artificial (flower|plant|orchid|bouquet)|künstliche (blume|pflanze|orchidee)|fleur artificielle|plante artificielle|flor artificial|planta artificial|orquídea|kunstbloem|kunstplant|sztuczny kwiat|konstgjord (blomma|växt|orkidé)|home decor|wohndeko|décoration (de la maison|d'intérieur)|decoración del hogar|woonaccessoires|dekoracja domu|inredning)\b",
 ]
 EXCLUDE_RE = [re.compile(p, re.IGNORECASE) for p in EXCLUDE_PATTERNS]
 
@@ -1095,28 +1099,38 @@ REFERENCE_PRICE_HINTS = (
 
 
 def extract_price(title, excerpt, default_currency):
+    # Earliest clearly-written price in the text wins across all
+    # patterns (excerpt starts "price - Merchant ..."), so a later
+    # amount in another currency/unit never beats the deal price.
+    # Amounts followed by a unit (24.35kg, 600Wh, 50ml) are specs,
+    # not prices (Santa Cruz e-bike showed its weight, 2026-12-22).
+    unit_after = re.compile(
+        r"\s?(kg|g|mg|ml|cl|l|cm|mm|m|wh|mah|w|v|nm|inch|zoll|%)\b",
+        re.IGNORECASE)
     for text in (title, excerpt):
         if not text:
             continue
+        matches = []
         for idx, pattern in enumerate(PRICE_PATTERNS):
             for match in pattern.finditer(text):
-                # Skip reference/old prices, e.g. "kostenlos statt 29,99 €".
-                context = text[max(0, match.start() - 30):match.start()].lower()
-                if any(hint in context for hint in REFERENCE_PRICE_HINTS):
-                    continue
-                symbol, amount_raw = (
-                    (match.group(1), match.group(2))
-                    if idx in (0, 2)
-                    else (match.group(2), match.group(1))
-                )
-                amount = parse_amount(amount_raw)
-                if amount is not None:
-                    currency = CURRENCY_BY_SYMBOL.get(
-                        symbol.lower(), default_currency
-                    )
-                    return amount, currency
+                matches.append((match.start(), idx, match))
+        for _pos, idx, match in sorted(matches, key=lambda m: m[0]):
+            context = text[max(0, match.start() - 30):match.start()].lower()
+            if any(hint in context for hint in REFERENCE_PRICE_HINTS):
+                continue
+            if unit_after.match(text[match.end():match.end() + 8]):
+                continue
+            symbol, amount_raw = (
+                (match.group(1), match.group(2))
+                if idx in (0, 2)
+                else (match.group(2), match.group(1))
+            )
+            amount = parse_amount(amount_raw)
+            if amount is not None:
+                currency = CURRENCY_BY_SYMBOL.get(
+                    symbol.lower(), default_currency)
+                return amount, currency
     return None, default_currency
-
 
 
 DISCOUNT_PATTERNS = [
@@ -1352,7 +1366,7 @@ def fetch_feed(url):
             "Accept": "application/rss+xml, application/xml, text/xml, */*",
         },
     )
-    with urllib.request.urlopen(request, timeout=15) as response:
+    with urllib.request.urlopen(request, timeout=10) as response:
         return response.read()
 
 
@@ -1710,8 +1724,19 @@ def apply_translations(deals, dry_run=False):
             except Exception:
                 return deal, tgt, None
 
+        deadline = time.monotonic() + 180
         with ThreadPoolExecutor(max_workers=4) as pool:
-            for deal, tgt, result in pool.map(work, jobs):
+            futures = [pool.submit(work, job) for job in jobs]
+            done = []
+            for fut in as_completed(futures):
+                done.append(fut.result())
+                if time.monotonic() > deadline:
+                    for pending in futures:
+                        pending.cancel()
+                    print("Translation time budget reached; "
+                          "rest retried next run.")
+                    break
+            for deal, tgt, result in done:
                 if result == "QUOTA":
                     quota_hit = True
                     continue
