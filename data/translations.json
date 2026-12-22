@@ -10723,6 +10723,710 @@
    "updated_at": "2026-12-22T11:19:30.269723+00:00",
    "ar": "شامبو وجل استحمام للأطفال من بيوبشن، إصدار بوكيمون سكوييرتل أو سبورتس فريند، كل منهما 230 مل (اشتراك توفير برايم)",
    "sv": "Bübchen schampo och duschgel för barn, Pokémon Squirtle Edition eller Sportsfreund, vardera 230 ml (sparabonnemang Prime)"
+  },
+  "mock neck long sleeve double split maxi dress navy blue": {
+   "en": "Mock Neck Long Sleeve Double Split Maxi Dress Navy Blue",
+   "original": "Mock Neck Long Sleeve Double Split Maxi Dress Navy Blue",
+   "src": "en",
+   "sv": "Maxiklänning med falsk krage, långa ärmar och dubbla slitsar i marinblått",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "فستان ماكسي بفتحتين طويل الأكمام وياقة عالية باللون الأزرق الداكن"
+  },
+  "long sleeve double breasted button winter outerwear pea coat wine red": {
+   "en": "Long Sleeve Double Breasted Button Winter Outerwear Pea Coat Wine Red",
+   "original": "Long Sleeve Double Breasted Button Winter Outerwear Pea Coat Wine Red",
+   "src": "en",
+   "ar": "معطف شتوي طويل الأكمام مزدوج الصدر بأزرار معطف بي كوت أحمر خمري",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "Vinterjacka med långa ärmar, dubbelknäppning och knappar, vinröd"
+  },
+  "plaid notched lapel one button houndstooth blazer jacket grey black": {
+   "en": "Plaid Notched Lapel One Button Houndstooth Blazer Jacket Grey Black",
+   "original": "Plaid Notched Lapel One Button Houndstooth Blazer Jacket Grey Black",
+   "src": "en",
+   "ar": "جاكيت بليزر بنقشة الهاوندزتوث وياقة بطية مدببة وزر واحد باللونين الرمادي والأسود",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "Rutig blazerjacka med slag med skåra, en knapp och houndstooth-mönster, grå/svart"
+  },
+  "sleeveless halter neck belted wedding cocktail jumpsuits dark purple": {
+   "en": "Sleeveless Halter Neck Belted Wedding Cocktail Jumpsuits Dark Purple",
+   "original": "Sleeveless Halter Neck Belted Wedding Cocktail Jumpsuits Dark Purple",
+   "src": "en",
+   "sv": "Ärmlös jumpsuit med halterneck och bälte för bröllop och cocktailtillställningar, mörklila",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "جمبسوت لحفلات الزفاف وحفلات الكوكتيل بدون أكمام بياقة هالتر وحزام بلون أرجواني داكن"
+  },
+  "faux suede zipper bodycon mini skirt leopard dark green": {
+   "en": "Faux Suede Zipper Bodycon Mini Skirt Leopard Dark Green",
+   "original": "Faux Suede Zipper Bodycon Mini Skirt Leopard Dark Green",
+   "src": "en",
+   "sv": "Bodycon-minikjol i fuskmocka med dragkedja, leopardmönster, mörkgrön",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "تنورة قصيرة ضيقة من جلد الغزال الصناعي بسحّاب بنقشة جلد الفهد باللون الأخضر الداكن"
+  },
+  "lace cardigan stand collar short elegant shrug khaki": {
+   "en": "Lace Cardigan Stand Collar Short Elegant Shrug Khaki",
+   "original": "Lace Cardigan Stand Collar Short Elegant Shrug Khaki",
+   "src": "en",
+   "sv": "Spetskofta med ståkrage Kort elegant kofta Khaki",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "كارديغان دانتيل بياقة قائمة قصيرة أنيقة بلون كاكي"
+  },
+  "v neck ribbed casual knit pullover long sleeve sweater light gray": {
+   "en": "V Neck Ribbed Casual Knit Pullover Long Sleeve Sweater Light Gray",
+   "original": "V Neck Ribbed Casual Knit Pullover Long Sleeve Sweater Light Gray",
+   "src": "en",
+   "ar": "كنزة مضلعة كاجوال بتصميم رقبة على شكل V وأكمام طويلة باللون الرمادي الفاتح",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "Ribbad, ledig stickad tröja med V-ringning och långa ärmar, ljusgrå"
+  },
+  "open front casual long sleeve buttons office suit jacket black": {
+   "en": "Open Front Casual Long Sleeve Buttons Office Suit Jacket Black",
+   "original": "Open Front Casual Long Sleeve Buttons Office Suit Jacket Black",
+   "src": "en",
+   "ar": "جاكيت بدلة عملي مفتوح من الأمام بأكمام طويلة وأزرار للمكتب باللون الأسود",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "Ledig kavaj med öppen front, långa ärmar och knappar, svart"
+  },
+  "floral lace mock neck puff short sleeve blouse hot pink": {
+   "en": "Floral Lace Mock Neck Puff Short Sleeve Blouse Hot Pink",
+   "original": "Floral Lace Mock Neck Puff Short Sleeve Blouse Hot Pink",
+   "src": "en",
+   "ar": "بلوزة دانتيل بنقشة زهور وياقة وهمية وأكمام قصيرة منفوخة باللون الوردي الفاقع",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "Blus med blommig spets, falsk krage och korta puffärmar i starkrosa"
+  },
+  "round neck short sleeve crochet knit tops white": {
+   "en": "Round Neck Short Sleeve Crochet Knit Tops White",
+   "original": "Round Neck Short Sleeve Crochet Knit Tops White",
+   "src": "en",
+   "sv": "Kortärmade stickade toppar i virkat material med rund halsringning, vita",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "بلوزات محبوكة من الكروشيه بأكمام قصيرة وياقة دائرية باللون الأبيض"
+  },
+  "button down cotton classic western plaid shirt deep red": {
+   "en": "Button Down Cotton Classic Western Plaid Shirt Deep Red",
+   "original": "Button Down Cotton Classic Western Plaid Shirt Deep Red",
+   "src": "en",
+   "ar": "قميص كلاسيكي بنمط ويسترن من القطن بنقشة مربعات مع أزرار أسفل الياقة باللون الأحمر الداكن",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "Klassisk buttondown-skjorta i bomull med västernrutmönster i djupröd färg"
+  },
+  "velvet elastic waist side zipper narrow leg skinny pants brown": {
+   "en": "Velvet Elastic Waist Side Zipper Narrow Leg Skinny Pants Brown",
+   "original": "Velvet Elastic Waist Side Zipper Narrow Leg Skinny Pants Brown",
+   "src": "en",
+   "sv": "Smalbyxor i sammet med resårmidja och dragkedja i sidan, bruna",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "بنطال ضيق من المخمل بخصر مطاطي وسحّاب جانبي وأرجل ضيقة باللون البني"
+  },
+  "high waist button polka dot straight trousers with seam pocket wine red": {
+   "en": "High Waist Button Polka Dot Straight Trousers with Seam Pocket Wine Red",
+   "original": "High Waist Button Polka Dot Straight Trousers with Seam Pocket Wine Red",
+   "src": "en",
+   "sv": "Raka byxor med hög midja, knappar och prickar samt sömficka i vinrött",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "بنطال بقصة مستقيمة مرتفع الخصر بأزرار ومنقوش بنقشة بولكا دوت مع جيب مخفي باللون الأحمر الداكن"
+  },
+  "chiffon mock neck long sleeves ruffled rompers light blue": {
+   "en": "Chiffon Mock Neck Long Sleeves Ruffled Rompers Light Blue",
+   "original": "Chiffon Mock Neck Long Sleeves Ruffled Rompers Light Blue",
+   "src": "en",
+   "ar": "رومبير من الشيفون بياقة وهمية وأكمام طويلة وكشكشة باللون الأزرق الفاتح",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "Långärmad playsuit i chiffong med falsk krage och volanger, ljusblå"
+  },
+  "notch neck button down sleeveless plaid vest dark gray": {
+   "en": "Notch Neck Button Down Sleeveless Plaid Vest Dark Gray",
+   "original": "Notch Neck Button Down Sleeveless Plaid Vest Dark Gray",
+   "src": "en",
+   "ar": "سترة كاروهات بدون أكمام بياقة بفتحة وياقة بأزرار باللون الرمادي الداكن",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "Ärmlöst rutigt linne med sprundhals och knappar framtill, mörkgrått"
+  },
+  "tropical floral asymmetrical hem bow one-piece swimsuit red": {
+   "en": "Tropical Floral Asymmetrical Hem Bow One-Piece Swimsuit Red",
+   "original": "Tropical Floral Asymmetrical Hem Bow One-Piece Swimsuit Red",
+   "src": "en",
+   "sv": "Röd baddräkt med tropiskt blommönster, asymmetrisk fåll och rosett",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "مايوه قطعة واحدة بحافة غير متماثلة وزينة فيونكة بطبعة زهور استوائية أحمر"
+  },
+  "long sleeves leopard casual pullover hoodies pink leopard": {
+   "en": "Long Sleeves Leopard Casual Pullover Hoodies Pink Leopard",
+   "original": "Long Sleeves Leopard Casual Pullover Hoodies Pink Leopard",
+   "src": "en",
+   "sv": "Leopardmönstrad vardagshuvtröja med långa ärmar, rosa leopardmönster",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "هوديز كاجوال بأكمام طويلة بنقشة جلد الفهد وردي بنقشة جلد الفهد"
+  },
+  "pointed toe stiletto heel over the knee high boots silver": {
+   "en": "Pointed Toe Stiletto Heel Over The Knee High Boots Silver",
+   "original": "Pointed Toe Stiletto Heel Over The Knee High Boots Silver",
+   "src": "en",
+   "ar": "أحذية طويلة فوق الركبة بكعب رفيع مدببة عند منطقة الأصابع باللون الفضي",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "Knähöga stövlar med spetsig tå och stilettklack, silverfärgade"
+  },
+  "fake-2-piece colorblock long sleeves midi sweater dress pink": {
+   "en": "Fake-2-Piece Colorblock Long Sleeves Midi Sweater Dress Pink",
+   "original": "Fake-2-Piece Colorblock Long Sleeves Midi Sweater Dress Pink",
+   "src": "en",
+   "sv": "Falsk tvådelad colorblock-midiklänning med långa ärmar i rosa",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "فستان سترة متوسط الطول بأكمام طويلة بتصميم من قطعتين وهميتين بألوان متباينة باللون الوردي"
+  },
+  "peter pan collar flap pocket single breasted long coat grey": {
+   "en": "Peter Pan Collar Flap Pocket Single Breasted Long Coat Grey",
+   "original": "Peter Pan Collar Flap Pocket Single Breasted Long Coat Grey",
+   "src": "en",
+   "ar": "معطف طويل بأزرار فردية وياقة بيتر بان وجيب قلاب رمادي",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "Enkelknäppt lång kappa med Peter Pan-krage och ficka med lock, grå"
+  },
+  "open front long sleeve business work office blazer white": {
+   "en": "Open Front Long Sleeve Business Work Office Blazer White",
+   "original": "Open Front Long Sleeve Business Work Office Blazer White",
+   "src": "en",
+   "ar": "بليزر عمل رسمي بأكمام طويلة ومفتوح من الأمام باللون الأبيض",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "Vit blazer med långa ärmar och öppen front för kontoret"
+  },
+  "ruffled cap sleeves belted pleated wide leg jumpsuits green": {
+   "en": "Ruffled Cap Sleeves Belted Pleated Wide Leg Jumpsuits Green",
+   "original": "Ruffled Cap Sleeves Belted Pleated Wide Leg Jumpsuits Green",
+   "src": "en",
+   "sv": "Jumpsuits med volanger, holkärmar, bälte och plisserade vida ben i grönt",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "جمبسوت بأكمام قصيرة مكشكشة وحزام وبكسرات وبساق واسعة باللون الأخضر"
+  },
+  "3 pieces floral leopard bikinis & skirt cover-up beach set yellow": {
+   "en": "3 Pieces Floral Leopard Bikinis & Skirt Cover-Up Beach Set Yellow",
+   "original": "3 Pieces Floral Leopard Bikinis & Skirt Cover-Up Beach Set Yellow",
+   "src": "en",
+   "ar": "طقم شاطئ مكون من 3 قطع من البيكيني بنقشة الزهور والنمر وتنورة خارجية باللون الأصفر",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "3-delat set med bikini med blommor och leopardmönster samt strandkjol, gult"
+  },
+  "colorblock long sleeves hollow out knitted cardigan gray": {
+   "en": "Colorblock Long Sleeves Hollow Out Knitted Cardigan Gray",
+   "original": "Colorblock Long Sleeves Hollow Out Knitted Cardigan Gray",
+   "src": "en",
+   "sv": "Stickad cardigan med färgblock och långa ärmar i grått",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "كارديغان تريكو بأكمام طويلة بتصميم كولور بلوك ومفتوح رمادي"
+  },
+  "polo collar zipper long sleeve solid color casual sweater green": {
+   "en": "Polo Collar Zipper Long Sleeve Solid Color Casual Sweater Green",
+   "original": "Polo Collar Zipper Long Sleeve Solid Color Casual Sweater Green",
+   "src": "en",
+   "sv": "Enfärgad, ledig tröja med polokrage, dragkedja och långa ärmar, grön",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "سترة كاجوال بلون سادة بأكمام طويلة وسحاب وياقة بولو خضراء"
+  },
+  "faux leather stand collar moto biker cropped jacket shrugs dark red": {
+   "en": "Faux Leather Stand Collar Moto Biker Cropped Jacket Shrugs Dark Red",
+   "original": "Faux Leather Stand Collar Moto Biker Cropped Jacket Shrugs Dark Red",
+   "src": "en",
+   "sv": "Kort bikerjacka i konstläder med ståkrage, mörkröd",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "جاكيت قصير من الجلد الصناعي بياقة واقفة بتصميم موتو بايكر بلون أحمر داكن"
+  },
+  "satin puff sleeves faux pearl decor blouse apricot": {
+   "en": "Satin Puff Sleeves Faux Pearl Decor Blouse Apricot",
+   "original": "Satin Puff Sleeves Faux Pearl Decor Blouse Apricot",
+   "src": "en",
+   "ar": "بلوزة من الساتان بأكمام منفوخة مزينة باللؤلؤ الصناعي باللون المشمشي",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "Blus i satin med puffärmar och dekoration med konstgjorda pärlor, aprikosfärgad"
+  },
+  "colorblock knit striped cap sleeves top khaki": {
+   "en": "Colorblock Knit Striped Cap Sleeves Top Khaki",
+   "original": "Colorblock Knit Striped Cap Sleeves Top Khaki",
+   "src": "en",
+   "ar": "بلوزة محبوكة بأكمام قصيرة مخططة بتصميم كولور بلوك باللون الكاكي",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "Randig stickad topp med color block och korta ärmar, khaki"
+  },
+  "leotard shirt collared button down long sleeves bodysuit pink": {
+   "en": "Leotard Shirt Collared Button Down Long Sleeves Bodysuit Pink",
+   "original": "Leotard Shirt Collared Button Down Long Sleeves Bodysuit Pink",
+   "src": "en",
+   "ar": "قميص ليوتارد بياقة وأزرار وأكمام طويلة بودي سوت وردي",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "Leotard-body med krage, knappar och långa ärmar, rosa"
+  },
+  "high waist stretch denim long bell pants flare jeans army green": {
+   "en": "High Waist Stretch Denim Long Bell Pants Flare Jeans Army Green",
+   "original": "High Waist Stretch Denim Long Bell Pants Flare Jeans Army Green",
+   "src": "en",
+   "sv": "Långa klockbyxor i stretchdenim med hög midja, utsvängda jeans i armégrönt",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "بنطال جينز طويل بقصة واسعة من قماش الدنيم المطاطي بخصر مرتفع باللون الأخضر العسكري"
+  },
+  "high waist button polka dot straight trousers with seam pocket navy blue": {
+   "en": "High Waist Button Polka Dot Straight Trousers with Seam Pocket Navy Blue",
+   "original": "High Waist Button Polka Dot Straight Trousers with Seam Pocket Navy Blue",
+   "src": "en",
+   "sv": "Raka byxor med hög midja, knappar och prickar samt sömficka i marinblått",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "بنطال بقصة مستقيمة مرتفع الخصر بأزرار ومنقوش بنقشة بولكا دوت مع جيب مخفي كحلي"
+  },
+  "eyelet short sleeves button down tie waist rompers white": {
+   "en": "Eyelet Short Sleeves Button Down Tie Waist Rompers White",
+   "original": "Eyelet Short Sleeves Button Down Tie Waist Rompers White",
+   "src": "en",
+   "sv": "Vit playsuit med korta ärmar, knappar och knytning i midjan",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "رومبير بأكمام قصيرة مع ثقوب وأزرار ورباط عند الخصر باللون الأبيض"
+  },
+  "stand collar lightweight gilet quilted zipper vest wine red": {
+   "en": "Stand Collar Lightweight Gilet Quilted Zipper Vest Wine Red",
+   "original": "Stand Collar Lightweight Gilet Quilted Zipper Vest Wine Red",
+   "src": "en",
+   "sv": "Lätt quiltad väst med ståkrage och dragkedja i vinrött",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "سترة خفيفة بدون أكمام بياقة واقفة مبطنة بسحاب باللون الأحمر الخمري"
+  },
+  "tropical print short sleeves one-piece swimsuit black": {
+   "en": "Tropical Print Short Sleeves One-Piece Swimsuit Black",
+   "original": "Tropical Print Short Sleeves One-Piece Swimsuit Black",
+   "src": "en",
+   "sv": "Svart baddräkt med korta ärmar och tropiskt tryck",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "بدلة سباحة قطعة واحدة بأكمام قصيرة بطبعة استوائية باللون الأسود"
+  },
+  "long sleeves leopard casual pullover hoodies khaki": {
+   "en": "Long Sleeves Leopard Casual Pullover Hoodies Khaki",
+   "original": "Long Sleeves Leopard Casual Pullover Hoodies Khaki",
+   "src": "en",
+   "ar": "كنزة بغطاء للرأس كاجوال بأكمام طويلة بنقشة جلد الفهد باللون الكاكي",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "Leopardmönstrade vardagshoodies med långa ärmar i khaki"
+  },
+  "rust-resistant ocean style alloy pendant beaded adjustable anklet set black/one size": {
+   "en": "Rust-Resistant Ocean Style Alloy Pendant Beaded Adjustable Anklet Set Black/One Size",
+   "original": "Rust-Resistant Ocean Style Alloy Pendant Beaded Adjustable Anklet Set Black/One Size",
+   "src": "en",
+   "ar": "طقم خلخال قابل للتعديل من الخرز مع دلاية من خليط معدني على طراز المحيط مقاوم للصدأ أسود/مقاس واحد",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "Rostbeständigt set med ankelkedjor med pärlor och hängsmycke i legering i havsstil, svart/en storlek"
+  },
+  "lapel sheer mesh patchwork long sleeve midi dress red": {
+   "en": "Lapel Sheer Mesh Patchwork Long Sleeve Midi Dress Red",
+   "original": "Lapel Sheer Mesh Patchwork Long Sleeve Midi Dress Red",
+   "src": "en",
+   "sv": "Midirklänning med krage, genomskinligt mesh och lappteknik och långa ärmar, röd",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "فستان متوسط الطول بأكمام طويلة مع ياقة طية صدر وتصميم من قماش شبكي شفاف مع قطع متداخلة باللون الأحمر"
+  },
+  "vintage button up jacquard steampunk waistcoat suit vest black": {
+   "en": "Vintage Button Up Jacquard Steampunk Waistcoat Suit Vest Black",
+   "original": "Vintage Button Up Jacquard Steampunk Waistcoat Suit Vest Black",
+   "src": "en",
+   "ar": "سترة جاكار كلاسيكية بأزرار من الأمام بتصميم ستيم بانك سترة بدلة سوداء",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "Vintage-väst i jacquard med knappar, steampunk, kostymväst, svart"
+  },
+  "cotton linen office short sleeve notched lapel blazer dark blue": {
+   "en": "Cotton Linen Office Short Sleeve Notched Lapel Blazer Dark Blue",
+   "original": "Cotton Linen Office Short Sleeve Notched Lapel Blazer Dark Blue",
+   "src": "en",
+   "sv": "Blazer i bomullslinne med korta ärmar och kavajslag med hack för kontoret i mörkblått",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "بليزر من القطن والكتان بأكمام قصيرة وياقة بطية صدر صدر مقصوصة للمكتب باللون الأزرق الداكن"
+  },
+  "elegant office work sleeveless belted long jumpsuit purple": {
+   "en": "Elegant Office Work Sleeveless Belted Long Jumpsuit Purple",
+   "original": "Elegant Office Work Sleeveless Belted Long Jumpsuit Purple",
+   "src": "en",
+   "sv": "Elegant lång jumpsuit utan ärmar med bälte för kontorsarbete, lila",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "جمبسوت طويل أنيق بدون أكمام مع حزام للعمل في المكتب باللون الأرجواني"
+  },
+  "lego speed champions mercedes-amg g 63 & mercedes-amg sl 63 - 76924": {
+   "en": "LEGO Speed Champions Mercedes-AMG G 63 & Mercedes-AMG SL 63 - 76924",
+   "original": "LEGO Speed Champions Mercedes-AMG G 63 & Mercedes-AMG SL 63 - 76924",
+   "src": "en",
+   "ar": "ليغو سبيد تشامبيونز مرسيدس-AMG G 63 ومرسيدس-AMG SL 63 - 76924",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "LEGO Speed Champions Mercedes-AMG G 63 och Mercedes-AMG SL 63 – 76924"
+  },
+  "adidas women's taekwondo shoes $44 + free shipping w/ adiclub @ adidas": {
+   "en": "adidas Women's Taekwondo Shoes $44 + Free Shipping w/ adiClub @ adidas",
+   "original": "adidas Women's Taekwondo Shoes $44 + Free Shipping w/ adiClub @ adidas",
+   "src": "en",
+   "ar": "أحذية التايكوندو النسائية من أديداس 44 دولارًا + شحن مجاني مع adiClub @ adidas",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "adidas Taekwondoskor för damer 44 $ + fri frakt med adiClub @ adidas"
+  },
+  "adidas women's vl court bold shoes (grey two / off white / core white) $28 + free shipping": {
+   "en": "adidas Women's VL Court Bold Shoes (Grey Two / Off White / Core White) $28 + Free Shipping",
+   "original": "adidas Women's VL Court Bold Shoes (Grey Two / Off White / Core White) $28 + Free Shipping",
+   "src": "en",
+   "sv": "adidas VL Court Bold-skor för damer (Grey Two / Off White / Core White) 28 $ + fri frakt",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "حذاء VL Court Bold للنساء من أديداس (رمادي فاتح / أبيض كريمي / أبيض كلاسيكي) 28 دولارًا + شحن مجاني"
+  },
+  "vecukty 43pcs play doctor kit for kids, pretend medical toy set with lights & sound, simulation spray, stethoscope & accessories $23.99": {
+   "en": "Vecukty 43Pcs Play Doctor Kit for Kids, Pretend Medical Toy Set with Lights & Sound, Simulation Spray, Stethoscope & Accessories $23.99",
+   "original": "Vecukty 43Pcs Play Doctor Kit for Kids, Pretend Medical Toy Set with Lights & Sound, Simulation Spray, Stethoscope & Accessories $23.99",
+   "src": "en",
+   "ar": "مجموعة لعب دور الطبيب من فيكوتي مكونة من 43 قطعة للأطفال، مجموعة ألعاب طبية وهمية مع أضواء وأصوات، بخاخ محاكاة، سماعة طبيب وملحقات 23.99 دولارًا",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "Vecukty 43-delars lekdoktorskit för barn, leksaksset för rollspel som läkare med ljus och ljud, simuleringsspray, stetoskop och tillbehör 23,99 $"
+  },
+  "elemis pro-collagen marine cream anti-wrinkle face moisturiser 50ml - at checkout (£39.21 s&s)": {
+   "en": "ELEMIS Pro-Collagen Marine Cream Anti-Wrinkle Face Moisturiser 50ml - at checkout (£39.21 S&S)",
+   "original": "ELEMIS Pro-Collagen Marine Cream Anti-Wrinkle Face Moisturiser 50ml - at checkout (£39.21 S&S)",
+   "src": "en",
+   "ar": "كريم ELEMIS Pro-Collagen Marine Cream المرطب للوجه ومضاد للتجاعيد 50 مل - عند الدفع (39.21 جنيهًا إسترلينيًا مع الاشتراك والتوفير)",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "ELEMIS Pro-Collagen Marine Cream Anti-Wrinkle Face Moisturiser 50 ml – i kassan (39,21 £ med Prenumerera och spara)"
+  },
+  "under armour womens 3 pack xl thong briefs": {
+   "en": "Under Armour Womens 3 Pack XL Thong Briefs",
+   "original": "Under Armour Womens 3 Pack XL Thong Briefs",
+   "src": "en",
+   "ar": "سراويل داخلية ثونغ للنساء من أندر آرمور عبوة من 3 قطع مقاس XL",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "Under Armour 3-pack XL-trosor för damer"
+  },
+  "moncler pour homme eau de parfum spray 60ml - sold by direct cosmetics": {
+   "en": "Moncler pour Homme Eau de Parfum Spray 60ml - Sold by Direct Cosmetics",
+   "original": "Moncler pour Homme Eau de Parfum Spray 60ml - Sold by Direct Cosmetics",
+   "src": "en",
+   "ar": "عطر مونكليه بور اوم او دو بارفان سبراي 60 مل - من بيع Direct Cosmetics",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "Moncler pour Homme Eau de Parfum Spray 60 ml – Säljs av Direct Cosmetics"
+  },
+  "puma x dora the explorer bella donna sneakers kids": {
+   "en": "PUMA x DORA The Explorer Bella Donna Sneakers Kids",
+   "original": "PUMA x DORA The Explorer Bella Donna Sneakers Kids",
+   "src": "en",
+   "ar": "حذاء رياضي بيلا دونا من بوما × دورا المستكشفة للأطفال",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "PUMA x DORA The Explorer Bella Donna-sneakers för barn"
+  },
+  "river island mens chukka boots nubuck padded collar - black (sizes 6 - 11) - w/code": {
+   "en": "River Island Mens Chukka Boots Nubuck Padded Collar - Black (Sizes 6 - 11) - w/code",
+   "original": "River Island Mens Chukka Boots Nubuck Padded Collar - Black (Sizes 6 - 11) - w/code",
+   "src": "en",
+   "ar": "أحذية تشوكا للرجال من ريفر آيلاند من جلد النوبوك مع طوق مبطن - أسود (المقاسات 6 - 11) - مع رمز",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "River Island Chukka-kängor för herr i nubuck med vadderad krage – Svart (storlek 6–11) – med kod"
+  },
+  "nike mens standard issue crew tracksuit in dark smoke grey with code": {
+   "en": "Nike Mens Standard Issue Crew Tracksuit in Dark Smoke Grey With Code",
+   "original": "Nike Mens Standard Issue Crew Tracksuit in Dark Smoke Grey With Code",
+   "src": "en",
+   "sv": "Nike Standard Issue Crew-träningsoverall för herr i färgen Dark Smoke Grey med kod",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "بدلة رياضية رجالية من نايكي بتصميم كرو ستاندرد إيشو باللون الرمادي الداكن مع رمز"
+  },
+  "kinderkraft wooden highchair 3 in 1 enock, multifunctional baby chair, ajustable heigh and footrest, safety harness": {
+   "en": "Kinderkraft Wooden Highchair 3 in 1 ENOCK, Multifunctional Baby Chair, Ajustable Heigh and Footrest, Safety Harness",
+   "original": "Kinderkraft Wooden Highchair 3 in 1 ENOCK, Multifunctional Baby Chair, Ajustable Heigh and Footrest, Safety Harness",
+   "src": "en",
+   "ar": "كرسي أطفال خشبي عالي 3 في 1 من كيندر كرافت، كرسي أطفال متعدد الوظائف، ارتفاع ومسند قدم قابلين للتعديل، حزام أمان",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "Kinderkrafts högstol i trä 3-i-1 ENOCK, multifunktionell barnstol, justerbar höjd och fotstöd, säkerhetssele"
+  },
+  "cmf by nothing watch 3 pro smart watch (dark grey) $52.24 + free s&h at amazon": {
+   "en": "CMF BY Nothing Watch 3 Pro Smart Watch (Dark Grey) $52.24 + Free S&H at Amazon",
+   "original": "CMF BY Nothing Watch 3 Pro Smart Watch (Dark Grey) $52.24 + Free S&H at Amazon",
+   "src": "en",
+   "ar": "ساعة ذكية CMF BY Nothing Watch 3 Pro (رمادي داكن) 52.24 دولارًا + شحن وتوصيل مجانيان على أمازون",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "CMF BY Nothing Watch 3 Pro Smartklocka (mörkgrå) 52,24 $ + fri frakt på Amazon"
+  },
+  "versace rose flamboyante woda perfumowana unisex 100 ml": {
+   "original": "Versace Rose Flamboyante woda perfumowana unisex 100 ml",
+   "src": "pl",
+   "en": "Versace Rose Flamboyante Eau de Parfum Unisex 100 ml",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "Versace Rose Flamboyante Eau de Parfum unisex 100 ml",
+   "ar": "فيرساتشي روز فلامبويانت عطر للجنسين 100 مل"
+  },
+  "montre zeppelin lz 129 hindenburg moonphase quartz femme 36mm 7039-1": {
+   "original": "Montre Zeppelin LZ 129 Hindenburg Moonphase Quartz Femme 36mm 7039-1",
+   "src": "fr",
+   "en": "Zeppelin LZ 129 Hindenburg Moonphase Quartz Watch for Women 36mm 7039-1",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "Damklocka Zeppelin LZ 129 Hindenburg Moonphase Quartz 36 mm 7039-1",
+   "ar": "ساعة زبلين LZ 129 هيندنبورغ مون فايز كوارتز للنساء 36 مم 7039-1"
+  },
+  "calvin klein my euphoria perfume para mujer": {
+   "original": "Calvin Klein My Euphoria Perfume para mujer",
+   "src": "es",
+   "en": "Calvin Klein My Euphoria Perfume for Women",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "عطر كالفن كلاين ماي يوفوريا للنساء",
+   "sv": "Calvin Klein My Euphoria – parfym för kvinnor"
+  },
+  "bebeconfort aspirador nasal eléctrico bebé con pulverización, desde 0 años, pulverización y succión 2en1, saca mocos bebés": {
+   "original": "Bebeconfort Aspirador Nasal Eléctrico Bebé con Pulverización, Desde 0 años, Pulverización y Succión 2en1, Saca Mocos Bebés",
+   "src": "es",
+   "en": "Bebeconfort Electric Nasal Aspirator for Babies with Spray, From 0 years, 2-in-1 Spray and Suction, Baby Mucus Remover",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "بيبي كونفورت شفاطة أنف كهربائية للأطفال مع بخاخ، من عمر 0 سنة، بخاخ وشفط 2 في 1، شفاطة مخاط للأطفال",
+   "sv": "Bebeconfort elektrisk nässug för spädbarn med spray, från 0 år, spray och sug 2-i-1, snorsug för spädbarn"
+  },
+  "pulsioxímetro pediátrico para niños y bebés - oxímetro de pulso infantil con pantalla oled multidireccional, medidor de saturación de oxígen": {
+   "original": "Pulsioxímetro Pediátrico para Niños y Bebés - Oxímetro de Pulso Infantil con Pantalla OLED Multidireccional, Medidor de Saturación de Oxígen",
+   "src": "es",
+   "en": "Pediatric Pulse Oximeter for Children and Babies - Children's Pulse Oximeter with Multidirectional OLED Display, Oxygen Saturation Monitor",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "Pediatrisk pulsoximeter för barn och spädbarn – Pulsoximeter för barn med flerriktad OLED-skärm, syremättnadsmätare",
+   "ar": "جهاز قياس التأكسج النبضي للأطفال والرضع - جهاز قياس التأكسج النبضي للأطفال بشاشة OLED متعددة الاتجاهات، جهاز قياس تشبع الأكسجين"
+  },
+  "bolso bandolera mandarina duck": {
+   "original": "Bolso Bandolera Mandarina Duck",
+   "src": "es",
+   "en": "Mandarina Duck Crossbody Bag",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "حقيبة كروس من ماندارينا داك",
+   "sv": "Axelremsväska från Mandarina Duck"
+  },
+  "gucci guilty love edition pour homme edp 50 ml": {
+   "original": "Gucci Guilty Love Edition Pour Homme EDP 50 ml",
+   "src": "pl",
+   "en": "Gucci Guilty Love Edition Pour Homme EDP 50 ml",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "غوتشي غيلتي لوف إديشن بور اوم EDP 50 مل",
+   "sv": "Gucci Guilty Love Edition Pour Homme EDP 50 ml"
+  },
+  "[müller+filiallieferung] tom ford eau de soleil blanc 2025 eau de toilette | frisch-zitrischer duft, 30ml für 37,84 € | nur 34,54 € mit cb": {
+   "original": "[Müller+Filiallieferung] Tom Ford Eau de Soleil Blanc 2025 Eau de Toilette | frisch-zitrischer Duft, 30ml für 37,84 € | nur 34,54 € mit CB",
+   "src": "de",
+   "en": "[Müller+Store Delivery] Tom Ford Eau de Soleil Blanc 2025 Eau de Toilette | Fresh, citrusy fragrance, 30 ml for €37.84 | Only €34.54 with CB",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "[مولر+توصيل إلى الفرع] توم فورد أو دو سوليه بلانك 2025 أو دو تواليت | عطر منعش بالليمون، 30 مل بسعر 37.84 يورو | فقط 34.54 يورو مع بطاقة العملاء",
+   "sv": "[Müller+Filialleverans] Tom Ford Eau de Soleil Blanc 2025 Eau de Toilette | frisk citrusdoft, 30 ml för 37,84 € | endast 34,54 € med kundklubb"
+  },
+  "gucci guilty pour homme woda perfumowana dla mężczyzn 150 ml": {
+   "original": "Gucci Guilty Pour Homme woda perfumowana dla mężczyzn 150 ml",
+   "src": "pl",
+   "en": "Gucci Guilty Pour Homme Eau de Parfum for Men 150 ml",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "غوتشي غيلتي بور هوم عطر للرجال 150 مل",
+   "sv": "Gucci Guilty Pour Homme Eau de Parfum för män 150 ml"
+  },
+  "lego harry potter 76419 schloss hogwarts mit schlossgelände": {
+   "original": "LEGO Harry Potter 76419 Schloss Hogwarts mit Schlossgelände",
+   "src": "de",
+   "ar": "ليغو هاري بوتر 76419 قلعة هوجورتس مع ساحة القلعة",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "en": "LEGO Harry Potter 76419 Hogwarts Castle and Grounds",
+   "sv": "LEGO Harry Potter 76419 Hogwarts slott med slottspark"
+  },
+  "[amazon prime] lego marvel 76341 groot im ravager-outfit für 37,39 € (6,60 € rabatt an der kasse)": {
+   "original": "[Amazon Prime] LEGO Marvel 76341 Groot im Ravager-Outfit für 37,39 € (6,60 € Rabatt an der Kasse)",
+   "src": "de",
+   "en": "[Amazon Prime] LEGO Marvel 76341 Groot in Ravager Gear for €37.39 (€6.60 discount at checkout)",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "[Amazon Prime] LEGO Marvel 76341 Groot i Ravager-outfit för 37,39 € (6,60 € rabatt i kassan)",
+   "ar": "[Amazon Prime] ليغو مارفل 76341 غروت بزي رافيجر بسعر 37.39 يورو (خصم 6.60 يورو عند الدفع)"
+  },
+  "prada paradoxe woda perfumowana dla kobiet 50 ml (najniższa historyczna)": {
+   "original": "Prada Paradoxe woda perfumowana dla kobiet 50 ml (najniższa historyczna)",
+   "src": "pl",
+   "en": "Prada Paradoxe Eau de Parfum for Women 50 ml (lowest ever)",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "برادا بارادوكس عطر للنساء 50 مل (أقل سعر على الإطلاق)",
+   "sv": "Prada Paradoxe Eau de Parfum för kvinnor 50 ml (lägsta någonsin)"
+  },
+  "cybex gold kindersitz pallas g3 i-size (fog grey) für 165,18 € / magic black für 170,99 € inkl. versand (baby-wunschliste 140,40 €) [amazon]": {
+   "original": "CYBEX Gold Kindersitz Pallas G3 i-Size (Fog Grey) für 165,18 € / Magic Black für 170,99 € inkl. Versand (Baby-Wunschliste 140,40 €) [Amazon]",
+   "src": "de",
+   "en": "CYBEX Gold Pallas G3 i-Size Child Safety Seat (Fog Grey) for €165.18 / Magic Black for €170.99 incl. Shipping (Baby Wish List €140.40) [Amazon]",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "مقعد الأطفال CYBEX Gold Pallas G3 i-Size (Fog Grey) بسعر 165.18 يورو / Magic Black بسعر 170.99 يورو شامل الشحن (قائمة أمنيات الطفل 140.40 يورو) [أمازون]",
+   "sv": "CYBEX Gold bilbarnstol Pallas G3 i-Size (Fog Grey) för 165,18 € / Magic Black för 170,99 € inkl. Frakt (Baby-önskelista 140,40 €) [Amazon]"
+  },
+  "lego 40812 kerst sneeuwpopornamenten": {
+   "original": "LEGO 40812 Kerst Sneeuwpopornamenten",
+   "src": "nl",
+   "en": "LEGO 40812 Christmas Snowman Ornaments",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "ليغو 40812 زينة رجل الثلج لعيد الميلاد",
+   "sv": "LEGO 40812 Juldekorationer med snögubbar"
+  },
+  "jeu de société pili pili (via 5,95€ sur la carte)": {
+   "original": "Jeu de Société Pili Pili (via 5,95€ sur la carte)",
+   "src": "fr",
+   "en": "Pili Pili Board Game (via €5.95 on the card)",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "Sällskapsspel Pili Pili (via 5,95 € på kortet)",
+   "ar": "لعبة الطاولة بيلي بيلي (عبر البطاقة بسعر 5.95 يورو)"
+  },
+  "bialetti 5408 mini express set stranger things, verfärbbare tassen, 2er": {
+   "original": "BIALETTI 5408 Mini Express Set Stranger Things, verfärbbare Tassen, 2er",
+   "src": "de",
+   "en": "BIALETTI 5408 Mini Express Set Stranger Things, color-changing cups, set of 2",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "طقم بيانتي 5408 ميني إكسبريس من Stranger Things، أكواب قابلة لتغيير اللون، عدد 2",
+   "sv": "BIALETTI 5408 Mini Express-set Stranger Things, koppar som ändrar färg, 2 st."
+  },
+  "czepek kąpielowy dla dorosłych unisex za 11,99 zł / w opisie w tej samej cenie również dziecięcy [kupon 20/100 zł] @ amazon": {
+   "original": "Czepek kąpielowy dla dorosłych unisex za 11,99 zł / w opisie w tej samej cenie również dziecięcy [kupon 20/100 zł] @ Amazon",
+   "src": "pl",
+   "en": "Unisex adult swim cap for PLN 11.99 / in the description, the children's version is also available at the same price [PLN 20/100 coupon] @ Amazon",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "قبعة سباحة للجنسين للبالغين بسعر 11.99 زلوتي بولندي / في الوصف، توجد أيضًا قبعة سباحة للأطفال بنفس السعر [قسيمة 20/100 زلوتي بولندي] @ Amazon",
+   "sv": "Unisex badmössa för vuxna för 11,99 PLN / i beskrivningen till samma pris även för barn [kupong 20/100 PLN] @ Amazon"
+  },
+  "jack wolfskin everquest texapore mid damen winterstiefel für 52,98 € inkl. versand | gr. 36, 37, 38, 39, 40 | wasserdicht, bis -30 °c, rosa": {
+   "original": "Jack Wolfskin Everquest Texapore Mid Damen Winterstiefel für 52,98 € inkl. Versand | Gr. 36, 37, 38, 39, 40 | wasserdicht, bis -30 °C, rosa",
+   "src": "de",
+   "en": "Jack Wolfskin Everquest Texapore Mid Women's Winter Boots for €52.98 incl. Shipping | Sizes 36, 37, 38, 39, 40 | Waterproof, down to -30°C, pink",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "حذاء شتوي نسائي جاك وولفسكين إيفر كويست تيكسابور ميد بسعر 52.98 يورو شامل الشحن | المقاسات 36، 37، 38، 39، 40 | مقاومة للماء، حتى -30 درجة مئوية، وردية اللون",
+   "sv": "Jack Wolfskin Everquest Texapore Mid vinterstövlar för damer för 52,98 € inkl. Frakt | Storlek 36, 37, 38, 39, 40 | Vattentäta, ner till -30 °C, rosa"
+  },
+  "meerdere sets laagste prijs ooit lego one piece bijvoorbeeld de schuilplaats van dr. hiriluk 75641": {
+   "original": "Meerdere sets laagste prijs ooit LEGO ONE PIECE bijvoorbeeld De schuilplaats van Dr. Hiriluk 75641",
+   "src": "nl",
+   "en": "Several sets at the lowest price ever, e.g., LEGO ONE PIECE Dr. Hiriluk's Hideout 75641",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "عدة مجموعات بأقل سعر على الإطلاق من LEGO ONE PIECE على سبيل المثال مخبأ الدكتور هيريلوك 75641",
+   "sv": "Flera set till lägsta pris någonsin LEGO ONE PIECE, till exempel Dr. Hiriluks gömställe 75641"
+  },
+  "relaxdays mesa de camping plegable de altura regulable 60×60×40 cm aluminio/mdf negra impermeable": {
+   "original": "Relaxdays Mesa de Camping Plegable de Altura Regulable 60×60×40 cm Aluminio/MDF Negra Impermeable",
+   "src": "es",
+   "en": "Relaxdays Foldable Camping Table, Adjustable Height, 60×60×40 cm, Aluminum/MDF, Black, Waterproof",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "ريلاكس دايز طاولة تخييم قابلة للطي وقابلة للتعديل في الارتفاع 60×60×40 سم من الألومنيوم/MDF سوداء مقاومة للماء",
+   "sv": "Relaxdays Hopfällbart campingbord med justerbar höjd 60 × 60 × 40 cm Aluminium/MDF Svart Vattentätt"
+  },
+  "timberland auburn falls 6 inch lace up boots herren stiefel – herbst/winter, schwarz/wheat/rust, verschiedene größen ab 105,99 €": {
+   "original": "Timberland Auburn Falls 6 Inch Lace Up Boots Herren Stiefel – Herbst/Winter, Schwarz/Wheat/Rust, verschiedene Größen ab 105,99 €",
+   "src": "de",
+   "en": "Timberland Auburn Falls 6-Inch Lace-Up Boots Men's Boots – Fall/Winter, Black/Wheat/Rust, Various Sizes from €105.99",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "تيمبرلاند أوبورن فولز 6 إنش حذاء برقبة برباط للرجال – خريف/شتاء، أسود/قمحي/صدئ، مقاسات مختلفة ابتداءً من 105.99 يورو",
+   "sv": "Timberland Auburn Falls 6 Inch Lace Up Boots Herrkängor – Höst/Vinter, Svart/Vete/Rost, olika storlekar från 105,99 €"
+  },
+  "druga zabawka za 1 zł w biedronka home, np. 2x gravitrax skytrax lite za 100 zł (50 zł/szt.), też pokémon, minecraft i pluszaki lego": {
+   "original": "Druga zabawka za 1 zł w Biedronka Home, np. 2x GraviTrax Skytrax Lite za 100 zł (50 zł/szt.), też Pokémon, Minecraft i pluszaki LEGO",
+   "src": "pl",
+   "en": "Second toy for PLN 1 at Biedronka Home, e.g., 2x GraviTrax Skytrax Lite for PLN 100 (PLN 50/pc.), also Pokémon, Minecraft and LEGO plush toys",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "Den andra leksaken för 1 PLN hos Biedronka Home, t.ex. 2 st. GraviTrax Skytrax Lite för 100 PLN (50 PLN/st.), även Pokémon, Minecraft och LEGO-gosedjur",
+   "ar": "الدمية الثانية بسعر 1 زلوتي في بيدرونكا هوم، على سبيل المثال: 2x GraviTrax Skytrax Lite بسعر 100 زلوتي (50 زلوتي للقطعة)، وأيضًا بوكيمون وماينكرافت والدمى المحشوة من ليغو"
+  },
+  "uniwersalny adapter podróżny anker nano 5w1 20 w, 2x usb-c, 2x usb-a – ponad 200 krajów | amazon": {
+   "original": "Uniwersalny adapter podróżny Anker Nano 5w1 20 W, 2x USB-C, 2x USB-A – ponad 200 krajów | Amazon",
+   "src": "pl",
+   "en": "Anker Nano 5-in-1 20W Universal Travel Adapter, 2x USB-C, 2x USB-A – Over 200 Countries | Amazon",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "محول سفر عالمي أنكر نانو 5 في 1 بقوة 20 واط، 2 × USB-C، 2 × USB-A – أكثر من 200 دولة | أمازون",
+   "sv": "Anker Nano 5-i-1 20 W universell reseadapter, 2x USB-C, 2x USB-A – över 200 länder | Amazon"
+  },
+  "under armour rival flc jogginghose / s,m,l bei picksport": {
+   "original": "Under Armour Rival flc Jogginghose / S,M,L bei Picksport",
+   "src": "de",
+   "en": "Under Armour Rival Fleece Sweatpants / S, M, L at Picksport",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "بنطال رياضي أندر آرمور رايفال فليس / مقاسات S،M،L متوفر لدى بيكسبورت",
+   "sv": "Under Armour Rival flc joggingbyxor / S, M, L hos Picksport"
+  },
+  "rękawice narciarskie dla dzieci wedze gl 500 za 49,99zł @ decathlon": {
+   "original": "Rękawice narciarskie dla dzieci Wedze GL 500 za 49,99zł @ Decathlon",
+   "src": "pl",
+   "en": "Wedze GL 500 children's ski gloves for PLN 49.99 @ Decathlon",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "قفازات تزلج للأطفال Wedze GL 500 بسعر 49.99 زلوتي @ دكاتلون",
+   "sv": "Wedze GL 500 skidhandskar för barn för 49,99 PLN @ Decathlon"
+  },
+  "under armour bawełniane meskie spodnie dresowe - 14,99 euro": {
+   "original": "UNDER ARMOUR Bawełniane meskie spodnie dresowe - 14,99 euro",
+   "src": "pl",
+   "en": "UNDER ARMOUR Men's Cotton Sweatpants - 14.99 euros",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "أندر آرمور بنطال رياضي رجالي قطني - 14.99 يورو",
+   "sv": "UNDER ARMOUR Joggingbyxor i bomull för herr – 14,99 euro"
+  },
+  "adidas torba do jogi duffel (33,5 l; 25,5 cm x 54 cm x 25,5 cm) @ decathlon": {
+   "original": "Adidas Torba do jogi Duffel (33,5 l; 25,5 cm x 54 cm x 25,5 cm) @ Decathlon",
+   "src": "pl",
+   "en": "Adidas Yoga Duffel Bag (33.5 L; 25.5 cm x 54 cm x 25.5 cm) @ Decathlon",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "حقيبة يوغا دافل من أديداس (33.5 لتر؛ 25.5 سم × 54 سم × 25.5 سم) @ دكathlon",
+   "sv": "Adidas Duffel-yogaväska (33,5 l; 25,5 cm x 54 cm x 25,5 cm) @ Decathlon"
+  },
+  "wellensteyn herren winterjacke \"blackjack men short\" (bjms-1001) schwarz gr. xl-xxxl * blau für 112€ (neukunden 81,60€)": {
+   "original": "Wellensteyn Herren Winterjacke \"Blackjack Men Short\" (BJMS-1001) Schwarz Gr. XL-XXXL * Blau für 112€ (Neukunden 81,60€)",
+   "src": "de",
+   "en": "Wellensteyn Men's Winter Jacket \"Blackjack Men Short\" (BJMS-1001) Black Sizes XL–XXXL * Blue for €112 (new customers €81.60)",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "جاكيت شتوي رجالي من ويلينشتاين \"بلاك جاك مين شورت\" (BJMS-1001) أسود مقاس XL-XXXL * أزرق بسعر 112 يورو (للعملاء الجدد 81.60 يورو)",
+   "sv": "Wellensteyn vinterjacka för herr \"Blackjack Men Short\" (BJMS-1001) Svart stl. XL–XXXL * Blå för 112 € (nya kunder 81,60 €)"
+  },
+  "e-bike urban raleigh one 27.5\" (alloy/single mit riemenantrieb/mivice 360wh/21.2kg/sgw130kg) - 2 farben (2026)": {
+   "original": "E-Bike Urban Raleigh ONE 27.5\" (Alloy/Single mit Riemenantrieb/Mivice 360Wh/21.2kg/SGW130kg) - 2 Farben (2026)",
+   "src": "de",
+   "en": "Raleigh ONE 27.5\" Urban E-Bike (Alloy/Single with belt drive/Mivice 360Wh/21.2kg/SGW130kg) - 2 colors (2026)",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "Elcykel Urban Raleigh ONE 27,5\" (Alloy/Single med remdrift/Mivice 360 Wh/21,2 kg/SGW130 kg) – 2 färger (2026)",
+   "ar": "دراجة كهربائية Urban Raleigh ONE مقاس 27.5 بوصة (من الألومنيوم/بسرعة واحدة مع نظام دفع بحزام/محرك Mivice بقوة 360 واط في الساعة/21.2 كجم/الوزن الإجمالي المسموح به 130 كجم) - لونان (2026)"
+  },
+  "lego kerstboom (40573) voor €26,99 bij intratuin": {
+   "original": "LEGO Kerstboom (40573) voor €26,99 bij Intratuin",
+   "src": "nl",
+   "en": "LEGO Christmas Tree (40573) for €26.99 at Intratuin",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "شجرة عيد الميلاد من LEGO (40573) بسعر 26.99 يورو في إنتراتوين",
+   "sv": "LEGO Julgran (40573) för 26,99 € på Intratuin"
+  },
+  "płetwy do nurkowania i snorkelingu decathlon ff 100 krótkie w rozmiarach 40-47 @ decathlon": {
+   "original": "Płetwy do nurkowania i snorkelingu Decathlon FF 100 krótkie w rozmiarach 40-47 @ Decathlon",
+   "src": "pl",
+   "en": "Decathlon FF 100 short fins for diving and snorkeling, sizes 40–47 @ Decathlon",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "زعانف الغوص والغوص السطحي دكاتلون FF 100 قصيرة بمقاسات 40-47 @ دكاتلون",
+   "sv": "Fenor för dykning och snorkling Decathlon FF 100 korta i storlekarna 40–47 @ Decathlon"
+  },
+  "laufband walking pad dynamix, 1-6/10 km/h, led-display&kabellose fernbedienung": {
+   "original": "Laufband Walking Pad DynamiX, 1-6/10 km/h, LED-Display&Kabellose Fernbedienung",
+   "src": "de",
+   "en": "DynamiX Walking Pad Treadmill, 1–6/10 km/h, LED Display & Wireless Remote Control",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "Löpband Walking Pad DynamiX, 1–6/10 km/h, LED-display och trådlös fjärrkontroll",
+   "ar": "جهاز المشي المتحرك DynamiX، 1-6/10 كم/ساعة، شاشة LED وجهاز تحكم عن بُعد لاسلكي"
+  },
+  "sigg trinkflasche harry potter 750ml -müller/amazon prime": {
+   "original": "Sigg Trinkflasche Harry Potter 750ml -Müller/Amazon Prime",
+   "src": "de",
+   "en": "Sigg Harry Potter Water Bottle 750ml – Müller/Amazon Prime",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "زجاجة مياه سيج هاري بوتر 750 مل - مولر/أمازون برايم",
+   "sv": "Sigg vattenflaska Harry Potter 750 ml – Müller/Amazon Prime"
+  },
+  "chaussures de course homme merrell morphlite road-to-trail - taille 42": {
+   "original": "Chaussures de course homme Merrell Morphlite Road-to-Trail - Taille 42",
+   "src": "fr",
+   "en": "Merrell Morphlite Road-to-Trail Men's Running Shoes - Size 42",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "Merrell Morphlite Road-to-Trail löparskor för herr – Storlek 42",
+   "ar": "حذاء الجري للرجال ميريل مورفلايت رود تو ترايل - مقاس 42"
+  },
+  "lyle & scott villa sneakers heren (grijs/zwart, maat 40-46) @ ibood": {
+   "original": "Lyle & Scott Villa Sneakers heren (grijs/zwart, maat 40-46) @ iBOOD",
+   "src": "nl",
+   "en": "Lyle & Scott Villa Sneakers for men (gray/black, sizes 40–46) @ iBOOD",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "ar": "أحذية رياضية رجالي من مجموعة فيلا من لايل آند سكوت (رمادي/أسود، مقاس 40-46) @ iBOOD",
+   "sv": "Lyle & Scott Villa Sneakers för herr (grå/svart, storlek 40–46) @ iBOOD"
+  },
+  "sélection de sneakers le coq sportif homme en promotion (astra, veloce, courtset, racerone, ollie...) tailles du 39 au 46": {
+   "original": "Sélection de sneakers Le Coq Sportif homme en promotion (Astra, Veloce, Courtset, Racerone, Ollie...) Tailles du 39 au 46",
+   "src": "fr",
+   "en": "Selection of Le Coq Sportif men's sneakers on sale (Astra, Veloce, Courtset, Racerone, Ollie...) Sizes 39 to 46",
+   "updated_at": "2026-12-22T16:01:53.870616+00:00",
+   "sv": "Urval av sneakers för herr från Le Coq Sportif på rea (Astra, Veloce, Courtset, Racerone, Ollie...) Storlekar från 39 till 46",
+   "ar": "تشكيلة من أحذية سنيكرز لو كوك سبورتيف للرجال في عروض ترويجية (أسترا، فيلوتشي، كورتسيت، ريسرون، أولي...) المقاسات من 39 إلى 46"
   }
  }
 }
