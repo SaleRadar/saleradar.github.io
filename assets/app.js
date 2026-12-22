@@ -103,7 +103,7 @@ const I18N = {
     discoverTitle:"Discover", seasonsTitle:"Sale seasons", guideBest:"Best deals in Europe", guideCalendar:"Sale calendar", guideHow:"How SaleRadar works",
     quickTabsLabel:"Quick views", tabEndingSoon:"Ending soon",
     endingNote:"Oldest deals first — closest to leaving SaleRadar (deals are removed after 14 days). Each store sets its own end time, so check the price there.",
-    trustLine:"Partner products first, then ranked by discount, brand and your country.", partnerBadge:"Partner", partnerSourceNote:"\u201cView deal\u201d opens this product at the partner store. SaleRadar may earn a commission \u2014 at no extra cost to you. Always confirm the final price there.",
+    trustLine:"Partner products are mixed in with the deals; ranking is by discount, brand and your country.", partnerBadge:"Partner", partnerSourceNote:"\u201cView deal\u201d opens this product at the partner store. SaleRadar may earn a commission \u2014 at no extra cost to you. Always confirm the final price there.",
     tickerLabel:"SaleRadar announcements", tickerLive:n=>n+" live deals right now", tickerNew:n=>n+" new deals in the last 24 hours",
     seasonBannerMore:"Sale seasons ›", seasonDismiss:"Dismiss",
     seasonBanners:{mellandagsreaTeaser:"Mellandagsrea starts 26 December — Sweden's big after-Christmas sale is coming.",mellandagsrea:"Mellandagsrea is on — Sweden's after-Christmas sale runs until 6 January. Each store sets its own dates.",january:"January sales are on across Europe — many stores clear winter stock this month.",summer:"Summer sales are on across Europe — many stores discount spring and summer stock now.",backToSchool:"Back-to-school season — kids' clothing, shoes and backpacks are often discounted now.",singlesDay:"Singles Day (11.11) is here — many online stores run short sales around 11 November.",blackFriday:"Black Friday week — many stores discount heavily this week. Check the final price at the store."},
@@ -202,7 +202,7 @@ const I18N = {
     discoverTitle:"اكتشف", seasonsTitle:"مواسم التخفيضات", guideBest:"أفضل التخفيضات في أوروبا", guideCalendar:"تقويم التخفيضات", guideHow:"كيف يعمل SaleRadar",
     quickTabsLabel:"عروض سريعة", tabEndingSoon:"ينتهي قريباً",
     endingNote:"العروض الأقدم أولاً — الأقرب لمغادرة SaleRadar (تُحذف العروض بعد 14 يوماً). كل متجر يحدد وقت انتهائه بنفسه، فتحقق من السعر عنده.",
-    trustLine:"منتجات الشركاء أولاً، ثم الترتيب حسب الخصم والماركة وبلدك.", partnerBadge:"شريك", partnerSourceNote:"زر «عرض الصفقة» يفتح هذا المنتج لدى المتجر الشريك. قد يحصل SaleRadar على عمولة — دون أي كلفة إضافية عليك. تأكد دائماً من السعر النهائي هناك.",
+    trustLine:"منتجات الشركاء مخلوطة مع العروض، والترتيب حسب الخصم والماركة وبلدك.", partnerBadge:"شريك", partnerSourceNote:"زر «عرض الصفقة» يفتح هذا المنتج لدى المتجر الشريك. قد يحصل SaleRadar على عمولة — دون أي كلفة إضافية عليك. تأكد دائماً من السعر النهائي هناك.",
     tickerLabel:"إعلانات SaleRadar", tickerLive:n=>n+" عرضاً متاحاً الآن", tickerNew:n=>"عروض جديدة خلال آخر 24 ساعة: "+n,
     seasonBannerMore:"مواسم التخفيضات ›", seasonDismiss:"إغلاق",
     seasonBanners:{mellandagsreaTeaser:"تبدأ تخفيضات Mellandagsrea في 26 ديسمبر — تخفيضات ما بعد عيد الميلاد الكبرى في السويد قادمة.",mellandagsrea:"بدأت تخفيضات Mellandagsrea — تخفيضات ما بعد عيد الميلاد في السويد مستمرة حتى 6 يناير، وكل متجر يحدد مواعيده بنفسه.",january:"تخفيضات يناير جارية في أوروبا — متاجر كثيرة تصفّي بضاعة الشتاء هذا الشهر.",summer:"تخفيضات الصيف جارية في أوروبا — متاجر كثيرة تخفّض بضاعة الربيع والصيف الآن.",backToSchool:"موسم العودة إلى المدارس — ملابس الأطفال والأحذية والحقائب المدرسية غالباً ما تكون مخفّضة الآن.",singlesDay:"يوم العزّاب 11.11 وصل — متاجر إلكترونية كثيرة تقدّم تخفيضات قصيرة حول 11 نوفمبر.",blackFriday:"أسبوع الجمعة السوداء — متاجر كثيرة تقدّم خصومات كبيرة هذا الأسبوع، تحققوا من السعر النهائي عند المتجر."},
@@ -301,7 +301,7 @@ const I18N = {
     discoverTitle:"Upptäck", seasonsTitle:"Reasäsonger", guideBest:"Bästa reorna i Europa", guideCalendar:"Reakalender", guideHow:"Så fungerar SaleRadar",
     quickTabsLabel:"Snabbvyer", tabEndingSoon:"Slutar snart",
     endingNote:"Äldsta fynden först — närmast att lämna SaleRadar (fynd tas bort efter 14 dagar). Varje butik sätter sin egen sluttid, så kontrollera priset där.",
-    trustLine:"Partnerprodukter först, sedan sorterat efter rabatt, varumärke och ditt land.", partnerBadge:"Partner", partnerSourceNote:"\u201dVisa fynd\u201d öppnar produkten hos partnerbutiken. SaleRadar kan få provision \u2014 utan extra kostnad för dig. Bekräfta alltid slutpriset där.",
+    trustLine:"Partnerprodukter blandas med fynden; sorteringen sker efter rabatt, varumärke och ditt land.", partnerBadge:"Partner", partnerSourceNote:"\u201dVisa fynd\u201d öppnar produkten hos partnerbutiken. SaleRadar kan få provision \u2014 utan extra kostnad för dig. Bekräfta alltid slutpriset där.",
     tickerLabel:"Meddelanden från SaleRadar", tickerLive:n=>n+" aktuella fynd just nu", tickerNew:n=>n+" nya fynd senaste dygnet",
     seasonBannerMore:"Reasäsonger ›", seasonDismiss:"Stäng",
     seasonBanners:{mellandagsreaTeaser:"Mellandagsrean börjar 26 december — Sveriges stora rea efter jul är på väg.",mellandagsrea:"Mellandagsrean är igång — pågår till 6 januari. Varje butik sätter sina egna datum.",january:"Januarirean är igång i Europa — många butiker rear ut vintervaror den här månaden.",summer:"Sommarrean är igång i Europa — många butiker rear vår- och sommarvaror nu.",backToSchool:"Skolstartssäsong — barnkläder, skor och ryggsäckar är ofta på rea nu.",singlesDay:"Singles Day (11.11) är här — många nätbutiker har korta reor runt 11 november.",blackFriday:"Black Friday-veckan — många butiker rear kraftigt den här veckan. Kontrollera slutpriset hos butiken."},
@@ -887,12 +887,13 @@ function dealRankScore(deal) {
    only reorder inside each group — they can never lift a
    no-discount deal above a discounted one. */
 function bestDealsCompare(a, b) {
-  /* Partner products first: their tracked links are what earns,
-     and the eye sees the front of the page. Community deals then
-     keep the verified-discount-first order. The footer trust line
-     states this placement openly. */
-  return (b.partner ? 1 : 0) - (a.partner ? 1 : 0) ||
-    (hasVerifiedDiscount(b) ? 1 : 0) - (hasVerifiedDiscount(a) ? 1 : 0) ||
+  /* Verified-discount deals first as a group. Partner products
+     carry no verified discount, so on their own they would sink
+     below every discounted deal; interleavePartner() below mixes
+     them through the list instead of blocking them at the front
+     (Aso, 2026-12-22: all brands mixed together). The footer
+     trust line states this placement openly. */
+  return (hasVerifiedDiscount(b) ? 1 : 0) - (hasVerifiedDiscount(a) ? 1 : 0) ||
     (b.featured ? 1 : 0) - (a.featured ? 1 : 0) ||
     dealRankScore(b) - dealRankScore(a) ||
     effectiveDiscountPct(b) - effectiveDiscountPct(a) ||
@@ -946,16 +947,38 @@ function isUnfilteredHomepage() {
    discounted deals and then plain-price deals keep the stable
    best-deals order, so pagination still reaches every deal and
    no plain-price deal can jump into the discounted group. */
+/* Mix partner products through the community deals: the first
+   partner card after two community cards, then one partner card
+   after every three community cards. Partner stays prominent on
+   every page (about 6 of the first 24) without a one-brand block
+   at the front. Leftover partner products follow at the end, so
+   pagination still reaches everything. */
+function interleavePartner(partner, rest) {
+  if (!partner.length || !rest.length) return [...rest, ...partner];
+  const out = [];
+  let p = 0, sincePartner = 0, gap = 2;
+  rest.forEach(d => {
+    out.push(d);
+    if (++sincePartner >= gap && p < partner.length) {
+      out.push(partner[p++]);
+      sincePartner = 0;
+      gap = 3;
+    }
+  });
+  while (p < partner.length) out.push(partner[p++]);
+  return out;
+}
 function rotateHomepageGrid(list) {
-  /* Partner products lead and rotate among themselves each entry;
-     then the top discounted community deals rotate as before. */
-  const partner = list.filter(d => d.partner);
+  /* Partner products rotate among themselves each entry and are
+     mixed through the rotating top discounted community deals,
+     so every entry and pull-refresh shows a different mix. */
+  const partner = rotatedDeals(list.filter(d => d.partner), "partner");
   const rest = list.filter(d => !d.partner);
   const discounted = rest.filter(hasVerifiedDiscount);
   const plain = rest.filter(d => !hasVerifiedDiscount(d));
-  return [...rotatedDeals(partner, "partner"),
-    ...rotatedDeals(discounted.slice(0, 60), "grid"),
+  const community = [...rotatedDeals(discounted.slice(0, 60), "grid"),
     ...discounted.slice(60), ...plain];
+  return interleavePartner(partner, community);
 }
 /* Deals after every filter except the quick tab, so tab counts
    always match what tapping the tab will show. */
@@ -992,6 +1015,9 @@ function filteredDeals() {
     list.sort((a, b) => dir *
       ((a.published_at || "").localeCompare(b.published_at || "")) ||
       dealRankScore(b) - dealRankScore(a));
+    if (state.tab === "newToday")
+      list = interleavePartner(list.filter(d => d.partner),
+        list.filter(d => !d.partner));
     return list;
   }
   const by = {
@@ -1004,9 +1030,14 @@ function filteredDeals() {
     discount: bestDealsCompare,
   }[state.sort] || bestDealsCompare;
   list.sort(by);
-  /* Fresh faces on the unfiltered homepage only. Departments,
-     brand/search/filter views and explicit sorts stay stable. */
+  /* Fresh faces on the unfiltered homepage only. Departments and
+     other views keep a stable order, but partner products are
+     still mixed through them (e.g. Women) under the default
+     best-deals sort. Explicit sorts stay exactly as chosen. */
   if (isUnfilteredHomepage()) list = rotateHomepageGrid(list);
+  else if (state.sort === "discount")
+    list = interleavePartner(list.filter(d => d.partner),
+      list.filter(d => !d.partner));
   return list;
 }
 
