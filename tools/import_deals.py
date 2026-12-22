@@ -1802,7 +1802,7 @@ PARTNER_FEEDS = [
         "department": "women", "subcategory": "clothing",
         "country": "EU", "country_en": "Europe", "country_ar": "أوروبا",
         "limit": 30, "price_min": 30, "price_max": 300,
-        "timeout": 120, "classify": "symbol",
+        "timeout": 180, "classify": "symbol",
         "max_per_department": {"kids": 4},
         "brands": {
             "Dolce&Gabbana", "Off-White", "Balmain", "Twinset",
@@ -1884,7 +1884,7 @@ def _partner_classify(config, row, title):
     return dept, sub
 
 
-def parse_partner_feed(csv_bytes, config, now=None):
+def parse_partner_feed(csv_bytes, config, now=None, diagnostics=None):
     """Select a varied, honest slice of one Admitad CSV feed.
 
     Only available products with a real price and picture; size
@@ -1902,7 +1902,15 @@ def parse_partner_feed(csv_bytes, config, now=None):
     week_seed = now.strftime("%G-W%V")
     buckets = {}
     seen_bases = set()
+    if diagnostics is not None:
+        diagnostics.update({"rows": 0, "vendors": {}})
     for row in reader:
+        if diagnostics is not None:
+            diagnostics["rows"] += 1
+            vendor_name = html.unescape(
+                (row.get("vendor") or "").strip()) or "(none)"
+            vendors = diagnostics["vendors"]
+            vendors[vendor_name] = vendors.get(vendor_name, 0) + 1
         if (row.get("available") or "").strip().lower() != "true":
             continue
         try:
@@ -2005,37 +2013,84 @@ def parse_partner_feed(csv_bytes, config, now=None):
     return selected
 
 
+def _normalize_feed_url(value):
+    """Tolerate common secret-paste slips: surrounding whitespace or
+    quotes, or a missing scheme. The value itself stays private."""
+    url = (value or "").strip().strip("\"'").strip()
+    if url and "://" not in url:
+        url = "https://" + url
+    return url
+
+
+def _fetch_partner_feed(feed_url, timeout):
+    """Download one partner feed, retrying once. The Symbol
+    catalogue is ~36 MB and its server is slow (30-40s locally),
+    so a single stalled attempt must not lose the whole store."""
+    last_exc = None
+    for attempt in (1, 2):
+        try:
+            request = urllib.request.Request(
+                feed_url, headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(
+                    request, timeout=timeout) as response:
+                chunks = []
+                while True:
+                    chunk = response.read(1024 * 256)
+                    if not chunk:
+                        break
+                    chunks.append(chunk)
+                return b"".join(chunks)
+        except Exception as exc:  # retry once, then report
+            last_exc = exc
+            if attempt == 1:
+                time.sleep(5)
+    raise last_exc
+
+
 def import_partner_products():
     """Fetch every configured partner feed; failures are reported
     and skipped, never breaking the community import."""
     products = []
     for config in PARTNER_FEEDS:
-        feed_url = os.environ.get(config["env"], "").strip()
+        feed_url = _normalize_feed_url(os.environ.get(config["env"], ""))
         if not feed_url:
             print(f"{config['store']:<14} skipped "
                   f"({config['env']} not set)")
             continue
+        diagnostics = {}
         try:
             if feed_url.startswith("file://"):
                 # Offline testing only; production uses the secret.
                 raw = Path(feed_url[7:]).read_bytes()
             else:
-                request = urllib.request.Request(
-                    feed_url, headers={"User-Agent": USER_AGENT})
-                with urllib.request.urlopen(
-                        request,
-                        timeout=config.get("timeout", 60)) as response:
-                    raw = response.read()
-            picked = parse_partner_feed(raw, config)
+                raw = _fetch_partner_feed(
+                    feed_url, config.get("timeout", 60))
+            picked = parse_partner_feed(
+                raw, config, diagnostics=diagnostics)
         except Exception as exc:  # feed down/changed: keep site alive
+            detail = type(exc).__name__
+            if isinstance(exc, urllib.error.HTTPError):
+                detail += f" HTTP {exc.code}"
             print(f"{config['store']:<14} feed failed "
-                  f"({type(exc).__name__}); skipped")
+                  f"({detail}); skipped")
+            continue
+        if not picked:
+            # Zero from a non-empty feed almost always means the
+            # secret holds another store's feed address (the brand
+            # filter then rejects every row). Name the vendors seen
+            # so the log shows exactly which feed was read, without
+            # ever printing the private address.
+            top = sorted(diagnostics.get("vendors", {}).items(),
+                         key=lambda kv: -kv[1])[:3]
+            print(f"{config['store']:<14}   0 partner products "
+                  f"from {diagnostics.get('rows', 0)} feed rows; "
+                  f"vendors seen: {top} "
+                  f"(check the {config['env']} secret value)")
             continue
         print(f"{config['store']:<14} {len(picked):>3} partner "
               f"products (tracked deeplinks)")
         products.extend(picked)
     return products
-
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
