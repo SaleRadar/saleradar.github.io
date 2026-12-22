@@ -947,12 +947,31 @@ function isUnfilteredHomepage() {
    discounted deals and then plain-price deals keep the stable
    best-deals order, so pagination still reaches every deal and
    no plain-price deal can jump into the discounted group. */
-/* Mix partner products through the community deals: the first
-   partner card after two community cards, then one partner card
-   after every three community cards. Partner stays prominent on
-   every page (about 6 of the first 24) without a one-brand block
+/* Mix partner products through the community deals: one partner
+   card after every two community cards (8 of the first 24).
+   Partner stays prominent on every page without a one-brand block
    at the front. Leftover partner products follow at the end, so
    pagination still reaches everything. */
+/* Partner slots rotate store-by-store, so one partner store
+   (e.g. the only one stating old prices) cannot fill the whole
+   first page: Allegra K, ChicMe, Symbol, jewellery, glasses... */
+function mixPartnerStores(partner) {
+  const queues = new Map();
+  partner.forEach(d => {
+    const key = d.store || d.source || d.brand || "";
+    if (!queues.has(key)) queues.set(key, []);
+    queues.get(key).push(d);
+  });
+  const out = [];
+  let progressed = true;
+  while (progressed) {
+    progressed = false;
+    queues.forEach(q => {
+      if (q.length) { out.push(q.shift()); progressed = true; }
+    });
+  }
+  return out;
+}
 function interleavePartner(partner, rest) {
   if (!partner.length || !rest.length) return [...rest, ...partner];
   const out = [];
@@ -962,7 +981,7 @@ function interleavePartner(partner, rest) {
     if (++sincePartner >= gap && p < partner.length) {
       out.push(partner[p++]);
       sincePartner = 0;
-      gap = 3;
+      gap = 2;
     }
   });
   while (p < partner.length) out.push(partner[p++]);
@@ -972,7 +991,7 @@ function rotateHomepageGrid(list) {
   /* Partner products rotate among themselves each entry and are
      mixed through the rotating top discounted community deals,
      so every entry and pull-refresh shows a different mix. */
-  const partner = rotatedDeals(list.filter(d => d.partner), "partner");
+  const partner = mixPartnerStores(rotatedDeals(list.filter(d => d.partner), "partner"));
   const rest = list.filter(d => !d.partner);
   const discounted = rest.filter(hasVerifiedDiscount);
   const plain = rest.filter(d => !hasVerifiedDiscount(d));
@@ -1016,7 +1035,7 @@ function filteredDeals() {
       ((a.published_at || "").localeCompare(b.published_at || "")) ||
       dealRankScore(b) - dealRankScore(a));
     if (state.tab === "newToday")
-      list = interleavePartner(list.filter(d => d.partner),
+      list = interleavePartner(mixPartnerStores(list.filter(d => d.partner)),
         list.filter(d => !d.partner));
     return list;
   }
@@ -1036,7 +1055,7 @@ function filteredDeals() {
      best-deals sort. Explicit sorts stay exactly as chosen. */
   if (isUnfilteredHomepage()) list = rotateHomepageGrid(list);
   else if (state.sort === "discount")
-    list = interleavePartner(list.filter(d => d.partner),
+    list = interleavePartner(mixPartnerStores(list.filter(d => d.partner)),
       list.filter(d => !d.partner));
   return list;
 }

@@ -1781,12 +1781,51 @@ def apply_translations(deals, dry_run=False):
 PARTNER_FEEDS = [
     {
         "env": "ADMITAD_FEED_ALLEGRA_K",
-        "store": "Allegra K",
-        "brand": "Allegra K",
-        "department": "women",
-        "subcategory": "clothing",
+        "store": "Allegra K", "brand": "Allegra K",
+        "department": "women", "subcategory": "clothing",
         "country": "EU", "country_en": "Europe", "country_ar": "أوروبا",
-        "limit": 40,
+        "limit": 40, "price_min": 5, "price_max": 150,
+    },
+    {
+        "env": "ADMITAD_FEED_CHICME",
+        "store": "ChicMe", "brand": "ChicMe",
+        "department": "women", "subcategory": "clothing",
+        "country": "EU", "country_en": "Europe", "country_ar": "أوروبا",
+        "limit": 30, "price_min": 5, "price_max": 80,
+    },
+    {
+        # Luxury multi-brand catalogue (75k rows, ~36 MB): known
+        # brands only, sane price band, longer download timeout,
+        # department from the feed's gender param / product name.
+        "env": "ADMITAD_FEED_SYMBOL",
+        "store": "Symbol", "brand": None,  # brand = feed vendor
+        "department": "women", "subcategory": "clothing",
+        "country": "EU", "country_en": "Europe", "country_ar": "أوروبا",
+        "limit": 30, "price_min": 30, "price_max": 300,
+        "timeout": 120, "classify": "symbol",
+        "max_per_department": {"kids": 4},
+        "brands": {
+            "Dolce&Gabbana", "Off-White", "Balmain", "Twinset",
+            "Brunello Cucinelli", "Peserico", "Stefano Ricci",
+            "Gia Borghini", "Cashmere&Whiskey",
+        },
+    },
+    {
+        "env": "ADMITAD_FEED_ITALOJEWELRY",
+        "store": "Italojewelry", "brand": "Italojewelry",
+        "department": "women", "subcategory": "accessories",
+        "country": "EU", "country_en": "Europe", "country_ar": "أوروبا",
+        "limit": 12, "price_min": 30, "price_max": 400,
+        "prefer_cheap": True,
+    },
+    {
+        # Eyeglasses with a real stated old price in the feed, so
+        # these partner cards honestly show badge + before-price.
+        "env": "ADMITAD_FEED_GLASSESLIT",
+        "store": "Glasseslit", "brand": "Glasseslit",
+        "department": "women", "subcategory": "accessories",
+        "country": "EU", "country_en": "Europe", "country_ar": "أوروبا",
+        "limit": 12, "price_min": 3, "price_max": 60,
     },
 ]
 # Eye-catching women's pieces first, round-robin so the front page
@@ -1795,6 +1834,8 @@ _PARTNER_TYPE_KEYWORDS = [
     "dress", "coat", "blazer", "jumpsuit", "skirt", "cardigan",
     "sweater", "jacket", "blouse", "top", "shirt", "pants",
     "trousers", "romper", "vest", "suit", "hoodie",
+    "sneakers", "boots", "shoes", "bag", "ring", "necklace",
+    "earrings", "bracelet", "sunglasses", "eyeglasses", "glasses",
 ]
 
 
@@ -1809,8 +1850,38 @@ def _partner_type(name):
 def _partner_base_title(name):
     # Feed names end with "/<size>" (e.g. "... Coat Pink/M"): the
     # size is a variant, not part of the product name visitors see.
-    title = re.sub(r"/[A-Za-z0-9.]+$", "", (name or "").strip())
+    title = html.unescape((name or "").strip())
+    title = re.sub(r"/[A-Za-z0-9.]+$", "", title)
     return re.sub(r"\s+", " ", title).strip()
+
+
+def _partner_classify(config, row, title):
+    """(department, subcategory) for one partner product."""
+    dept, sub = config["department"], config["subcategory"]
+    if config.get("classify") != "symbol":
+        return dept, sub
+    low = title.lower()
+    param = (row.get("param") or "").lower()
+    if any(w in low for w in ("children", "kids", "baby", "boy's",
+                              "girl's", "boys", "girls")):
+        dept = "kids"
+    elif "gender:male" in param:
+        dept = "men"
+    elif "gender:female" in param:
+        dept = "women"
+    if any(w in low for w in ("sneakers", "boots", "shoes",
+                              "sandals", "loafers", "heels")):
+        sub = "shoes"
+    elif any(w in low for w in ("bag", "backpack", "tote")):
+        sub = "bags" if dept == "women" else "accessories"
+    elif any(w in low for w in ("belt", "scarf", "hat", "cap",
+                                "gloves", "wallet", "sunglasses")):
+        sub = "accessories"
+    else:
+        sub = "clothing"
+    if sub not in DEPARTMENTS.get(dept, []):
+        sub = DEPARTMENTS[dept][0]
+    return dept, sub
 
 
 def parse_partner_feed(csv_bytes, config, now=None):
@@ -1842,8 +1913,13 @@ def parse_partner_feed(csv_bytes, config, now=None):
         picture = (row.get("picture") or "").strip()
         url = (row.get("url") or "").strip()
         title = _partner_base_title(row.get("name") or "")
-        if not (5 <= price <= 150) or not picture.startswith("http") \
+        if not (config.get("price_min", 5) <= price
+                <= config.get("price_max", 150)) \
+                or not picture.startswith("http") \
                 or not url.startswith("http") or len(title) < 8:
+            continue
+        vendor = html.unescape((row.get("vendor") or "").strip())
+        if config.get("brands") and vendor not in config["brands"]:
             continue
         base_key = re.sub(r"\W+", "", title.lower())
         if base_key in seen_bases:
@@ -1876,10 +1952,10 @@ def parse_partner_feed(csv_bytes, config, now=None):
             "source": config["store"],
             "region": "europe",
             "source_lang": "en",
-            "category": config["subcategory"],
-            "department": config["department"],
-            "subcategory": config["subcategory"],
-            "brand": config["brand"],
+            "category": _partner_classify(config, row, title)[1],
+            "department": _partner_classify(config, row, title)[0],
+            "subcategory": _partner_classify(config, row, title)[1],
+            "brand": config["brand"] or vendor or config["store"],
             "heat": None,
             # Catalogue refresh time: the feed is re-read on every
             # import, so this is when the product was last verified
@@ -1890,18 +1966,39 @@ def parse_partner_feed(csv_bytes, config, now=None):
         }
         sort_key = hashlib.sha256(
             f"{week_seed}:{deal['id']}".encode()).hexdigest()
-        buckets.setdefault(_partner_type(title), []).append(
-            (sort_key, deal))
+        if config.get("prefer_cheap"):
+            # Cheapest attractive pieces first (jewellery feed
+            # prices run high); weekly hash breaks near-ties.
+            sort_key = f"{price:09.2f}:{sort_key}"
+        # Multi-brand feeds bucket by type+brand so one label
+        # cannot fill the whole selection.
+        bucket_key = _partner_type(title)
+        if config.get("brands"):
+            bucket_key = f"{bucket_key}:{deal['brand']}"
+        buckets.setdefault(bucket_key, []).append((sort_key, deal))
     for bucket in buckets.values():
         bucket.sort(key=lambda item: item[0])
     selected = []
+    dept_caps = config.get("max_per_department") or {}
+    dept_seen = {}
     type_order = _PARTNER_TYPE_KEYWORDS + ["other"]
+    if config.get("brands"):
+        type_order = sorted(buckets, key=lambda k: (
+            type_order.index(k.split(":")[0])
+            if k.split(":")[0] in type_order else 99, k))
     while len(selected) < config["limit"]:
         progressed = False
         for kind in type_order:
             bucket = buckets.get(kind)
+            while bucket and dept_seen.get(
+                    bucket[0][1]["department"], 0) >= dept_caps.get(
+                    bucket[0][1]["department"], 10 ** 9):
+                bucket.pop(0)
             if bucket and len(selected) < config["limit"]:
-                selected.append(bucket.pop(0)[1])
+                deal = bucket.pop(0)[1]
+                dept_seen[deal["department"]] = \
+                    dept_seen.get(deal["department"], 0) + 1
+                selected.append(deal)
                 progressed = True
         if not progressed:
             break
@@ -1926,7 +2023,8 @@ def import_partner_products():
                 request = urllib.request.Request(
                     feed_url, headers={"User-Agent": USER_AGENT})
                 with urllib.request.urlopen(
-                        request, timeout=60) as response:
+                        request,
+                        timeout=config.get("timeout", 60)) as response:
                     raw = response.read()
             picked = parse_partner_feed(raw, config)
         except Exception as exc:  # feed down/changed: keep site alive
