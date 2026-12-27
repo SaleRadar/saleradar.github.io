@@ -1014,9 +1014,12 @@ function baseFilteredDeals() {
   if (state.minDiscount > 0)
     list = list.filter(d => (d.discount_pct || 0) >= state.minDiscount);
   if (state.query) {
-    const q = state.query.toLowerCase();
-    list = list.filter(d => (allTitles(d) + " " + (d.excerpt || "") + " " + d.source + " " + (d.brand || ""))
-      .toLowerCase().includes(q));
+    const words = state.query.toLowerCase().split(/\s+/).filter(Boolean);
+    list = list.filter(d => {
+      const hay = (allTitles(d) + " " + (d.excerpt || "") + " " + d.source + " " + (d.brand || "") + " " + (d.department || "") + " " + (d.category || "") + " " + (d.store || ""))
+        .toLowerCase();
+      return words.every(w => hay.includes(w));
+    });
   }
   return list;
 }
