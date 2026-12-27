@@ -51,7 +51,7 @@ const I18N = {
     off30:"30%+ off", off70:"70%+ off", close:"Close", allBrands:"All brands", topDeals:"Today's top deals", featuredDeal:"Deal of the day", saveDeal:"Save deal",
     justNow:"just now", pullRefresh:"Pull to refresh deals", releaseRefresh:"Release for new deals", refreshingDeals:"New deals…",
     addToOutfit:"+ Outfit", share:"Share", copied:"Link copied ✓",
-    suggestedOutfits:"Suggested outfits", outfitBoard:"Your outfit board",
+    suggestedOutfits:"Style with", seeProducts:"See products", styleLabel:"Style", outfitBoard:"Your outfit board",
     slotTop:"Top", slotBottom:"Bottom", slotPerfume:"Perfume / beauty",
     pickFor:"Pick for", clearBoard:"Clear board", useOutfit:"Use this outfit",
     boardTotal:"Board total", tapSlot:"Tap a slot to add a piece",
@@ -100,7 +100,7 @@ const I18N = {
     installGotIt:"Got it",
     aboutApp:"About the app", contactUs:"Contact us",
     footerText:"Curated deals from trusted EU and global retailers — fashion, beauty, sports and travel shopping.",
-    discoverTitle:"Discover", seasonsTitle:"Sale seasons", guideBest:"Best deals in Europe", guideCalendar:"Sale calendar", guideHow:"How SaleRadar works",
+    discoverTitle:"Discover", seasonsTitle:"Sale seasons", guideBest:"Best deals in Europe", guideCalendar:"Sale calendar", guideHow:"How SaleRadar works", guideMellandag:"Mellandagsrea guide", guideAdidas:"Adidas deals",
     quickTabsLabel:"Quick views", tabEndingSoon:"Ending soon",
     endingNote:"Oldest deals first — closest to leaving SaleRadar (deals are removed after 14 days). Each store sets its own end time, so check the price there.",
     trustLine:"Partner products are mixed in with the deals; ranking is by discount, brand and your country.", partnerBadge:"Partner", partnerSourceNote:"\u201cView deal\u201d opens this product at the partner store. SaleRadar may earn a commission \u2014 at no extra cost to you. Always confirm the final price there.",
@@ -150,7 +150,7 @@ const I18N = {
     off30:"خصم 30%+", off70:"خصم 70%+", close:"إغلاق", allBrands:"كل الماركات", topDeals:"أقوى صفقات اليوم", featuredDeal:"صفقة اليوم", saveDeal:"حفظ الصفقة",
     justNow:"الآن", pullRefresh:"اسحب لتجديد العروض", releaseRefresh:"اترك لعروض جديدة", refreshingDeals:"عروض جديدة…",
     addToOutfit:"+ إطلالة", share:"مشاركة", copied:"تم نسخ الرابط ✓",
-    suggestedOutfits:"إطلالات مقترحة", outfitBoard:"لوحة إطلالتك",
+    suggestedOutfits:"نسّقها مع", seeProducts:"عرض المنتجات", styleLabel:"إطلالة", outfitBoard:"لوحة إطلالتك",
     slotTop:"قطعة علوية", slotBottom:"قطعة سفلية", slotPerfume:"عطر / جمال",
     pickFor:"اختر لـ", clearBoard:"مسح اللوحة", useOutfit:"استخدم هذه الإطلالة",
     boardTotal:"مجموع اللوحة", tapSlot:"اضغط أي خانة لإضافة قطعة",
@@ -199,7 +199,7 @@ const I18N = {
     installGotIt:"فهمت",
     aboutApp:"عن التطبيق", contactUs:"تواصل معانا",
     footerText:"صفقات مختارة من متاجر موثوقة في أوروبا والعالم — أزياء وجمال ورياضة ومستلزمات سفر.",
-    discoverTitle:"اكتشف", seasonsTitle:"مواسم التخفيضات", guideBest:"أفضل التخفيضات في أوروبا", guideCalendar:"تقويم التخفيضات", guideHow:"كيف يعمل SaleRadar",
+    discoverTitle:"اكتشف", seasonsTitle:"مواسم التخفيضات", guideBest:"أفضل التخفيضات في أوروبا", guideCalendar:"تقويم التخفيضات", guideHow:"كيف يعمل SaleRadar", guideMellandag:"دليل تخفيضات ما بين الأعياد", guideAdidas:"تخفيضات أديداس",
     quickTabsLabel:"عروض سريعة", tabEndingSoon:"ينتهي قريباً",
     endingNote:"العروض الأقدم أولاً — الأقرب لمغادرة SaleRadar (تُحذف العروض بعد 14 يوماً). كل متجر يحدد وقت انتهائه بنفسه، فتحقق من السعر عنده.",
     trustLine:"منتجات الشركاء مخلوطة مع العروض، والترتيب حسب الخصم والماركة وبلدك.", partnerBadge:"شريك", partnerSourceNote:"زر «عرض الصفقة» يفتح هذا المنتج لدى المتجر الشريك. قد يحصل SaleRadar على عمولة — دون أي كلفة إضافية عليك. تأكد دائماً من السعر النهائي هناك.",
@@ -249,7 +249,7 @@ const I18N = {
     off30:"30%+ rabatt", off70:"70%+ rabatt", close:"Stäng", allBrands:"Alla märken", topDeals:"Dagens bästa fynd", featuredDeal:"Dagens fynd", saveDeal:"Spara fynd",
     justNow:"just nu", pullRefresh:"Dra för att uppdatera fynden", releaseRefresh:"Släpp för nya fynd", refreshingDeals:"Nya fynd…",
     addToOutfit:"+ Outfit", share:"Dela", copied:"Länk kopierad ✓",
-    suggestedOutfits:"Föreslagna outfits", outfitBoard:"Din outfit-tavla",
+    suggestedOutfits:"Styla med", seeProducts:"Se produkter", styleLabel:"Stil", outfitBoard:"Din outfit-tavla",
     slotTop:"Överdel", slotBottom:"Underdel", slotPerfume:"Parfym / skönhet",
     pickFor:"Välj till", clearBoard:"Rensa tavlan", useOutfit:"Använd den här outfiten",
     boardTotal:"Tavlan totalt", tapSlot:"Tryck på en ruta för att lägga till en del",
@@ -298,7 +298,7 @@ const I18N = {
     installGotIt:"Förstått",
     aboutApp:"Om appen", contactUs:"Kontakta oss",
     footerText:"Utvalda fynd från betrodda återförsäljare i EU och världen — mode, skönhet, sport och reseshopping.",
-    discoverTitle:"Upptäck", seasonsTitle:"Reasäsonger", guideBest:"Bästa reorna i Europa", guideCalendar:"Reakalender", guideHow:"Så fungerar SaleRadar",
+    discoverTitle:"Upptäck", seasonsTitle:"Reasäsonger", guideBest:"Bästa reorna i Europa", guideCalendar:"Reakalender", guideHow:"Så fungerar SaleRadar", guideMellandag:"Mellandagsrea-guide", guideAdidas:"Adidas-rea",
     quickTabsLabel:"Snabbvyer", tabEndingSoon:"Slutar snart",
     endingNote:"Äldsta fynden först — närmast att lämna SaleRadar (fynd tas bort efter 14 dagar). Varje butik sätter sin egen sluttid, så kontrollera priset där.",
     trustLine:"Partnerprodukter blandas med fynden; sorteringen sker efter rabatt, varumärke och ditt land.", partnerBadge:"Partner", partnerSourceNote:"\u201dVisa fynd\u201d öppnar produkten hos partnerbutiken. SaleRadar kan få provision \u2014 utan extra kostnad för dig. Bekräfta alltid slutpriset där.",
@@ -1907,18 +1907,22 @@ function renderSuggested() {
   $("noSuggested").hidden = list.length > 0;
   $("suggestedOutfits").innerHTML = list.map((o, i) => `
     <article class="suggested-card">
+      <span class="style-count">${esc(t().styleLabel)} ${i + 1} / ${list.length}</span>
       <div class="collage">${o.items.map(d =>
         `<a href="${esc(d.url)}" target="_blank" rel="noopener nofollow">
            <img src="${esc(d.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></a>`).join("")}
       </div>
-      <div class="suggested-body">
-        <span class="deal-badge">${esc(t().departments[o.gender])}</span>
-        <ul>${o.items.map(d => `<li><a href="${esc(d.url)}" target="_blank"
-          rel="noopener nofollow">${esc(dealTitle(d))}</a> — ${priceHtml(d)}</li>`).join("")}</ul>
-        <div class="deal-price-row"><span class="deal-price">${esc(totalsByCurrency(o.items))}</span>
-          <span class="muted small">${esc(t().outfitTotal)}</span></div>
-        <button type="button" class="btn btn-dark deal-cta" data-use-outfit="${i}">${esc(t().useOutfit)}</button>
-      </div>
+      <details class="suggested-details">
+        <summary class="see-products">${esc(t().seeProducts)}</summary>
+        <div class="suggested-body">
+          <span class="deal-badge">${esc(t().departments[o.gender])}</span>
+          <ul>${o.items.map(d => `<li><a href="${esc(d.url)}" target="_blank"
+            rel="noopener nofollow">${esc(dealTitle(d))}</a> — ${priceHtml(d)}</li>`).join("")}</ul>
+          <div class="deal-price-row"><span class="deal-price">${esc(totalsByCurrency(o.items))}</span>
+            <span class="muted small">${esc(t().outfitTotal)}</span></div>
+          <button type="button" class="btn btn-dark deal-cta" data-use-outfit="${i}">${esc(t().useOutfit)}</button>
+        </div>
+      </details>
     </article>`).join("");
   state._suggested = list;
 }

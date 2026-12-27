@@ -4,7 +4,7 @@
    get on reopen — the cache is only the offline/slow-network
    fallback. Deals data is network-first too. Static assets (icons,
    manifest) are stale-while-revalidate. */
-const CACHE = "saleradar-v33";
+const CACHE = "saleradar-v35";
 const SHELL = [
   "./", "./index.html", "./assets/style.css", "./assets/app.js",
   "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png",
@@ -12,6 +12,7 @@ const SHELL = [
   "./contact.html", "./admin.html", "./404.html", "./faq.html",
   "./seasons.html", "./guides/best-deals-europe.html",
   "./guides/sale-calendar-europe.html", "./guides/how-saleradar-works.html",
+  "./guides/adidas-deals-europe.html", "./guides/nike-deals-europe.html", "./guides/tommy-hilfiger-deals-europe.html", "./guides/mellandagsrea-guide.html", "./guides/january-sales-europe.html",
 ];
 /* On a slow connection, don't make the visitor wait for the network
    when a cached copy exists; the refresh still lands in the cache. */

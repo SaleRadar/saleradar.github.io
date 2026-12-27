@@ -857,3 +857,56 @@ html,body{overscroll-behavior-y:contain}
   .pull-refresh,.pull-refresh-arrow{transition:none}
   .pull-refresh.refreshing .pull-refresh-arrow{animation:none}
 }
+
+
+/* ===== Clean white product presentation + "Style with" outfits
+   (Aso, 2026-12-27, after her reference screenshot) =====
+   Products sit whole on a plain white background (contain, never
+   cropped) in the same uniform frame; suggested outfits become
+   horizontal flat-lay cards with a "Style 1 / N" pill and an
+   outlined "See products" button that opens the item list. */
+.deal-card,.featured-card{background:#fff;border-color:#E8E8E8;
+  border-radius:10px;box-shadow:none}
+.deal-media,.featured-media,.detail-media,.hero-media{background:#fff}
+.deal-media img,.featured-media img,.detail-media img,.hero-media img{
+  object-fit:contain;object-position:center;padding:10px;
+  box-sizing:border-box;background:#fff}
+.detail-media img{padding:14px}
+.hero-media img{padding:8px}
+.deal-body{background:#fff}
+/* Style with: swipe sideways, one outfit card at a time */
+.suggested-grid{display:flex;gap:12px;overflow-x:auto;
+  scroll-snap-type:x mandatory;padding:2px 2px 10px;margin-bottom:8px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none}
+.suggested-grid::-webkit-scrollbar{display:none}
+.suggested-card{position:relative;flex:0 0 86%;max-width:420px;
+  scroll-snap-align:start;background:#fff;border:1px solid #D9D9D9;
+  border-radius:10px;overflow:hidden}
+@media(min-width:700px){.suggested-card{flex-basis:46%}}
+@media(min-width:1000px){.suggested-card{flex-basis:31.5%}}
+.style-count{position:absolute;top:12px;inset-inline-end:12px;z-index:2;
+  background:#F2F2F2;color:#333;font-size:.8rem;font-weight:600;
+  border-radius:999px;padding:5px 12px}
+.collage{display:grid;grid-template-columns:1.35fr 1fr;
+  grid-template-rows:1fr 1fr;gap:6px;background:#fff;
+  aspect-ratio:1/1.12;padding:34px 14px 10px;box-sizing:border-box}
+.collage a{display:block;background:#fff;min-height:0}
+.collage a:first-child{grid-row:1/3}
+.collage img{width:100%;height:100%;object-fit:contain;
+  object-position:center;display:block;background:#fff;padding:6px;
+  box-sizing:border-box}
+.suggested-details{padding:0 14px 14px}
+.see-products{display:block;text-align:center;cursor:pointer;
+  list-style:none;border:1px solid #BFBFBF;background:#fff;color:var(--text);
+  font-weight:600;font-size:.98rem;padding:14px;border-radius:4px}
+.see-products::-webkit-details-marker{display:none}
+.see-products:active{background:#F5F5F5}
+.suggested-body{padding:12px 2px 2px}
+/* Outfit board + picker: same clean white treatment */
+.outfit-board{background:#fff;border-color:#E8E8E8}
+.board-slot{background:#fff;border-color:#D9D9D9;border-radius:10px}
+.board-slot img{object-fit:contain;background:#fff;padding:6px;
+  box-sizing:border-box}
+.picker-item{background:#fff;border-color:#E8E8E8}
+.picker-item img{object-fit:contain;background:#fff;padding:4px;
+  box-sizing:border-box}
