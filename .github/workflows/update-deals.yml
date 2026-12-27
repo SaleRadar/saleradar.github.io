@@ -50,6 +50,7 @@ jobs:
           ADMITAD_FEED_SYMBOL: ${{ secrets.ADMITAD_FEED_SYMBOL }}
           ADMITAD_FEED_ITALOJEWELRY: ${{ secrets.ADMITAD_FEED_ITALOJEWELRY }}
           ADMITAD_FEED_GLASSESLIT: ${{ secrets.ADMITAD_FEED_GLASSESLIT }}
+          ADMITAD_FEED_ALIEXPRESS: ${{ secrets.ADMITAD_FEED_ALIEXPRESS }}
         run: python3 tools/import_deals.py
 
       - name: Commit updated deals (only if changed)
