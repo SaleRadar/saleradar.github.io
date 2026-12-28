@@ -106,7 +106,7 @@ const I18N = {
     trustLine:"Partner products are mixed in with the deals; ranking is by discount, brand and your country.", partnerBadge:"Partner", partnerSourceNote:"\u201cView deal\u201d opens this product at the partner store. SaleRadar may earn a commission \u2014 at no extra cost to you. Always confirm the final price there.",
     tickerLabel:"SaleRadar announcements", tickerLive:n=>n+" live deals right now", tickerNew:n=>n+" new deals in the last 24 hours",
     seasonBannerMore:"Sale seasons ›", seasonDismiss:"Dismiss",
-    seasonBanners:{mellandagsreaTeaser:"Mellandagsrea starts 26 December — Sweden's big after-Christmas sale is coming.",mellandagsrea:"Mellandagsrea is on — Sweden's after-Christmas sale runs until 6 January. Each store sets its own dates.",january:"January sales are on across Europe — many stores clear winter stock this month.",summer:"Summer sales are on across Europe — many stores discount spring and summer stock now.",backToSchool:"Back-to-school season — kids' clothing, shoes and backpacks are often discounted now.",singlesDay:"Singles Day (11.11) is here — many online stores run short sales around 11 November.",blackFriday:"Black Friday week — many stores discount heavily this week. Check the final price at the store."},
+    seasonBanners:{mellandagsreaTeaser:"Mellandagsrea starts 26 December — Sweden's big after-Christmas sale is coming.",mellandagsrea:"Mellandagsrea is on — Sweden's after-Christmas sale has started. Each store sets its own dates.",january:"January sales are on across Europe — many stores clear winter stock this month.",summer:"Summer sales are on across Europe — many stores discount spring and summer stock now.",backToSchool:"Back-to-school season — kids' clothing, shoes and backpacks are often discounted now.",singlesDay:"Singles Day (11.11) is here — many online stores run short sales around 11 November.",blackFriday:"Black Friday week — many stores discount heavily this week. Check the final price at the store."},
     partnerStores:"Partner stores", codesTitle:"Discount codes", copyCode:"Copy code", codeCopied:"Copied \u2713", codeExpires:"Expires", codeNote:"Official codes from partner stores. Check terms at checkout.", brandsTitle:"Brands",
     partnerNote:"SaleRadar may earn a commission when you buy through these links — at no extra cost to you. As an Amazon Associate, SaleRadar earns from qualifying purchases.", company:"COMPANY", about:"About", blog:"Blog", privacy:"Privacy",
     contact:"Contact", disclosure:"Disclosure", terms:"Terms", faq:"FAQ",
@@ -205,7 +205,7 @@ const I18N = {
     trustLine:"منتجات الشركاء مخلوطة مع العروض، والترتيب حسب الخصم والماركة وبلدك.", partnerBadge:"شريك", partnerSourceNote:"زر «عرض الصفقة» يفتح هذا المنتج لدى المتجر الشريك. قد يحصل SaleRadar على عمولة — دون أي كلفة إضافية عليك. تأكد دائماً من السعر النهائي هناك.",
     tickerLabel:"إعلانات SaleRadar", tickerLive:n=>n+" عرضاً متاحاً الآن", tickerNew:n=>"عروض جديدة خلال آخر 24 ساعة: "+n,
     seasonBannerMore:"مواسم التخفيضات ›", seasonDismiss:"إغلاق",
-    seasonBanners:{mellandagsreaTeaser:"تبدأ تخفيضات Mellandagsrea في 26 ديسمبر — تخفيضات ما بعد عيد الميلاد الكبرى في السويد قادمة.",mellandagsrea:"بدأت تخفيضات Mellandagsrea — تخفيضات ما بعد عيد الميلاد في السويد مستمرة حتى 6 يناير، وكل متجر يحدد مواعيده بنفسه.",january:"تخفيضات يناير جارية في أوروبا — متاجر كثيرة تصفّي بضاعة الشتاء هذا الشهر.",summer:"تخفيضات الصيف جارية في أوروبا — متاجر كثيرة تخفّض بضاعة الربيع والصيف الآن.",backToSchool:"موسم العودة إلى المدارس — ملابس الأطفال والأحذية والحقائب المدرسية غالباً ما تكون مخفّضة الآن.",singlesDay:"يوم العزّاب 11.11 وصل — متاجر إلكترونية كثيرة تقدّم تخفيضات قصيرة حول 11 نوفمبر.",blackFriday:"أسبوع الجمعة السوداء — متاجر كثيرة تقدّم خصومات كبيرة هذا الأسبوع، تحققوا من السعر النهائي عند المتجر."},
+    seasonBanners:{mellandagsreaTeaser:"تبدأ تخفيضات Mellandagsrea في 26 ديسمبر — تخفيضات ما بعد عيد الميلاد الكبرى في السويد قادمة.",mellandagsrea:"بدأت تخفيضات Mellandagsrea — تخفيضات ما بعد عيد الميلاد في السويد جارية الآن، وكل متجر يحدد مواعيده بنفسه.",january:"تخفيضات يناير جارية في أوروبا — متاجر كثيرة تصفّي بضاعة الشتاء هذا الشهر.",summer:"تخفيضات الصيف جارية في أوروبا — متاجر كثيرة تخفّض بضاعة الربيع والصيف الآن.",backToSchool:"موسم العودة إلى المدارس — ملابس الأطفال والأحذية والحقائب المدرسية غالباً ما تكون مخفّضة الآن.",singlesDay:"يوم العزّاب 11.11 وصل — متاجر إلكترونية كثيرة تقدّم تخفيضات قصيرة حول 11 نوفمبر.",blackFriday:"أسبوع الجمعة السوداء — متاجر كثيرة تقدّم خصومات كبيرة هذا الأسبوع، تحققوا من السعر النهائي عند المتجر."},
     partnerStores:"متاجر شريكة", codesTitle:"أكواد الخصم", copyCode:"انسخ الكود", codeCopied:"تم النسخ \u2713", codeExpires:"ينتهي", codeNote:"أكواد رسمية من المتاجر الشريكة. تحقق من الشروط عند الدفع.", brandsTitle:"الماركات",
     partnerNote:"قد يحصل SaleRadar على عمولة عند الشراء عبر هذه الروابط — دون أي تكلفة إضافية عليك. وبصفته شريكاً لأمازون، يحقق SaleRadar عمولة من عمليات الشراء المؤهلة.", company:"الشركة", about:"من نحن", blog:"المدونة", privacy:"الخصوصية",
     contact:"اتصل بنا", disclosure:"الإفصاح", terms:"الشروط", faq:"الأسئلة الشائعة",
@@ -304,7 +304,7 @@ const I18N = {
     trustLine:"Partnerprodukter blandas med fynden; sorteringen sker efter rabatt, varumärke och ditt land.", partnerBadge:"Partner", partnerSourceNote:"\u201dVisa fynd\u201d öppnar produkten hos partnerbutiken. SaleRadar kan få provision \u2014 utan extra kostnad för dig. Bekräfta alltid slutpriset där.",
     tickerLabel:"Meddelanden från SaleRadar", tickerLive:n=>n+" aktuella fynd just nu", tickerNew:n=>n+" nya fynd senaste dygnet",
     seasonBannerMore:"Reasäsonger ›", seasonDismiss:"Stäng",
-    seasonBanners:{mellandagsreaTeaser:"Mellandagsrean börjar 26 december — Sveriges stora rea efter jul är på väg.",mellandagsrea:"Mellandagsrean är igång — pågår till 6 januari. Varje butik sätter sina egna datum.",january:"Januarirean är igång i Europa — många butiker rear ut vintervaror den här månaden.",summer:"Sommarrean är igång i Europa — många butiker rear vår- och sommarvaror nu.",backToSchool:"Skolstartssäsong — barnkläder, skor och ryggsäckar är ofta på rea nu.",singlesDay:"Singles Day (11.11) är här — många nätbutiker har korta reor runt 11 november.",blackFriday:"Black Friday-veckan — många butiker rear kraftigt den här veckan. Kontrollera slutpriset hos butiken."},
+    seasonBanners:{mellandagsreaTeaser:"Mellandagsrean börjar 26 december — Sveriges stora rea efter jul är på väg.",mellandagsrea:"Mellandagsrean är igång — Sveriges rea efter jul har startat. Varje butik sätter sina egna datum.",january:"Januarirean är igång i Europa — många butiker rear ut vintervaror den här månaden.",summer:"Sommarrean är igång i Europa — många butiker rear vår- och sommarvaror nu.",backToSchool:"Skolstartssäsong — barnkläder, skor och ryggsäckar är ofta på rea nu.",singlesDay:"Singles Day (11.11) är här — många nätbutiker har korta reor runt 11 november.",blackFriday:"Black Friday-veckan — många butiker rear kraftigt den här veckan. Kontrollera slutpriset hos butiken."},
     partnerStores:"Partnerbutiker", codesTitle:"Rabattkoder", copyCode:"Kopiera kod", codeCopied:"Kopierad \u2713", codeExpires:"Gäller till", codeNote:"Officiella koder från partnerbutiker. Kontrollera villkoren i kassan.", brandsTitle:"Varumärken",
     partnerNote:"SaleRadar kan få provision när du handlar via dessa länkar — utan extra kostnad för dig. Som Amazon Associate tjänar SaleRadar på kvalificerade köp.", company:"FÖRETAG", about:"Om oss", blog:"Blogg", privacy:"Integritet",
     contact:"Kontakt", disclosure:"Upplysning", terms:"Villkor", faq:"Vanliga frågor",
@@ -457,6 +457,17 @@ function eurValue(deal) {
   if (deal.price == null) return null;
   const per = FX_PER_EUR[deal.currency];
   return per ? deal.price / per : null;
+}
+/* Safety guard (2026-12-28): a luxury watch priced at a few euros is
+   a parsing error (e.g. \u00a31,140 read as \u00a31.14), never a real deal.
+   Hide it rather than show a wrong price; no price is invented. */
+const LUXURY_WATCH_BRANDS = ["longines","rolex","omega","cartier","breitling","tag heuer","tissot","rado","hamilton","oris","iwc","jaeger","patek","audemars","hublot","panerai","zenith","grand seiko"];
+function isImplausibleDeal(deal) {
+  const eur = eurValue(deal);
+  if (eur == null || eur >= 100) return false;
+  const text = ((deal.brand || "") + " " + (deal.title || "")).toLowerCase();
+  const isWatch = /\b(watch|klocka|montre|uhr|reloj|orologio|zegarek)\b/.test(text) || text.includes("\u0633\u0627\u0639\u0629");
+  return isWatch && LUXURY_WATCH_BRANDS.some(b => text.includes(b));
 }
 function isConverted(deal) {
   return deal.price != null && deal.currency !== displayCurrency() && !!FX_PER_EUR[deal.currency];
@@ -621,15 +632,27 @@ function taxonomyLabel(deal) {
 const ICON_SHARE = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.3 10.8 15.2 6.7M8.3 13.2l6.9 4.1"/></svg>';
 const ICON_OUTFIT = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg>';
 function cardIcons(deal) {
+  /* Reference display style (Aso, 2026-12-27): only the heart sits
+     on the product image. Share and add-to-outfit live in the
+     detail sheet, so the image stays clean. */
   const saved = state.saved.has(deal.url);
   return `<div class="card-icons">
     <button type="button" class="card-icon-btn${saved ? " saved" : ""}" data-save="${esc(deal.url)}"
       aria-label="${esc(t().saveDeal)}" aria-pressed="${saved}">${saved ? "♥" : "♡"}</button>
-    <button type="button" class="card-icon-btn" data-share="${esc(deal.url)}"
-      aria-label="${esc(t().share)}" title="${esc(t().share)}">${ICON_SHARE}</button>
-    ${outfitSlotFor(deal) ? `<button type="button" class="card-icon-btn" data-add-outfit="${esc(deal.url)}"
-      aria-label="${esc(t().addToOutfit)}" title="${esc(t().addToOutfit)}">${ICON_OUTFIT}</button>` : ""}
   </div>`;
+}
+function dealLabelHtml(deal) {
+  const labels = [];
+  if (deal.discount_pct) {
+    const pct = Math.round(deal.discount_pct);
+    const text = state.lang === "ar" ? `خصم ${pct}%`
+      : state.lang === "sv" ? `${pct}% rea` : `${pct}% Deal`;
+    labels.push(`<span class="deal-label">${esc(text)}</span>`);
+  }
+  if (deal.partner)
+    labels.push(`<span class="deal-label deal-label-partner">${esc(t().partnerBadge)}</span>`);
+  return labels.length
+    ? `<div class="deal-label-row">${labels.join("")}</div>` : "";
 }
 function metaLine(deal) {
   const who = [deal.brand || deal.source || "", countryLabel(deal)]
@@ -659,16 +682,15 @@ function dealCard(deal, compact) {
     <div class="deal-media" role="button" tabindex="0"
       aria-label="${esc(dealTitle(deal))}">
       ${deal.image ? `<img ${imgAttrs(deal)}>` : ""}
-      ${deal.discount_pct ? `<span class="badge-discount">-${deal.discount_pct}%</span>` : ""}
-      ${deal.partner ? `<span class="badge-partner">${esc(t().partnerBadge)}</span>` : ""}
       ${cardIcons(deal)}
     </div>
     <div class="deal-body">
+      ${dealLabelHtml(deal)}
       <div class="deal-meta deal-brand-line">${esc(who)}</div>
       <h3 class="deal-card-title" dir="${state.lang === "ar" ? "rtl" : "ltr"}">${esc(dealTitle(deal))}</h3>
-      <div class="deal-old-line">${oldPriceHtml(deal)}</div>
       <div class="deal-price-row">
         ${price ? `<span class="deal-price${deal.discount_pct ? " discounted" : deal.partner ? " partner-price" : ""}">${esc(price)}</span>` : ""}
+        ${oldPriceHtml(deal)}
       </div>
     </div>
   </article>`;
@@ -726,10 +748,10 @@ function featuredCard(deal) {
     <div class="featured-media" data-open-deal="${esc(deal.url)}" role="button" tabindex="0"
       aria-label="${esc(dealTitle(deal))}">
       <img ${imgAttrs(deal, true)}>
-      ${deal.discount_pct ? `<span class="badge-discount">-${deal.discount_pct}%</span>` : ""}
       ${cardIcons(deal)}
     </div>
     <div class="featured-body">
+      ${dealLabelHtml(deal)}
       <div class="banner-eyebrow">${esc(t().featuredDeal)}</div>
       <h3 class="featured-title" data-open-deal="${esc(deal.url)}" role="button" tabindex="0"
         dir="${state.lang === "ar" ? "rtl" : "ltr"}">${esc(dealTitle(deal))}</h3>
@@ -781,10 +803,9 @@ function openDealDetail(url) {
   $("detailContent").innerHTML = `
     <div class="detail-media">
       ${deal.image ? `<img ${imgAttrs(deal, true)}>` : ""}
-      ${deal.discount_pct ? `<span class="badge-discount">-${deal.discount_pct}%</span>` : ""}
-      ${deal.partner ? `<span class="badge-partner">${esc(t().partnerBadge)}</span>` : ""}
     </div>
     <div class="detail-body">
+      ${dealLabelHtml(deal)}
       ${label || deal.brand ? `<div class="detail-eyebrow">${esc([label, deal.brand].filter(Boolean).join(" · "))}</div>` : ""}
       <h2 class="detail-title" id="detailTitle" dir="${state.lang === "ar" ? "rtl" : "ltr"}">${esc(dealTitle(deal))}</h2>
       ${dealTitle(deal) !== deal.title
@@ -987,16 +1008,119 @@ function interleavePartner(partner, rest) {
   while (p < partner.length) out.push(partner[p++]);
   return out;
 }
+
+/* Varied image rhythm: clean white-background product photos
+   alternate with model/scene photos so the grid looks mixed and
+   alive instead of one long white block. Community image corners
+   are sampled in the browser (their CDNs allow it) and cached;
+   partner stores use their known photo style. Unknown images keep
+   their place. Reordering only pulls a deal forward a few places,
+   so strong deals still lead and nothing is hidden. */
+const imageStyleCache = store.get("imageStyles", {});
+function imageStyleOf(deal) {
+  if (deal.image_style === "clean" || deal.image_style === "model")
+    return deal.image_style;
+  const cached = imageStyleCache[deal.image];
+  if (cached === "clean" || cached === "model") return cached;
+  if (deal.partner) {
+    const name = deal.store || deal.source || "";
+    if (/allegra|chicme/i.test(name)) return "model";
+    if (/symbol|italo|glasseslit/i.test(name)) return "clean";
+  }
+  return "unknown";
+}
+function varyImageStyles(list) {
+  if (list.length < 3) return list;
+  const pool = list.slice(), out = [];
+  let last = null, run = 0;
+  while (pool.length) {
+    let idx = 0;
+    const head = imageStyleOf(pool[0]);
+    if (last && head === last && run >= 1) {
+      const alt = pool.findIndex((d, i) =>
+        i > 0 && i <= 10 && imageStyleOf(d) !== last);
+      if (alt > 0 && (run >= 2 || alt <= 4)) idx = alt;
+    }
+    const deal = pool.splice(idx, 1)[0];
+    const style = imageStyleOf(deal);
+    if (style === "unknown") run = 0;
+    else if (style === last) run++;
+    else { last = style; run = 1; }
+    out.push(deal);
+  }
+  return out;
+}
+function classifyOneImage(deal) {
+  return new Promise(resolve => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    const timer = setTimeout(() => resolve(null), 5000);
+    img.onload = () => {
+      clearTimeout(timer);
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 32;
+        const ctx = canvas.getContext("2d", {willReadFrequently: true});
+        ctx.drawImage(img, 0, 0, 32, 32);
+        const px = ctx.getImageData(0, 0, 32, 32).data;
+        const lum = [];
+        for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
+          if (!((x < 7 || x > 24) && (y < 7 || y > 24))) continue;
+          const i = (y * 32 + x) * 4;
+          lum.push(0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2]);
+        }
+        const mean = lum.reduce((a, b) => a + b, 0) / lum.length;
+        const sd = Math.sqrt(lum.reduce((a, b) =>
+          a + (b - mean) * (b - mean), 0) / lum.length);
+        resolve(mean >= 205 && sd <= 30 ? "clean" : "model");
+      } catch (e) { resolve(null); }
+    };
+    img.onerror = () => { clearTimeout(timer); resolve(null); };
+    img.src = deal.image_original || deal.image;
+  });
+}
+let imageStyleScanStarted = false;
+function classifyImageStyles() {
+  if (imageStyleScanStarted || !state.deals.length) return;
+  imageStyleScanStarted = true;
+  const candidates = state.deals
+    .filter(d => !d.partner && d.image && !imageStyleCache[d.image])
+    .sort(bestDealsCompare).slice(0, 72);
+  if (!candidates.length) return;
+  let next = 0, changed = 0;
+  const worker = async () => {
+    while (next < candidates.length) {
+      const deal = candidates[next++];
+      const style = await classifyOneImage(deal);
+      if (style) { imageStyleCache[deal.image] = style; changed++; }
+    }
+  };
+  Promise.all(Array.from({length: 6}, worker)).then(() => {
+    const keys = Object.keys(imageStyleCache);
+    if (keys.length > 400)
+      keys.slice(0, keys.length - 400)
+        .forEach(k => delete imageStyleCache[k]);
+    store.set("imageStyles", imageStyleCache);
+    /* Apply at once only while the visitor is still at the top of
+       the homepage; otherwise the cached rhythm applies on the
+       next entry, so nobody loses their place mid-scroll. */
+    if (changed && isUnfilteredHomepage() && state.page === 1 &&
+        window.scrollY < 80) renderBrowse();
+  }).catch(() => {});
+}
 function rotateHomepageGrid(list) {
   /* Partner products rotate among themselves each entry and are
      mixed through the rotating top discounted community deals,
      so every entry and pull-refresh shows a different mix. */
-  const partner = mixPartnerStores(rotatedDeals(list.filter(d => d.partner), "partner"));
+  const partner = varyImageStyles(
+    mixPartnerStores(rotatedDeals(list.filter(d => d.partner), "partner")));
   const rest = list.filter(d => !d.partner);
   const discounted = rest.filter(hasVerifiedDiscount);
   const plain = rest.filter(d => !hasVerifiedDiscount(d));
-  const community = [...rotatedDeals(discounted.slice(0, 60), "grid"),
-    ...discounted.slice(60), ...plain];
+  const community = [...varyImageStyles(
+      [...rotatedDeals(discounted.slice(0, 60), "grid"),
+       ...discounted.slice(60)]),
+    ...varyImageStyles(plain)];
   return interleavePartner(partner, community);
 }
 /* Deals after every filter except the quick tab, so tab counts
@@ -1058,8 +1182,9 @@ function filteredDeals() {
      best-deals sort. Explicit sorts stay exactly as chosen. */
   if (isUnfilteredHomepage()) list = rotateHomepageGrid(list);
   else if (state.sort === "discount")
-    list = interleavePartner(mixPartnerStores(list.filter(d => d.partner)),
-      list.filter(d => !d.partner));
+    list = interleavePartner(
+      varyImageStyles(mixPartnerStores(list.filter(d => d.partner))),
+      varyImageStyles(list.filter(d => !d.partner)));
   return list;
 }
 
@@ -2812,7 +2937,7 @@ async function loadData() {
   const featured = new Set([...(curation.featured || [])]);
   state.generatedAt = payload.generated_at || null;
   state.deals = hideExpiredDeals(payload.deals
-    .filter(d => !hidden.has(d.id) && !hidden.has(d.url))
+    .filter(d => !hidden.has(d.id) && !hidden.has(d.url) && !isImplausibleDeal(d))
     .map(d => ({...d, featured: featured.has(d.id) || featured.has(d.url)})));
   state.countries = new Set(state.deals.map(d => d.country)).size;
   /* Brand landing pages link here with ?brand=Name */
@@ -2822,7 +2947,7 @@ async function loadData() {
   } catch (e) {}
   state.loaded = true;
   renderMenu(); renderBrowse(); renderSaved(); renderAlerts();
-  renderOutfit();
+  renderOutfit(); classifyImageStyles();
   openDeepLinkedDeal();
 }
 

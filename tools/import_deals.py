@@ -1046,7 +1046,9 @@ def classify_deal(title, excerpt):
 
 
 # Only a clearly written price is extracted; nothing is invented.
-_PRICE_NUM = r"\d{1,3}(?:[.\s]\d{3})*(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?"
+# Thousands separators may be dot, comma or space (\u00a31,140 = 1140,
+# not 1.14 — Longines card, 2026-12-28); decimal part is 1-2 digits.
+_PRICE_NUM = r"\d{1,3}(?:[.,\s]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?"
 PRICE_PATTERNS = [
     re.compile(r"(€|£|zł|\$)\s?(" + _PRICE_NUM + r")"),
     re.compile(r"(" + _PRICE_NUM + r")\s?(€|£|zł)"),
@@ -1545,7 +1547,7 @@ def parse_feed(xml_bytes, source):
                     title, excerpt, price, old_price)
         deals.append(
             {
-                "id": (re.sub(r"[^A-Za-z0-9]+", "-", link).strip("-")[-64:] + "-" + hashlib.sha1(link.encode("utf-8")).hexdigest()[:12]),
+                "id": re.sub(r"[^A-Za-z0-9]+", "-", link).strip("-")[-80:],
                 "title": title,
                 "excerpt": excerpt,
                 "url": amazon_tag_url(link),
@@ -1827,25 +1829,6 @@ PARTNER_FEEDS = [
         "country": "EU", "country_en": "Europe", "country_ar": "أوروبا",
         "limit": 12, "price_min": 3, "price_max": 60,
     },
-    {
-        # AliExpress (joined 2026-12-25). Its general feed is huge
-        # and starts with tool/hardware categories, so only rows
-        # whose feed category clearly belongs to one of the six
-        # SaleRadar departments are accepted (see _partner_classify);
-        # everything else is dropped, never shown. The download is
-        # size-capped so a giant feed cannot stall the 30-minute
-        # import. Prices arrive in USD with a stated old price on
-        # many rows, so those cards honestly show the discount.
-        "env": "ADMITAD_FEED_ALIEXPRESS",
-        "store": "AliExpress", "brand": "AliExpress",
-        "department": "women", "subcategory": "clothing",
-        "country": "EU", "country_en": "Europe", "country_ar": "أوروبا",
-        "limit": 30, "price_min": 3, "price_max": 80,
-        "timeout": 120, "classify": "aliexpress",
-        "max_bytes": 25_000_000,
-        "max_per_department": {"women": 12, "men": 8, "beauty": 6,
-                               "sports": 6, "kids": 4, "travel": 4},
-    },
 ]
 # Eye-catching women's pieces first, round-robin so the front page
 # mixes dresses, coats and tops instead of 40 near-identical items.
@@ -1875,96 +1858,8 @@ def _partner_base_title(name):
 
 
 def _partner_classify(config, row, title):
-    """(department, subcategory) for one partner product.
-
-    Returns (None, None) when the product falls outside the six
-    SaleRadar departments and must be dropped."""
+    """(department, subcategory) for one partner product."""
     dept, sub = config["department"], config["subcategory"]
-    if config.get("classify") == "aliexpress":
-        cat = (row.get("category") or "").lower()
-        low = title.lower()
-        # Hard exclusions first: tools, hardware, electronics,
-        # home/household and anything industrial never enter.
-        if any(w in cat for w in (
-                "tool", "hardware", "electrical", "electronic",
-                "home", "garden", "furniture", "automobile",
-                "industrial", "office", "security", "phone",
-                "computer", "appliance")):
-            return None, None
-        if re.search(r"\bwomen\b|\bwoman\b", cat):
-            dept = "women"
-        elif re.search(r"\bmen\b|\bman\b", cat):
-            dept = "men"
-        elif any(w in cat for w in ("kid", "child", "baby")):
-            dept = "kids"
-        elif any(w in cat for w in ("beauty", "makeup", "hair",
-                                    "perfume", "skin")):
-            dept = "beauty"
-        elif any(w in cat for w in ("sport", "outdoor", "fitness")):
-            dept = "sports"
-        elif any(w in cat for w in ("luggage", "travel")):
-            dept = "travel"
-        else:
-            return None, None
-        text = cat + " " + low
-        if dept == "beauty":
-            if any(w in text for w in ("perfume", "fragrance")):
-                sub = "perfume"
-            elif any(w in text for w in ("hair", "shampoo")):
-                sub = "hair"
-            elif any(w in text for w in ("skin", "serum", "cream",
-                                         "mask")):
-                sub = "skincare"
-            elif any(w in text for w in ("lipstick", "makeup",
-                                         "mascara", "foundation",
-                                         "eyeshadow", "blush", "nail")):
-                sub = "makeup"
-            else:
-                sub = "personal-care"
-        elif dept == "travel":
-            sub = "backpacks" if "backpack" in text else "luggage"
-        elif dept == "sports":
-            if any(w in text for w in ("shoe", "sneaker", "boot")):
-                sub = "shoes"
-            elif any(w in text for w in ("yoga", "fitness", "gym",
-                                         "dumbbell", "resistance")):
-                sub = "fitness"
-            elif any(w in text for w in ("cycling", "bike")):
-                sub = "cycling"
-            elif any(w in text for w in ("camping", "hiking",
-                                         "outdoor")):
-                sub = "outdoor"
-            else:
-                sub = "clothing"
-        elif dept == "kids":
-            if any(w in text for w in ("toy", "plush", "doll")):
-                sub = "toys"
-            elif "baby" in text:
-                sub = "baby"
-            elif any(w in text for w in ("shoe", "sneaker", "boot")):
-                sub = "shoes"
-            else:
-                sub = "clothing"
-        else:  # women / men
-            if any(w in text for w in ("shoe", "sneaker", "boot",
-                                       "sandal", "heel")):
-                sub = "shoes"
-            elif dept == "women" and any(w in text for w in (
-                    "bag", "handbag", "tote", "purse")):
-                sub = "bags"
-            elif any(w in text for w in ("watch", "sunglasses",
-                                         "belt", "wallet", "scarf",
-                                         "hat", "gloves", "necklace",
-                                         "bracelet", "earring", "ring")):
-                sub = "accessories"
-            elif dept == "men" and any(w in text for w in (
-                    "perfume", "fragrance")):
-                sub = "perfume"
-            else:
-                sub = "clothing"
-        if sub not in DEPARTMENTS.get(dept, []):
-            sub = DEPARTMENTS[dept][0]
-        return dept, sub
     if config.get("classify") != "symbol":
         return dept, sub
     low = title.lower()
@@ -2018,9 +1913,7 @@ def parse_partner_feed(csv_bytes, config, now=None, diagnostics=None):
                 (row.get("vendor") or "").strip()) or "(none)"
             vendors = diagnostics["vendors"]
             vendors[vendor_name] = vendors.get(vendor_name, 0) + 1
-        available = row.get("available")
-        if available is not None and \
-                available.strip().lower() not in ("true", ""):
+        if (row.get("available") or "").strip().lower() != "true":
             continue
         try:
             price = float(row.get("price") or 0)
@@ -2050,9 +1943,6 @@ def parse_partner_feed(csv_bytes, config, now=None, diagnostics=None):
                 old_price, discount_pct = None, None
         else:
             old_price = None
-        dept, sub = _partner_classify(config, row, title)
-        if dept is None:
-            continue
         deal = {
             "id": "partner-" + re.sub(
                 r"[^a-z0-9]+", "-", config["store"].lower()).strip("-")
@@ -2072,9 +1962,9 @@ def parse_partner_feed(csv_bytes, config, now=None, diagnostics=None):
             "source": config["store"],
             "region": "europe",
             "source_lang": "en",
-            "category": sub,
-            "department": dept,
-            "subcategory": sub,
+            "category": _partner_classify(config, row, title)[1],
+            "department": _partner_classify(config, row, title)[0],
+            "subcategory": _partner_classify(config, row, title)[1],
             "brand": config["brand"] or vendor or config["store"],
             "heat": None,
             # Catalogue refresh time: the feed is re-read on every
@@ -2134,7 +2024,7 @@ def _normalize_feed_url(value):
     return url
 
 
-def _fetch_partner_feed(feed_url, timeout, max_bytes=None):
+def _fetch_partner_feed(feed_url, timeout):
     """Download one partner feed, retrying once. The Symbol
     catalogue is ~36 MB and its server is slow (30-40s locally),
     so a single stalled attempt must not lose the whole store."""
@@ -2146,20 +2036,12 @@ def _fetch_partner_feed(feed_url, timeout, max_bytes=None):
             with urllib.request.urlopen(
                     request, timeout=timeout) as response:
                 chunks = []
-                total = 0
                 while True:
                     chunk = response.read(1024 * 256)
                     if not chunk:
                         break
                     chunks.append(chunk)
-                    total += len(chunk)
-                    if max_bytes and total >= max_bytes:
-                        break
-                raw = b"".join(chunks)
-                if max_bytes and len(raw) >= max_bytes:
-                    # Drop the partial last row cut by the cap.
-                    raw = raw[:raw.rfind(b"\n")]
-                return raw
+                return b"".join(chunks)
         except Exception as exc:  # retry once, then report
             last_exc = exc
             if attempt == 1:
@@ -2184,8 +2066,7 @@ def import_partner_products():
                 raw = Path(feed_url[7:]).read_bytes()
             else:
                 raw = _fetch_partner_feed(
-                    feed_url, config.get("timeout", 60),
-                    config.get("max_bytes"))
+                    feed_url, config.get("timeout", 60))
             picked = parse_partner_feed(
                 raw, config, diagnostics=diagnostics)
         except Exception as exc:  # feed down/changed: keep site alive

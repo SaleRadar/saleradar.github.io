@@ -910,3 +910,49 @@ html,body{overscroll-behavior-y:contain}
 .picker-item{background:#fff;border-color:#E8E8E8}
 .picker-item img{object-fit:contain;background:#fff;padding:4px;
   box-sizing:border-box}
+
+
+/* ===== Reference retail display (Aso, 2026-12-27) =====
+   Two equal columns of tall full-bleed product panels (4:5, a
+   little less tall than 3:4 so landscape shoe photos lose less
+   at the sides when they fill the panel edge-to-edge),
+   narrow gap between columns, comfortable space between blocks,
+   no heavy card frame. Only an outline heart on the image; beige
+   deal label, brand, smaller grey full title and red price with
+   smaller struck-through old price sit below the image. */
+.deal-grid{gap:26px 10px}
+.deal-card,.deal-card.featured{background:transparent;border:none;
+  border-radius:0;box-shadow:none;overflow:visible}
+.deal-media{aspect-ratio:4/5;background:#F4F4F4;border-radius:2px;
+  overflow:hidden}
+.deal-media img{width:100%;height:100%;object-fit:cover;
+  object-position:center;padding:0;box-sizing:border-box}
+.card-icons{top:6px;inset-inline-end:6px}
+.card-icon-btn{width:36px;height:36px;border:none;background:transparent;
+  color:#333;font-size:1.35rem;font-weight:300;
+  text-shadow:0 1px 7px rgba(255,255,255,.95)}
+.card-icon-btn.saved{color:var(--red)}
+.card-icon-btn:active{background:rgba(255,255,255,.55)}
+.deal-body{background:transparent;padding:9px 2px 0;gap:2px;height:auto}
+.deal-label-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:5px;
+  min-height:0}
+.deal-label{display:inline-block;background:#EFE6D8;color:#4A3B28;
+  font-size:.72rem;font-weight:600;line-height:1;padding:5px 8px;
+  border-radius:2px}
+.deal-label-partner{background:#F0F0F0;color:#555}
+.deal-brand-line{font-size:.92rem;font-weight:600;color:#1A1A1A;
+  line-height:1.3}
+.deal-card-title{font-size:.82rem;font-weight:400;color:#6B6B6B;
+  line-height:1.35;min-height:2.7em;margin:0}
+.deal-price-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;
+  margin-top:3px}
+.deal-price{font-size:1.02rem;font-weight:800;color:#1A1A1A}
+.deal-price.discounted,.deal-price.partner-price{color:var(--red)}
+.deal-old-wrap{font-size:.8rem;color:#8A8A8A}
+.deal-old{font-size:.82rem;font-weight:400;color:#8A8A8A;
+  text-decoration:line-through}
+.featured-media{background:#F4F4F4;overflow:hidden}
+.featured-media img,.detail-media img,.hero-media img{width:100%;
+  height:100%;object-fit:cover;object-position:center;padding:0;
+  box-sizing:border-box}
+@media(min-width:700px){.deal-grid{gap:30px 14px}}
