@@ -101,7 +101,9 @@ const I18N = {
     aboutApp:"About the app", contactUs:"Contact us",
     footerText:"Curated deals from trusted EU and global retailers — fashion, beauty, sports and travel shopping.",
     discoverTitle:"Discover", seasonsTitle:"Sale seasons", guideBest:"Best deals in Europe", guideCalendar:"Sale calendar", guideHow:"How SaleRadar works", guideMellandag:"Mellandagsrea guide", guideAdidas:"Adidas deals",
-    quickTabsLabel:"Quick views", tabEndingSoon:"Ending soon",
+    quickTabsLabel:"Quick views", tabEndingSoon:"Ending soon", outletTitle:"Outlet", outletBadge:"Outlet",
+    outletNote:"Outlet and clearance finds from deal communities \u2014 available all year, not only in sale season. SaleRadar has no direct outlet-store partnership yet, so these links open the original deal post.",
+    outletEmpty:"No outlet finds match right now. New outlet deals appear here as soon as deal communities post them.",
     endingNote:"Oldest deals first — closest to leaving SaleRadar (deals are removed after 14 days). Each store sets its own end time, so check the price there.",
     trustLine:"Partner products are mixed in with the deals; ranking is by discount, brand and your country.", partnerBadge:"Partner", partnerSourceNote:"\u201cView deal\u201d opens this product at the partner store. SaleRadar may earn a commission \u2014 at no extra cost to you. Always confirm the final price there.",
     tickerLabel:"SaleRadar announcements", tickerLive:n=>n+" live deals right now", tickerNew:n=>n+" new deals in the last 24 hours",
@@ -200,7 +202,9 @@ const I18N = {
     aboutApp:"عن التطبيق", contactUs:"تواصل معانا",
     footerText:"صفقات مختارة من متاجر موثوقة في أوروبا والعالم — أزياء وجمال ورياضة ومستلزمات سفر.",
     discoverTitle:"اكتشف", seasonsTitle:"مواسم التخفيضات", guideBest:"أفضل التخفيضات في أوروبا", guideCalendar:"تقويم التخفيضات", guideHow:"كيف يعمل SaleRadar", guideMellandag:"دليل تخفيضات ما بين الأعياد", guideAdidas:"تخفيضات أديداس",
-    quickTabsLabel:"عروض سريعة", tabEndingSoon:"ينتهي قريباً",
+    quickTabsLabel:"عروض سريعة", tabEndingSoon:"ينتهي قريباً", outletTitle:"أوتلت", outletBadge:"أوتلت",
+    outletNote:"عروض الأوتلت والتصفية من مجتمعات الصفقات — متاحة طوال السنة، لا في موسم التخفيضات فقط. لا شراكة مباشرة بعد مع متاجر أوتلت، لذا تفتح هذه الروابط منشور الصفقة الأصلي.",
+    outletEmpty:"لا عروض أوتلت مطابقة حالياً. تظهر عروض الأوتلت الجديدة هنا فور نشرها في مجتمعات الصفقات.",
     endingNote:"العروض الأقدم أولاً — الأقرب لمغادرة SaleRadar (تُحذف العروض بعد 14 يوماً). كل متجر يحدد وقت انتهائه بنفسه، فتحقق من السعر عنده.",
     trustLine:"منتجات الشركاء مخلوطة مع العروض، والترتيب حسب الخصم والماركة وبلدك.", partnerBadge:"شريك", partnerSourceNote:"زر «عرض الصفقة» يفتح هذا المنتج لدى المتجر الشريك. قد يحصل SaleRadar على عمولة — دون أي كلفة إضافية عليك. تأكد دائماً من السعر النهائي هناك.",
     tickerLabel:"إعلانات SaleRadar", tickerLive:n=>n+" عرضاً متاحاً الآن", tickerNew:n=>"عروض جديدة خلال آخر 24 ساعة: "+n,
@@ -299,7 +303,9 @@ const I18N = {
     aboutApp:"Om appen", contactUs:"Kontakta oss",
     footerText:"Utvalda fynd från betrodda återförsäljare i EU och världen — mode, skönhet, sport och reseshopping.",
     discoverTitle:"Upptäck", seasonsTitle:"Reasäsonger", guideBest:"Bästa reorna i Europa", guideCalendar:"Reakalender", guideHow:"Så fungerar SaleRadar", guideMellandag:"Mellandagsrea-guide", guideAdidas:"Adidas-rea",
-    quickTabsLabel:"Snabbvyer", tabEndingSoon:"Slutar snart",
+    quickTabsLabel:"Snabbvyer", tabEndingSoon:"Slutar snart", outletTitle:"Outlet", outletBadge:"Outlet",
+    outletNote:"Outlet- och utförsäljningsfynd från fyndgemenskaper \u2014 året runt, inte bara under reasäsongen. SaleRadar har ännu inget direkt samarbete med outletbutiker, så länkarna öppnar det ursprungliga fyndinlägget.",
+    outletEmpty:"Inga outletfynd matchar just nu. Nya outletfynd visas här så snart fyndgemenskaperna lägger upp dem.",
     endingNote:"Äldsta fynden först — närmast att lämna SaleRadar (fynd tas bort efter 14 dagar). Varje butik sätter sin egen sluttid, så kontrollera priset där.",
     trustLine:"Partnerprodukter blandas med fynden; sorteringen sker efter rabatt, varumärke och ditt land.", partnerBadge:"Partner", partnerSourceNote:"\u201dVisa fynd\u201d öppnar produkten hos partnerbutiken. SaleRadar kan få provision \u2014 utan extra kostnad för dig. Bekräfta alltid slutpriset där.",
     tickerLabel:"Meddelanden från SaleRadar", tickerLive:n=>n+" aktuella fynd just nu", tickerNew:n=>n+" nya fynd senaste dygnet",
@@ -536,14 +542,30 @@ function tabLabel(tab) {
   if (tab === "newToday") return t().quick.newToday;
   if (tab === "endingSoon") return t().tabEndingSoon;
   if (tab === "under300") return under300Label();
+  if (tab === "outlet") return t().outletTitle;
   return t().sorts.discount; /* "Best deals" */
 }
-const QUICK_TABS = ["best", "newToday", "endingSoon", "under300"];
+const QUICK_TABS = ["best", "outlet", "newToday", "endingSoon", "under300"];
+/* Outlet tagging (2026-12-28): only when the source itself says
+   outlet / Lounge by Zalando / factory store / clearance (or the
+   local-language equivalents). "Lounge set" clothing and shop
+   names containing "lounge" do not count. Outlet deals stay in
+   the normal homepage and department pages too, with a small
+   Outlet label beside the discount; the Outlet quick view is an
+   additional filter, never a hiding place. */
+const OUTLET_RE = /\boutlet\b|lounge by zalando|zalando lounge|\bfactory (store|outlet|sale|shop|annopol)\b|\bclearance\b|restposten|lagerr\u00e4umung|d\u00e9stockage|fabriksf\u00f6rs\u00e4ljning|utf\u00f6rs\u00e4ljning|slutrea|lagerrensning/i;
+function isOutletDeal(deal) {
+  if (deal.outlet) return true;
+  const hay = [deal.title, deal.store, deal.brand, deal.url, deal.excerpt]
+    .filter(Boolean).join(" ");
+  return OUTLET_RE.test(hay);
+}
 function tabMatches(tab, deal) {
   if (tab === "newToday") return isNew(deal);
   if (tab === "endingSoon")
     return !!deal.published_at && !isNaN(new Date(deal.published_at).getTime());
   if (tab === "under300") return isUnder300(deal);
+  if (tab === "outlet") return isOutletDeal(deal);
   return true;
 }
 function priceLabel(deal) {
@@ -649,6 +671,8 @@ function dealLabelHtml(deal) {
       : state.lang === "sv" ? `${pct}% rea` : `${pct}% Deal`;
     labels.push(`<span class="deal-label">${esc(text)}</span>`);
   }
+  if (isOutletDeal(deal))
+    labels.push(`<span class="deal-label deal-label-outlet">${esc(t().outletBadge)}</span>`);
   if (deal.partner)
     labels.push(`<span class="deal-label deal-label-partner">${esc(t().partnerBadge)}</span>`);
   return labels.length
@@ -1319,7 +1343,7 @@ function baseFilteredDeals() {
   if (state.query) {
     const words = state.query.toLowerCase().split(/\s+/).filter(Boolean);
     list = list.filter(d => {
-      const hay = (allTitles(d) + " " + (d.excerpt || "") + " " + d.source + " " + (d.brand || "") + " " + (d.department || "") + " " + (d.category || "") + " " + (d.store || ""))
+      const hay = (allTitles(d) + " " + (d.excerpt || "") + " " + d.source + " " + (d.brand || "") + " " + (d.department || "") + " " + (d.category || "") + " " + (d.store || "") + (isOutletDeal(d) ? " outlet \u0623\u0648\u062a\u0644\u062a" : ""))
         .toLowerCase();
       return words.every(w => hay.includes(w));
     });
@@ -1524,6 +1548,10 @@ function renderBrowse() {
   const visible = list.slice(start, start + PAGE_SIZE);
   $("dealGrid").innerHTML = visible.map(dealCard).join("");
   $("emptyState").hidden = list.length > 0;
+  if (!list.length) {
+    const ep = $("emptyState").querySelector("p");
+    if (ep) ep.textContent = state.tab === "outlet" ? t().outletEmpty : t().emptyDeals;
+  }
   renderPagination(totalPages);
   updateBackBtn();
   const noFilters = state.department === "all" && state.subcategory === "all" &&
@@ -1644,14 +1672,15 @@ function renderQuickTabs() {
   box.setAttribute("aria-label", t().quickTabsLabel);
   box.innerHTML = QUICK_TABS.map(tab => {
     const n = tab === "best" ? pool.length
-      : pool.filter(d => tabMatches(tab, d)).length;
+      : pool.filter(d => tabMatches(tab, d) &&
+          (tab !== "outlet" || state.query || imageTier(d) < 2)).length;
     return `<button type="button" role="tab" class="chip quick-tab${state.tab === tab ? " active" : ""}"
       data-quick-tab="${tab}" aria-selected="${state.tab === tab}">${esc(tabLabel(tab))} <span class="chip-count">${n}</span></button>`;
   }).join("");
   const note = $("endingNote");
   if (note) {
-    note.hidden = state.tab !== "endingSoon";
-    note.textContent = t().endingNote;
+    note.hidden = state.tab !== "endingSoon" && state.tab !== "outlet";
+    note.textContent = state.tab === "outlet" ? t().outletNote : t().endingNote;
   }
 }
 /* Department circles at the top of the side menu (SHEIN-style,

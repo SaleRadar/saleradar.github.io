@@ -94,7 +94,8 @@ SOURCES = [
         "country": "GB", "lang": "en",
         "country_ar": "بريطانيا", "country_en": "United Kingdom",
         "currency": "GBP",
-        "urls": ["https://www.hotukdeals.com/rss/tag/make-up",
+        "urls": ["https://www.hotukdeals.com/rss/tag/outlet",
+                 "https://www.hotukdeals.com/rss/tag/make-up",
                  "https://www.hotukdeals.com/rss/tag/skincare",
                  "https://www.hotukdeals.com/rss/tag/beauty",
                  "https://www.hotukdeals.com/rss/tag/hair",
@@ -201,7 +202,8 @@ SOURCES = [
         "currency": "USD", "final_cap": 60,
         "urls": [
             "https://slickdeals.net/newsearch.php?rss=1&searcharea=deals&searchin=first&q=" + q
-            for q in ("beauty", "makeup", "skincare", "perfume",
+            for q in ("outlet+clothing", "outlet+shoes",
+                      "beauty", "makeup", "skincare", "perfume",
                       "women+clothing", "women+shoes", "handbag",
                       "men+clothing", "kids+clothing", "lego+toys",
                       "luggage", "backpack", "fitness",
@@ -1484,6 +1486,23 @@ def upgrade_image(url):
     return url
 
 
+# Outlet tagging (2026-12-28): only when the source itself says
+# outlet / Lounge by Zalando / factory store / clearance (or the
+# local-language equivalents). "Lounge set" clothing and shop
+# names containing "lounge" do not count. Keep in sync with
+# OUTLET_RE in assets/app.js.
+OUTLET_RE = re.compile(
+    r"\boutlet\b|lounge by zalando|zalando lounge"
+    r"|\bfactory (store|outlet|sale|shop|annopol)\b|\bclearance\b"
+    r"|restposten|lagerräumung|déstockage|fabriksförsäljning"
+    r"|utförsäljning|slutrea|lagerrensning", re.I)
+
+
+def is_outlet_deal(title, excerpt, url=""):
+    return bool(OUTLET_RE.search(
+        " ".join(x for x in (title, excerpt, url) if x)))
+
+
 def parse_feed(xml_bytes, source):
     root = ET.fromstring(xml_bytes)
     items = [el for el in root.iter() if local_name(el.tag) == "item"]
@@ -1568,6 +1587,7 @@ def parse_feed(xml_bytes, source):
                 "subcategory": subcategory,
                 "brand": extract_brand(title, excerpt),
                 "heat": heat,
+                "outlet": is_outlet_deal(title, excerpt, link),
                 "published_at": published.isoformat() if published else None,
             }
         )
@@ -1972,6 +1992,7 @@ def parse_partner_feed(csv_bytes, config, now=None, diagnostics=None):
             # present in the store's own catalogue.
             "published_at": now.isoformat(),
             "partner": True,
+            "outlet": False,
             "store": config["store"],
         }
         sort_key = hashlib.sha256(
@@ -2158,6 +2179,7 @@ def main(argv=None):
         brand_score = 2 if brand and brand not in generic_brands else \
             (1 if brand else 0)
         return (1 if d.get("discount_pct") else 0,
+                1 if d.get("outlet") else 0,
                 d.get("discount_pct") or 0,
                 1 if d.get("old_price") else 0, brand_score,
                 d.get("heat") or 0, d["published_at"] or "")
@@ -2240,6 +2262,8 @@ def main(argv=None):
           "of", len(all_deals),
           "| with discount %:",
           sum(1 for d in all_deals if d.get("discount_pct")))
+    print("Outlet deals:", sum(1 for d in all_deals if d.get("outlet")),
+          "of", len(all_deals))
     print("Departments:", department_counts)
     print("Subcategories:", subcategory_counts)
     brand_counts = dict(Counter(d["brand"] for d in all_deals if d.get("brand")))
