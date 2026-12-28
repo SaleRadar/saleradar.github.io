@@ -1016,17 +1016,12 @@ function interleavePartner(partner, rest) {
    partner stores use their known photo style. Unknown images keep
    their place. Reordering only pulls a deal forward a few places,
    so strong deals still lead and nothing is hidden. */
-const imageStyleCache = store.get("imageStyles2", {});
+const imageStyleCache = store.get("imageStyles3", {});
 function imageStyleOf(deal) {
   if (deal.image_style === "clean" || deal.image_style === "model")
     return deal.image_style;
   const cached = imageStyleCache[deal.image];
   if (cached === "clean" || cached === "model") return cached;
-  if (deal.partner) {
-    const name = deal.store || deal.source || "";
-    if (/allegra|chicme/i.test(name)) return "model";
-    if (/symbol|italo|glasseslit/i.test(name)) return "clean";
-  }
   return "unknown";
 }
 function varyImageStyles(list) {
@@ -1072,10 +1067,20 @@ function classifyOneImage(deal) {
         const mean = lum.reduce((a, b) => a + b, 0) / lum.length;
         const sd = Math.sqrt(lum.reduce((a, b) =>
           a + (b - mean) * (b - mean), 0) / lum.length);
-        /* Only near-white corners blend into the neutral panel
-           without a visible rectangle; light-grey studio photos
-           are treated as model/scene and fill the panel. */
-        resolve(mean >= 242 && sd <= 18 ? "clean" : "model");
+        /* Edges too: a white-corner photo with a grey edge band
+           would still draw a rectangle when multiplied. */
+        const edge = [];
+        for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
+          if (!(x < 2 || x > 29 || y < 2 || y > 29)) continue;
+          const i = (y * 32 + x) * 4;
+          edge.push(0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2]);
+        }
+        const edgeMean = edge.reduce((a, b) => a + b, 0) / edge.length;
+        /* Only verified near-white photos may blend into the
+           neutral panel; everything else fills the panel whole,
+           so no frame-inside-a-frame can ever appear. */
+        resolve(mean >= 252 && sd <= 10 && edgeMean >= 250
+          ? "clean" : "model");
       } catch (e) { resolve(null); }
     };
     img.onerror = () => { clearTimeout(timer); resolve(null); };
@@ -1087,8 +1092,8 @@ function classifyImageStyles() {
   if (imageStyleScanStarted || !state.deals.length) return;
   imageStyleScanStarted = true;
   const candidates = state.deals
-    .filter(d => !d.partner && d.image && !imageStyleCache[d.image])
-    .sort(bestDealsCompare).slice(0, 72);
+    .filter(d => d.image && !imageStyleCache[d.image])
+    .sort(bestDealsCompare).slice(0, 96);
   if (!candidates.length) return;
   let next = 0, changed = 0;
   const worker = async () => {
@@ -1103,7 +1108,7 @@ function classifyImageStyles() {
     if (keys.length > 400)
       keys.slice(0, keys.length - 400)
         .forEach(k => delete imageStyleCache[k]);
-    store.set("imageStyles2", imageStyleCache);
+    store.set("imageStyles3", imageStyleCache);
     /* Apply at once only while the visitor is still at the top of
        the homepage; otherwise the cached rhythm applies on the
        next entry, so nobody loses their place mid-scroll. */

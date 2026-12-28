@@ -1189,3 +1189,43 @@ html[dir="rtl"] .section-head h2,html[dir="rtl"] .featured-title,
 html[dir="rtl"] .detail-title,html[dir="rtl"] .deal-brand-line{
   font-family:'Geeza Pro','Noto Naskh Arabic',Georgia,serif;
   letter-spacing:0}
+
+/* ===== No frame inside a frame — guaranteed (Aso, 2026-12-28) =====
+   Root cause of the v43 fault: the neutral-panel block painted the
+   <img> itself #F1F1F1. With mix-blend-mode:multiply the padding
+   zone was darkened twice (grey x grey) while the contained photo
+   rectangle stayed lighter, so on Aso's iPhone every clean photo
+   showed as a light rectangle inset in a darker panel. Partner
+   stores were also assumed "clean" by name (Symbol's grey studio
+   background can never blend).
+   Fix: EVERY photo fills its panel edge-to-edge by default
+   (object-fit:cover, no padding, no blend), so no inner rectangle
+   can exist. The only exception is a photo the classifier has
+   verified as near-white at corners AND edges: it is contained
+   with breathing space and multiplied into the neutral panel with
+   a transparent img background inside an isolated panel, so its
+   white becomes exactly the panel colour. Anything unverified,
+   grey-background, model or scene fills the panel whole. */
+.deal-media,.featured-media,.detail-media,.hero-media{
+  background:#F1F1F1;border:none;isolation:isolate;overflow:hidden}
+.deal-media img,.featured-media img,.detail-media img,.hero-media img{
+  width:100%;height:100%;object-fit:cover;object-position:center 42%;
+  padding:0!important;margin:0;box-sizing:border-box;
+  background:transparent;mix-blend-mode:normal}
+.deal-media-clean img,
+.featured-media.media-clean img,
+.detail-media.media-clean img,
+.hero-media.media-clean img{
+  object-fit:contain;object-position:center;
+  padding:8% 7%!important;background:transparent;
+  mix-blend-mode:multiply}
+.collage a{overflow:hidden}
+.collage img{width:100%;height:100%;object-fit:cover;
+  object-position:center 42%;padding:0!important;margin:0;
+  background:transparent;mix-blend-mode:normal}
+.collage .media-clean img{object-fit:contain;object-position:center;
+  background:transparent;mix-blend-mode:multiply}
+.board-slot img,.picker-item img{object-fit:cover;
+  object-position:center 42%;padding:0!important;
+  background:transparent;mix-blend-mode:normal}
+.suggested-card{border:1px solid #9A9A9A}
