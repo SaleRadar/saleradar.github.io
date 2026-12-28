@@ -1102,9 +1102,15 @@ function tierFirst(list) {
      first page read as an accessories page (Aso, 2026-12-28). */
   return list.slice().sort((a, b) => imageTier(a) - imageTier(b));
 }
-/* Studio panel colour = median corner colour of the photo, so the
-   contained whole photo sits on its own background tone with no
-   visible inner rectangle and no fade halo. */
+/* Unified panel colour (Aso, 2026-12-28): every clean/studio panel
+   is the same neutral #F1F1F1 — no more white/grey/off-white cards
+   side by side. A light neutral studio background (white, off-white
+   or light grey) is brightness-normalised to white and multiplied
+   into the panel, so its own background becomes exactly the panel
+   colour and no inner rectangle shows; the whole product stays
+   visible (contain, no padding). A dark or strongly coloured studio
+   background cannot be normalised honestly, so that photo fills the
+   panel edge-to-edge instead (cover, no panel showing). */
 function mediaBgAttr(deal) {
   const cached = imageStyleCache[deal.image] ||
     (IMAGE_STYLE_SEED[deal.image]
@@ -1112,12 +1118,12 @@ function mediaBgAttr(deal) {
          bg: IMAGE_STYLE_SEED[deal.image][1]} : null);
   if (cached && cached.s === "studio" &&
       /^#[0-9a-f]{6}$/i.test(cached.bg || "")) {
-    /* Near-white studio photos sit on a white panel: their own
-       white background then has no visible inner-rectangle edge
-       (Italojewelry/Adidas on iPhone). */
     const rgb = [1, 3, 5].map(i => parseInt(cached.bg.slice(i, i + 2), 16));
-    if (Math.min(...rgb) >= 248) return ` style="background:#ffffff"`;
-    return ` style="background:${cached.bg}"`;
+    const lum = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+    if (Math.min(...rgb) < 193 || Math.max(...rgb) - Math.min(...rgb) > 22)
+      return ` style="--img-fit:cover;--img-blend:normal;--img-bright:1"`;
+    const bright = Math.min(1.32, Math.max(1, 255 / lum)).toFixed(3);
+    return ` style="--img-bright:${bright}"`;
   }
   return "";
 }
@@ -1217,7 +1223,7 @@ document.addEventListener("load", e => {
   const panel = img.closest(
     ".deal-media,.featured-media,.detail-media,.hero-media,.collage a");
   if (!panel) return;
-  const wide = img.naturalWidth / img.naturalHeight > 0.95;
+  const wide = img.naturalWidth / img.naturalHeight > 0.9;
   panel.classList.toggle("media-wide", wide);
   panel.classList.toggle("media-portrait", !wide);
 }, true);

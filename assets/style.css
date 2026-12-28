@@ -1329,3 +1329,44 @@ img.fit-fade{
 .detail-media.media-studio.media-portrait img,
 .hero-media.media-studio.media-portrait img{
   object-fit:cover;object-position:center 42%;padding:0!important}
+
+/* ===== Unified image backgrounds (Aso, 2026-12-28) =====
+   One neutral panel colour everywhere. Light studio photos are
+   brightness-normalised (JS sets --img-bright from the sampled
+   background) and multiplied into the panel, so white, off-white
+   and light-grey supplier backgrounds all read as the same panel
+   with no inner rectangle and the whole product visible. Dark or
+   coloured studio backgrounds fill the panel edge-to-edge via
+   --img-fit:cover. Portrait/square studio/model shots fill the
+   panel naturally with no blend or filter. */
+.deal-media,.featured-media,.detail-media,.hero-media,
+.collage,.board-slot{background:#F1F1F1}
+.deal-media-studio img,
+.featured-media.media-studio img,
+.detail-media.media-studio img,
+.hero-media.media-studio img,
+.collage .media-studio img{
+  object-fit:var(--img-fit,contain);object-position:center;
+  padding:0!important;background:transparent;
+  mix-blend-mode:var(--img-blend,multiply);
+  filter:brightness(var(--img-bright,1))}
+.deal-media-studio.media-portrait img,
+.featured-media.media-studio.media-portrait img,
+.detail-media.media-studio.media-portrait img,
+.hero-media.media-studio.media-portrait img{
+  object-fit:cover;object-position:center 42%;padding:0!important;
+  mix-blend-mode:normal;filter:none}
+.deal-media-clean img,
+.featured-media.media-clean img,
+.detail-media.media-clean img,
+.hero-media.media-clean img{filter:none}
+/* Portrait studio/model shots fill the panel; a light neutral
+   background is still normalised + multiplied to the one panel
+   colour, dark/coloured backgrounds stay natural (JS vars). */
+.deal-media-studio.media-portrait img,
+.featured-media.media-studio.media-portrait img,
+.detail-media.media-studio.media-portrait img,
+.hero-media.media-studio.media-portrait img{
+  object-fit:cover;object-position:center 42%;padding:0!important;
+  mix-blend-mode:var(--img-blend,multiply);
+  filter:brightness(var(--img-bright,1))}
