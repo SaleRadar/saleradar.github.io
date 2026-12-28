@@ -1,8 +1,8 @@
 :root{
   --bg:#FAF3E8; --card:#FFFBF3; --border:#E7DCC8; --text:#1C130B;
   --muted:#7D6F5F; --gold:#C9972F; --dark:#1A0F08; --beige:#F1E6D2;
-  --serif:Georgia,'Playfair Display','Times New Roman',serif;
-  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --serif:Georgia,'Times New Roman',Times,'Noto Naskh Arabic','Geeza Pro',serif;
+  --sans:'Helvetica Neue',Helvetica,Arial,'Noto Sans Arabic','Geeza Pro',sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -956,3 +956,236 @@ html,body{overscroll-behavior-y:contain}
   height:100%;object-fit:cover;object-position:center;padding:0;
   box-sizing:border-box}
 @media(min-width:700px){.deal-grid{gap:30px 14px}}
+
+/* ===== Reference spacing + zoomed-out products (Aso, 2026-12-28) =====
+   Measured from her reference screenshots: about 8px page side
+   margin, an 8px straight lane between the two image columns,
+   tall 3:4 image fields, then label / brand / smaller grey title /
+   red price flush with the image edge. The whole supplier photo is
+   contained (never tight-cropped). Clean photos blend into the
+   light field; model/scene photos sit over a soft blurred copy of
+   themselves, so there is no hard rectangle-within-a-rectangle. */
+@media(max-width:699px){
+  .page{padding-inline:8px}
+  .deal-grid{gap:32px 8px}
+}
+.deal-media{aspect-ratio:3/4;background:#F4F4F4;border-radius:0;
+  isolation:isolate}
+.deal-media::before{content:"";position:absolute;inset:-22px;z-index:0;
+  background-image:var(--deal-image);background-size:cover;
+  background-position:center;filter:blur(20px) saturate(.82) brightness(1.1);
+  opacity:0;transform:scale(1.06);pointer-events:none}
+.deal-media-model::before,.deal-media-unknown::before{opacity:.42}
+.deal-media img{position:relative;z-index:1;width:100%;height:100%;
+  object-fit:contain;object-position:center;box-sizing:border-box;
+  padding:4.5% 3.5%}
+.deal-media-clean img{padding:9% 7%;mix-blend-mode:multiply}
+.deal-media-model img,.deal-media-unknown img{padding:2.5%}
+.card-icons{z-index:2;top:7px;inset-inline-end:7px}
+.deal-body{padding:10px 0 0;gap:2px}
+.deal-label-row{margin-bottom:6px}
+.deal-brand-line{font-size:.95rem;line-height:1.28}
+.deal-card-title{font-size:.84rem;line-height:1.34;min-height:2.68em}
+.deal-price-row{margin-top:4px}
+.deal-price{font-size:1.05rem}
+.deal-old{font-size:.84rem}
+.featured-media,.detail-media{background:#F4F4F4}
+.featured-media img,.detail-media img{object-fit:contain;
+  object-position:center;padding:4%;box-sizing:border-box}
+@media(min-width:700px){.deal-grid{gap:36px 12px}}
+
+/* ===== One thin border, full-bleed photo (Aso, 2026-12-28) =====
+   Reference model: every product/outfit panel has exactly one
+   neat thin grey line around it. The supplier photo fills right
+   up to that line: no inset photo, no blurred backdrop, no
+   padding field and no frame inside a frame. A slightly wider
+   4:5 panel (instead of 3:4) keeps full-bleed crops from
+   becoming overly zoomed. */
+@media(max-width:699px){
+  .page{padding-inline:10px}
+  .deal-grid{gap:34px 12px}
+}
+.deal-media{
+  aspect-ratio:4/5;background:#F4F4F4;border:1px solid #8A8A8A;
+  border-radius:0;box-sizing:border-box;overflow:hidden;isolation:auto;
+}
+.deal-media::before{content:none!important;background-image:none!important}
+.deal-media img,
+.deal-media-clean img,
+.deal-media-model img,
+.deal-media-unknown img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center 42%;
+  padding:0!important;margin:0;box-sizing:border-box;
+  mix-blend-mode:normal;background:#F4F4F4;
+}
+.card-icons{z-index:2;top:7px;inset-inline-end:7px}
+.deal-body{padding:10px 0 0}
+.featured-media,.detail-media,.hero-media{
+  background:#F4F4F4;border:1px solid #8A8A8A;border-radius:0;
+  box-sizing:border-box;overflow:hidden;
+}
+.featured-media{aspect-ratio:4/5}
+.detail-media{aspect-ratio:4/3}
+.featured-media img,.detail-media img,.hero-media img{
+  width:100%;height:100%;object-fit:cover;object-position:center 42%;
+  padding:0!important;margin:0;box-sizing:border-box;background:#F4F4F4;
+}
+/* Style with, as in the reference: one thin line around the whole
+   outfit card, flat-lay pieces spaced on white inside it, a
+   "Style x of y" pill, then the outlined See products button. */
+.suggested-grid{gap:14px;padding:2px 2px 12px}
+.suggested-card{
+  background:#fff;border:1px solid #8A8A8A;border-radius:0;
+  box-shadow:none;overflow:hidden;
+}
+.style-count{top:12px;inset-inline-end:12px;background:#F2F2F2}
+.collage{
+  grid-template-columns:1.35fr 1fr;grid-template-rows:1fr 1fr;
+  gap:10px;background:#fff;aspect-ratio:1/1.12;
+  padding:38px 16px 12px;box-sizing:border-box;
+}
+.collage a{background:#fff;border:none;overflow:hidden}
+.collage img{
+  width:100%;height:100%;object-fit:cover;object-position:center 42%;
+  padding:0!important;margin:0;box-sizing:border-box;background:#fff;
+}
+.suggested-details{padding:0 14px 14px}
+.see-products{
+  border:1px solid #8A8A8A;border-radius:0;background:#fff;
+  padding:15px 14px;
+}
+/* Outfit board and picker use the same single-line treatment. */
+.outfit-board{background:#fff;border:1px solid #8A8A8A;border-radius:0}
+.board-slot{background:#fff;border:1px solid #8A8A8A;border-radius:0}
+.board-slot img{
+  object-fit:cover;object-position:center 42%;padding:0!important;
+  border-radius:0;background:#F4F4F4;
+}
+.picker-item{background:#fff;border:1px solid #8A8A8A;border-radius:0}
+.picker-item img{
+  object-fit:cover;object-position:center;padding:0!important;
+  border-radius:0;background:#F4F4F4;
+}
+@media(min-width:700px){.deal-grid{gap:38px 16px}}
+
+/* ===== Neutral panels + flat-lay Style with (Aso, 2026-12-28) =====
+   Neutral very-light-grey image fields (not white), exactly one
+   thin grey border and clear straight gaps. Clean white-background
+   supplier photos are contained with breathing space and blended
+   into the neutral field, so no inner rectangle appears; model or
+   scene photos fill right up to the single border. */
+.deal-media,.featured-media,.detail-media,.hero-media{
+  background:#F1F1F1;border:1px solid #B9B9B9;
+}
+.deal-media img,.featured-media img,.detail-media img,.hero-media img{
+  background:#F1F1F1;
+}
+.deal-media-clean img,
+.featured-media.media-clean img,
+.detail-media.media-clean img,
+.hero-media.media-clean img{
+  object-fit:contain;object-position:center;
+  padding:8% 7%!important;mix-blend-mode:multiply;
+}
+.deal-media-model img,.deal-media-unknown img,
+.featured-media.media-model img,.featured-media.media-unknown img,
+.detail-media.media-model img,.detail-media.media-unknown img,
+.hero-media.media-model img,.hero-media.media-unknown img{
+  object-fit:cover;object-position:center 42%;
+  padding:0!important;mix-blend-mode:normal;
+}
+/* Style with flat-lay: one thin outer line; inside, the actual
+   products composing the look are arranged on one clean neutral
+   field with generous spacing — main piece large at the side,
+   shoes and bag/accessory placed around it. No photo tiles and
+   no visible inner rectangles: clean photos blend into the field. */
+.suggested-card{background:#F7F7F7;border:1px solid #9A9A9A}
+.style-count{background:#ECECEC;color:#333}
+.collage{
+  display:grid;grid-template-columns:1.28fr 1fr;
+  grid-template-rows:1.08fr .92fr;gap:8px 14px;
+  background:#F7F7F7;aspect-ratio:1/1.14;
+  padding:44px 22px 14px;box-sizing:border-box;
+}
+.collage a{background:transparent;border:none;overflow:visible;
+  display:flex;align-items:center;justify-content:center;min-height:0}
+.collage .collage-main{grid-row:1 / span 2}
+.collage img{
+  width:100%;height:100%;object-fit:contain;object-position:center;
+  padding:0!important;margin:0;box-sizing:border-box;
+  background:transparent;mix-blend-mode:multiply;
+}
+.collage .collage-main img{object-position:center bottom}
+.suggested-details{background:#F7F7F7;padding:2px 16px 16px}
+.see-products{border:1px solid #9A9A9A;background:#fff}
+/* Board and picker share the neutral field and single thin line. */
+.outfit-board{background:#F7F7F7;border:1px solid #9A9A9A}
+.board-slot{background:#F1F1F1;border:1px solid #B9B9B9}
+.board-slot img{background:#F1F1F1;object-fit:contain;
+  mix-blend-mode:multiply;padding:4px!important}
+.picker-item{background:#fff;border:1px solid #B9B9B9}
+.picker-item img{background:#F1F1F1;object-fit:contain;
+  mix-blend-mode:multiply;padding:3px!important}
+
+/* Correction (Aso, 2026-12-28): normal product images have NO
+   border line — neutral light-grey panel, clear straight gaps,
+   heart only, no inner frame. Only the outfit / Style with look
+   card keeps the one thin border around the whole look. */
+.deal-media,.featured-media,.detail-media,.hero-media{border:none}
+.board-slot,.picker-item{border:none}
+.suggested-card{border:1px solid #9A9A9A}
+/* In the flat-lay, model/scene pieces fill their place in the
+   arrangement (no inner rectangle); clean pieces blend in. */
+.collage .media-model img,.collage .media-unknown img{
+  object-fit:cover;object-position:center 42%;mix-blend-mode:normal;
+}
+
+/* ===== Price typography like Aso's reference (2026-12-28) =====
+   Clean retail sans; the red new price is thinner (600, not 800)
+   and a little smaller; old price grey, smaller, struck through. */
+.deal-price{font-family:var(--sans);font-size:.95rem;font-weight:600;
+  letter-spacing:0;line-height:1.3}
+.deal-price.discounted,.deal-price.partner-price{color:var(--red)}
+.deal-old-wrap{font-size:.78rem;color:#8A8A8A}
+.deal-old{font-size:.8rem;font-weight:400;color:#8A8A8A;
+  text-decoration:line-through}
+.featured-body .deal-price{font-size:1.15rem;font-weight:600}
+.detail-body .deal-price{font-size:1.05rem;font-weight:600}
+.detail-off{font-weight:600;font-size:.92rem}
+.hero-price{font-family:var(--sans);font-size:.98rem;font-weight:600}
+.board-slot-price,.picker-price{font-family:var(--sans);
+  font-weight:600;font-size:.9rem}
+.board-total{font-weight:600}
+
+/* ===== Classic typography (Aso, 2026-12-28) =====
+   Elegant classic retail pairing using fonts already present on
+   iPhone and ordinary computers, so there is no web-font download:
+   Georgia/Times for the logo, headings and brand names; Helvetica/
+   Arial for product titles, prices, buttons and interface text.
+   Geeza Pro/Noto Arabic fallbacks keep Arabic readable in RTL;
+   Helvetica/Arial cover Swedish å, ä and ö. Layout, colours,
+   spacing and borders are unchanged from v6. */
+body,button,input,select,textarea{font-family:var(--sans)}
+.logo,.serif-h,.section-head h2,.outfit-banner h2,.blog-banner h2,
+.welcome-card h2,.card-title,.article h3,.prose h1,.prose h2,
+.featured-title,.detail-title,.install-sheet h3,.stat-num{
+  font-family:var(--serif);font-weight:600;letter-spacing:.005em}
+.logo{font-weight:700}
+.deal-brand-line,.hero-brand{font-family:var(--serif);font-weight:600;
+  letter-spacing:.01em}
+.deal-card-title,.deal-title,.hero-title,.board-slot-title,
+.picker-title{font-family:var(--sans);font-weight:400}
+.btn,.chip,.see-products,.style-count,.deal-label,.menu-title,
+.dept-row,.bottom-nav a,.topnav a{font-family:var(--sans)}
+.btn,.see-products{font-weight:600;letter-spacing:.015em}
+.deal-price,.hero-price,.board-slot-price,.picker-price,.board-total{
+  font-family:var(--sans);font-weight:600;letter-spacing:0}
+html[dir="rtl"] body,html[dir="rtl"] button,html[dir="rtl"] input,
+html[dir="rtl"] select,html[dir="rtl"] textarea{
+  font-family:'Geeza Pro','Noto Sans Arabic',Arial,sans-serif}
+html[dir="rtl"] .logo,html[dir="rtl"] .serif-h,
+html[dir="rtl"] .section-head h2,html[dir="rtl"] .featured-title,
+html[dir="rtl"] .detail-title,html[dir="rtl"] .deal-brand-line{
+  font-family:'Geeza Pro','Noto Naskh Arabic',Georgia,serif;
+  letter-spacing:0}

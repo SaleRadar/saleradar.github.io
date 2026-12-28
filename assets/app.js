@@ -679,7 +679,7 @@ function dealCard(deal, compact) {
   const who = deal.brand || deal.source || "";
   return `<article class="deal-card${compact ? " compact" : ""}${deal.featured ? " featured" : ""}"
     data-open-deal="${esc(deal.url)}">
-    <div class="deal-media" role="button" tabindex="0"
+    <div class="deal-media deal-media-${imageStyleOf(deal)}" role="button" tabindex="0"
       aria-label="${esc(dealTitle(deal))}">
       ${deal.image ? `<img ${imgAttrs(deal)}>` : ""}
       ${cardIcons(deal)}
@@ -745,7 +745,7 @@ function featuredDeal() {
 function featuredCard(deal) {
   const price = fmtPrice(deal);
   return `<article class="featured-card${deal.featured ? " featured" : ""}">
-    <div class="featured-media" data-open-deal="${esc(deal.url)}" role="button" tabindex="0"
+    <div class="featured-media media-${imageStyleOf(deal)}" data-open-deal="${esc(deal.url)}" role="button" tabindex="0"
       aria-label="${esc(dealTitle(deal))}">
       <img ${imgAttrs(deal, true)}>
       ${cardIcons(deal)}
@@ -801,7 +801,7 @@ function openDealDetail(url) {
   const label = taxonomyLabel(deal);
   const saved = state.saved.has(deal.url);
   $("detailContent").innerHTML = `
-    <div class="detail-media">
+    <div class="detail-media media-${imageStyleOf(deal)}">
       ${deal.image ? `<img ${imgAttrs(deal, true)}>` : ""}
     </div>
     <div class="detail-body">
@@ -1016,7 +1016,7 @@ function interleavePartner(partner, rest) {
    partner stores use their known photo style. Unknown images keep
    their place. Reordering only pulls a deal forward a few places,
    so strong deals still lead and nothing is hidden. */
-const imageStyleCache = store.get("imageStyles", {});
+const imageStyleCache = store.get("imageStyles2", {});
 function imageStyleOf(deal) {
   if (deal.image_style === "clean" || deal.image_style === "model")
     return deal.image_style;
@@ -1072,7 +1072,10 @@ function classifyOneImage(deal) {
         const mean = lum.reduce((a, b) => a + b, 0) / lum.length;
         const sd = Math.sqrt(lum.reduce((a, b) =>
           a + (b - mean) * (b - mean), 0) / lum.length);
-        resolve(mean >= 205 && sd <= 30 ? "clean" : "model");
+        /* Only near-white corners blend into the neutral panel
+           without a visible rectangle; light-grey studio photos
+           are treated as model/scene and fill the panel. */
+        resolve(mean >= 242 && sd <= 18 ? "clean" : "model");
       } catch (e) { resolve(null); }
     };
     img.onerror = () => { clearTimeout(timer); resolve(null); };
@@ -1100,7 +1103,7 @@ function classifyImageStyles() {
     if (keys.length > 400)
       keys.slice(0, keys.length - 400)
         .forEach(k => delete imageStyleCache[k]);
-    store.set("imageStyles", imageStyleCache);
+    store.set("imageStyles2", imageStyleCache);
     /* Apply at once only while the visitor is still at the top of
        the homepage; otherwise the cached rhythm applies on the
        next entry, so nobody loses their place mid-scroll. */
@@ -1716,7 +1719,7 @@ function renderHeroTicker(show) {
           ${oldPriceHtml(d)}
         </div>
       </div>
-      <div class="hero-media"><img ${imgAttrs(d, true)}></div>
+      <div class="hero-media media-${imageStyleOf(d)}"><img ${imgAttrs(d, true)}></div>
     </article>`;
   }).join("");
   $("heroDots").innerHTML = deals.map((d, n) =>
@@ -2001,17 +2004,27 @@ function totalsByCurrency(items) {
   return parts.join(" + ");
 }
 /* Suggested outfits: only complete sets of real priced deals,
-   same currency; the total displays in EUR like everywhere else. */
+   same currency; the total displays in EUR like everywhere else.
+   The flat-lay card blends each piece into one neutral field, so
+   pieces whose photos can blend (clean product shots first, then
+   not-yet-classified) are preferred over model/scene photos that
+   would show as rectangles inside the card. */
+function flatLayPool(filter) {
+  const rank = d => imageStyleOf(d) === "clean" ? 0
+    : imageStyleOf(d) === "unknown" ? 1 : 2;
+  return pricedPool(filter).sort((a, b) =>
+    rank(a) - rank(b) || bestDealsCompare(a, b));
+}
 function suggestedOutfits() {
   const out = [];
   const used = new Set();
   for (const gender of ["women", "men"]) {
     for (const currency of ["EUR", "GBP", "PLN"]) {
-      const clothing = pricedPool(d => d.department === gender &&
+      const clothing = flatLayPool(d => d.department === gender &&
         d.subcategory === "clothing" && d.currency === currency);
-      const shoes = pricedPool(d => d.department === gender &&
+      const shoes = flatLayPool(d => d.department === gender &&
         d.subcategory === "shoes" && d.currency === currency);
-      const extra = pricedPool(d => d.currency === currency &&
+      const extra = flatLayPool(d => d.currency === currency &&
         ((d.department === gender &&
           ["bags", "accessories", "perfume", "grooming"].includes(d.subcategory)) ||
          (gender === "women" && d.department === "beauty" &&
@@ -2033,8 +2046,8 @@ function renderSuggested() {
   $("suggestedOutfits").innerHTML = list.map((o, i) => `
     <article class="suggested-card">
       <span class="style-count">${esc(t().styleLabel)} ${i + 1} / ${list.length}</span>
-      <div class="collage">${o.items.map(d =>
-        `<a href="${esc(d.url)}" target="_blank" rel="noopener nofollow">
+      <div class="collage">${o.items.map((d, j) =>
+        `<a class="${j === 0 ? "collage-main" : "collage-side"} media-${imageStyleOf(d)}" href="${esc(d.url)}" target="_blank" rel="noopener nofollow">
            <img src="${esc(d.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></a>`).join("")}
       </div>
       <details class="suggested-details">
