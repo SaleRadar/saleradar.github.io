@@ -711,7 +711,9 @@ function featuredDeal() {
      strongest discounted known-brand pool, with newer deals
      boosted, instead of showing the same face on every open. */
   const discounted = pool.filter(hasVerifiedDiscount);
-  const candidates = discounted.length ? discounted : pool;
+  let candidates = discounted.length ? discounted : pool;
+  const nonAccessory = candidates.filter(d => !isAccessoryDeal(d));
+  if (nonAccessory.length >= 12) candidates = nonAccessory;
   const known = candidates.filter(isKnownBrand);
   const ranked = (known.length ? known : candidates).slice().sort((a, b) =>
     (dealRankScore(b) + recencyBoost(b) + (b.featured ? 20 : 0)) -
@@ -1031,8 +1033,18 @@ function imageStyleOf(deal) {
     (IMAGE_STYLE_SEED[deal.image]
       ? {s: IMAGE_STYLE_SEED[deal.image][0],
          bg: IMAGE_STYLE_SEED[deal.image][1]} : null);
-  if (cached && ["clean", "studio", "scene"].includes(cached.s))
+  if (cached && ["clean", "studio", "scene"].includes(cached.s)) {
+    /* Near-white "studio" photos (e.g. Italojewelry necklaces on
+       #fcfcfc) contained with padding on their sampled panel
+       colour showed a pure-white inner rectangle on iPhone; CSS
+       now contains studio photos with no padding on the sampled
+       colour, and only truly white (>=254) photos blend as clean. */
+    if (cached.s === "studio" && /^#[0-9a-f]{6}$/i.test(cached.bg || "")) {
+      const rgb = [1, 3, 5].map(i => parseInt(cached.bg.slice(i, i + 2), 16));
+      if (Math.min(...rgb) >= 254) return "clean";
+    }
     return cached.s;
+  }
   if (["clean", "studio", "scene"].includes(cached)) return cached;
   return "unknown";
 }
@@ -1061,9 +1073,10 @@ function knownCleanSource(deal) {
     ["Glasseslit", "Italojewelry"].includes(deal.store);
 }
 function tierFirst(list) {
-  return list.slice().sort((a, b) =>
-    imageTier(a) - imageTier(b) ||
-    (knownCleanSource(b) ? 1 : 0) - (knownCleanSource(a) ? 1 : 0));
+  /* No known-clean-source boost: it lifted every Glasseslit /
+     Italojewelry accessory above clean clothing/shoes, so the
+     first page read as an accessories page (Aso, 2026-12-28). */
+  return list.slice().sort((a, b) => imageTier(a) - imageTier(b));
 }
 /* Studio panel colour = median corner colour of the photo, so the
    contained whole photo sits on its own background tone with no
@@ -1074,8 +1087,14 @@ function mediaBgAttr(deal) {
       ? {s: IMAGE_STYLE_SEED[deal.image][0],
          bg: IMAGE_STYLE_SEED[deal.image][1]} : null);
   if (cached && cached.s === "studio" &&
-      /^#[0-9a-f]{6}$/i.test(cached.bg || ""))
+      /^#[0-9a-f]{6}$/i.test(cached.bg || "")) {
+    /* Near-white studio photos sit on a white panel: their own
+       white background then has no visible inner-rectangle edge
+       (Italojewelry/Adidas on iPhone). */
+    const rgb = [1, 3, 5].map(i => parseInt(cached.bg.slice(i, i + 2), 16));
+    if (Math.min(...rgb) >= 248) return ` style="background:#ffffff"`;
     return ` style="background:${cached.bg}"`;
+  }
   return "";
 }
 function varyImageStyles(list) {
@@ -1208,6 +1227,61 @@ function classifyImageStyles() {
       renderBrowse();
   }).catch(() => {});
 }
+/* True mixed front (Aso, 2026-12-28): the first page must read as
+   fashion/beauty/sports mixed, never as an accessories page.
+   Greedy reorder of the first 24 from the rotated/interleaved pool:
+   departments and product types rotate, no same brand or type
+   adjacent, accessories/jewellery/glasses capped (max 2 of the
+   first 8, max 4 of the first 24), and partner products keep a
+   regular slot every third card with varied stores/types so
+   commission stays where the eye lands. */
+function dealTypeKey(deal) {
+  return String(deal.subcategory || deal.category || "").toLowerCase();
+}
+function isAccessoryDeal(deal) {
+  if (dealTypeKey(deal) === "accessories") return true;
+  if (["Glasseslit", "Italojewelry"].includes(deal.store)) return true;
+  return /glasses|sunglasses|eyewear|jewell|necklace|earring|bracelet|pendant/i
+    .test((deal.title || "") + " " + (deal.brand || ""));
+}
+function mixVariedFront(list) {
+  const pool = list.slice(), out = [];
+  const brandOf = d => String(d.brand || d.store || d.source || "").toLowerCase();
+  while (pool.length && out.length < 24) {
+    const pos = out.length;
+    const accCount = out.filter(isAccessoryDeal).length;
+    let bestIdx = -1, bestScore = -Infinity;
+    const windowSize = Math.min(pool.length, 90);
+    for (let i = 0; i < windowSize; i++) {
+      const d = pool[i];
+      const acc = isAccessoryDeal(d);
+      if (acc && ((pos < 8 && accCount >= 2) ||
+          (pos < 24 && accCount >= 4))) continue;
+      let score = -i * 1.2 + effectiveDiscountPct(d) / 12;
+      const prev = out[pos - 1];
+      if (prev) {
+        if (brandOf(d) && brandOf(d) === brandOf(prev)) score -= 120;
+        if (dealTypeKey(d) && dealTypeKey(d) === dealTypeKey(prev)) score -= 70;
+        if (d.department && d.department === prev.department) score -= 38;
+        if (imageStyleOf(d) !== imageStyleOf(prev)) score += 6;
+      }
+      score -= out.filter(x => brandOf(x) === brandOf(d)).length * 26;
+      score -= out.filter(x => dealTypeKey(x) === dealTypeKey(d)).length * 9;
+      score -= out.filter(x => x.department === d.department).length * 7;
+      if (d.partner) {
+        score += pos % 3 === 2 ? 95 : -55;
+        score -= out.filter(x => x.partner &&
+          (x.store || "") === (d.store || "")).length * 18;
+        if (prev && prev.partner) score -= 60;
+      } else if (pos % 3 === 2) score -= 55;
+      if (acc) score -= pos === 0 ? 60 : 48;
+      if (score > bestScore) { bestScore = score; bestIdx = i; }
+    }
+    if (bestIdx < 0) bestIdx = 0;
+    out.push(pool.splice(bestIdx, 1)[0]);
+  }
+  return [...out, ...pool];
+}
 function rotateHomepageGrid(list) {
   /* Partner products rotate among themselves each entry and are
      mixed through the rotating top discounted community deals,
@@ -1221,9 +1295,12 @@ function rotateHomepageGrid(list) {
       [...rotatedDeals(discounted.slice(0, 60), "grid"),
        ...discounted.slice(60)]),
     ...varyImageStyles(plain)]);
-  /* Clean/studio first (partner interleave and rotation preserved
-     inside that front block), unknowns behind them. */
-  return tierFirst(interleavePartner(partner, community));
+  /* Clean/studio first, truly mixed across departments/types with
+     accessories capped and partner slots regular; unknowns behind. */
+  const interleaved = interleavePartner(partner, community);
+  const front = interleaved.filter(isDisplayableImage);
+  const behind = interleaved.filter(d => !isDisplayableImage(d));
+  return [...mixVariedFront(front), ...behind];
 }
 /* Deals after every filter except the quick tab, so tab counts
    always match what tapping the tab will show. */
@@ -1757,15 +1834,22 @@ function heroDeals() {
   const take = d => {
     if (picked.length >= 5 || images.has(d.image)) return;
     if (d.brand && brands.has(d.brand)) return;
+    if (isAccessoryDeal(d) &&
+        picked.filter(isAccessoryDeal).length >= 1) return;
+    if (picked.length && dealTypeKey(d) &&
+        dealTypeKey(d) === dealTypeKey(picked[picked.length - 1])) return;
     picked.push(d); images.add(d.image);
     if (d.brand) brands.add(d.brand);
   };
   /* One partner product leads the slider (tracked link, rotates
      per entry); the remaining slides stay strongest discounted
      known-brand deals. */
-  const partnerPool = tierFirst(rotatedDeals(state.deals.filter(d =>
+  const partnerAll = rotatedDeals(state.deals.filter(d =>
     d.partner && d.image && d.price != null && imageTier(d) < 2 &&
-    (!feat || d.url !== feat.url)), "hero-partner"));
+    (!feat || d.url !== feat.url)), "hero-partner");
+  const partnerPool = [
+    ...partnerAll.filter(d => isDisplayableImage(d) && !isAccessoryDeal(d)),
+    ...partnerAll.filter(d => !(isDisplayableImage(d) && !isAccessoryDeal(d)))];
   if (partnerPool.length) take(partnerPool[0]);
   orderedPool.filter(isKnownBrand).forEach(take);
   if (picked.length < 4) orderedPool.forEach(take);

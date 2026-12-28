@@ -1309,14 +1309,14 @@ img.fit-fade{
 .detail-media.media-studio img,
 .hero-media.media-studio img{
   object-fit:contain;object-position:center;
-  padding:3%!important;background:transparent;
+  padding:0!important;background:transparent;
   mix-blend-mode:normal}
 .collage a{overflow:hidden;display:flex;align-items:center;
   justify-content:center}
 .collage .media-clean img{object-fit:contain;object-position:center;
   padding:4%!important;background:transparent;mix-blend-mode:multiply}
 .collage .media-studio img{object-fit:contain;object-position:center;
-  padding:2%!important;background:transparent;mix-blend-mode:normal}
+  padding:0!important;background:transparent;mix-blend-mode:normal}
 .suggested-card{border:1px solid #9A9A9A}
 /* Studio portrait/model photos fill the panel edge-to-edge (their
    ratio is close to the panel's, so the crop is slight and the
