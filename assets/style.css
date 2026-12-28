@@ -1229,3 +1229,102 @@ html[dir="rtl"] .detail-title,html[dir="rtl"] .deal-brand-line{
   object-position:center 42%;padding:0!important;
   background:transparent;mix-blend-mode:normal}
 .suggested-card{border:1px solid #9A9A9A}
+
+/* ===== Zoomed out, whole product, no inner frame (Aso, v44 fix) =====
+   v44 filled every non-clean photo edge-to-edge (cover), which
+   cropped and enlarged products in the visitor's face. Now every
+   photo is CONTAINED whole: JS sizes the img box to the photo's
+   own aspect ratio inside the panel (fit-wide/fit-tall, no crop),
+   the panel background is the colour sampled from the photo's
+   edges (inline style from the classifier, neutral #F1F1F1 until
+   sampled / if CORS blocks sampling), and a rectangular edge-fade mask
+   fades the photo's outer edge zone into that panel colour.
+   Result: whole product visible at a glance, no tight crop, and
+   no hard rectangle-inside-a-rectangle on any photo type —
+   uniform studio backgrounds match the panel exactly, scene
+   edges dissolve. Verified near-white photos keep the multiply
+   blend into the neutral panel. Normal images stay borderless;
+   only the outfit card keeps its thin border. */
+.deal-media,.featured-media,.detail-media,.hero-media,.collage a{
+  display:flex;align-items:center;justify-content:center}
+.deal-media img,.featured-media img,.detail-media img,.hero-media img,
+.collage img{
+  width:100%;height:100%;object-fit:contain;object-position:center;
+  padding:0!important;margin:0;box-sizing:border-box;flex:0 0 auto;
+  background:transparent;mix-blend-mode:normal}
+img.fit-wide{width:100%;height:auto;aspect-ratio:var(--ar);
+  max-height:100%;object-fit:cover}
+img.fit-tall{height:100%;width:auto;aspect-ratio:var(--ar);
+  max-width:100%;object-fit:cover}
+img.fit-fade{
+  -webkit-mask-image:
+    linear-gradient(to right,transparent,#000 6%,#000 94%,transparent),
+    linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:
+    linear-gradient(to right,transparent,#000 6%,#000 94%,transparent),
+    linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);
+  mask-composite:intersect}
+.deal-media-clean img,
+.featured-media.media-clean img,
+.detail-media.media-clean img,
+.hero-media.media-clean img,
+.collage .media-clean img{
+  width:100%;height:100%;object-fit:contain;object-position:center;
+  padding:8% 7%!important;background:transparent;
+  mix-blend-mode:multiply;
+  -webkit-mask-image:none;mask-image:none}
+.collage .media-clean img{padding:4%!important}
+
+.board-slot img,.picker-item img{object-fit:contain;background:#F1F1F1}
+
+/* ===== Clean-only front, no picture-in-picture (Aso, v10) =====
+   The v9 edge-fade made scene photos look like a picture inside a
+   picture, so it is gone. Browse grids now contain only clean
+   (near-white, multiply-blended into the neutral panel) and studio
+   (uniform background, contained whole on its sampled background
+   colour) photos — zoomed out, whole product visible, no inner
+   rectangle, no fade halo. Unknown photos (later pages, while the
+   classifier runs) and scene photos (search/detail only) fill
+   their panel edge-to-edge naturally. Normal images borderless;
+   only the outfit card keeps its thin border. */
+.deal-media,.featured-media,.detail-media,.hero-media{
+  background:#F1F1F1;border:none;isolation:isolate;overflow:hidden;
+  display:flex;align-items:center;justify-content:center}
+.deal-media img,.featured-media img,.detail-media img,.hero-media img,
+.collage img{
+  width:100%;height:100%;object-fit:cover;object-position:center 42%;
+  padding:0!important;margin:0;box-sizing:border-box;flex:0 0 auto;
+  background:transparent;mix-blend-mode:normal;
+  -webkit-mask-image:none!important;mask-image:none!important}
+.deal-media-clean img,
+.featured-media.media-clean img,
+.detail-media.media-clean img,
+.hero-media.media-clean img{
+  object-fit:contain;object-position:center;
+  padding:8% 7%!important;background:transparent;
+  mix-blend-mode:multiply}
+.deal-media-studio img,
+.featured-media.media-studio img,
+.detail-media.media-studio img,
+.hero-media.media-studio img{
+  object-fit:contain;object-position:center;
+  padding:3%!important;background:transparent;
+  mix-blend-mode:normal}
+.collage a{overflow:hidden;display:flex;align-items:center;
+  justify-content:center}
+.collage .media-clean img{object-fit:contain;object-position:center;
+  padding:4%!important;background:transparent;mix-blend-mode:multiply}
+.collage .media-studio img{object-fit:contain;object-position:center;
+  padding:2%!important;background:transparent;mix-blend-mode:normal}
+.suggested-card{border:1px solid #9A9A9A}
+/* Studio portrait/model photos fill the panel edge-to-edge (their
+   ratio is close to the panel's, so the crop is slight and the
+   whole garment stays visible); wide studio product shots are
+   contained whole on the sampled background colour. JS tags the
+   panel media-portrait / media-wide from the photo's real ratio. */
+.deal-media-studio.media-portrait img,
+.featured-media.media-studio.media-portrait img,
+.detail-media.media-studio.media-portrait img,
+.hero-media.media-studio.media-portrait img{
+  object-fit:cover;object-position:center 42%;padding:0!important}

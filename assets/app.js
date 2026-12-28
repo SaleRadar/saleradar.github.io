@@ -679,7 +679,7 @@ function dealCard(deal, compact) {
   const who = deal.brand || deal.source || "";
   return `<article class="deal-card${compact ? " compact" : ""}${deal.featured ? " featured" : ""}"
     data-open-deal="${esc(deal.url)}">
-    <div class="deal-media deal-media-${imageStyleOf(deal)}" role="button" tabindex="0"
+    <div class="deal-media deal-media-${imageStyleOf(deal)}"${mediaBgAttr(deal)} role="button" tabindex="0"
       aria-label="${esc(dealTitle(deal))}">
       ${deal.image ? `<img ${imgAttrs(deal)}>` : ""}
       ${cardIcons(deal)}
@@ -701,7 +701,10 @@ function dealCard(deal, compact) {
    announcement card, so the grid starts right below it. */
 let featuredRotationCache = {key: "", url: null};
 function featuredDeal() {
-  const pool = state.deals.filter(d => d.image && d.price != null);
+  const allPool = state.deals.filter(d => d.image && d.price != null);
+  const cleanPool = allPool.filter(isDisplayableImage);
+  const pool = cleanPool.length >= 12 ? cleanPool
+    : [...cleanPool, ...allPool.filter(d => imageTier(d) === 1)];
   if (!pool.length) return null;
   /* Deal of the day must carry a verified discount whenever one
      exists in the catalogue. It rotates by visit/day inside the
@@ -745,7 +748,7 @@ function featuredDeal() {
 function featuredCard(deal) {
   const price = fmtPrice(deal);
   return `<article class="featured-card${deal.featured ? " featured" : ""}">
-    <div class="featured-media media-${imageStyleOf(deal)}" data-open-deal="${esc(deal.url)}" role="button" tabindex="0"
+    <div class="featured-media media-${imageStyleOf(deal)}"${mediaBgAttr(deal)} data-open-deal="${esc(deal.url)}" role="button" tabindex="0"
       aria-label="${esc(dealTitle(deal))}">
       <img ${imgAttrs(deal, true)}>
       ${cardIcons(deal)}
@@ -801,7 +804,7 @@ function openDealDetail(url) {
   const label = taxonomyLabel(deal);
   const saved = state.saved.has(deal.url);
   $("detailContent").innerHTML = `
-    <div class="detail-media media-${imageStyleOf(deal)}">
+    <div class="detail-media media-${imageStyleOf(deal)}"${mediaBgAttr(deal)}>
       ${deal.image ? `<img ${imgAttrs(deal, true)}>` : ""}
     </div>
     <div class="detail-body">
@@ -1016,13 +1019,64 @@ function interleavePartner(partner, rest) {
    partner stores use their known photo style. Unknown images keep
    their place. Reordering only pulls a deal forward a few places,
    so strong deals still lead and nothing is hidden. */
-const imageStyleCache = store.get("imageStyles3", {});
+/* Seed verdicts for the current catalogue (classified offline
+   2026-12-28) so even a first visit opens clean before the
+   in-browser scan runs; new images are classified live. */
+const IMAGE_STYLE_SEED = {"https://dtc-a.uxsight.com/photo_new/20251114/g/ux_a25111400ux1028_ux_g03.jpg":["studio","#c0ac98"],"https://dtc-a.uxsight.com/photo_new/20250529/d/ux_a25052900ux3057_ux_d03.jpg":["studio","#dcdbe4"],"https://dtc-a.uxsight.com/photo_new/20230728/d/ux_a23072800ux0272_ux_d03.jpg":["scene","#9f9fa9"],"https://dtc-a.uxsight.com/dtc/product/20240423/a24042300ux0831_d008.jpg":["studio","#edebee"],"https://dtc-a.uxsight.com/photo_new/20241024/g/ux_a24102400ux2149_ux_g03.jpg":["studio","#d2cfcb"],"https://dtc-a.uxsight.com/photo_new/20261012/d/ux_a26101200ux1975_ux_d01.jpg":["studio","#c1b4ae"],"https://dtc-a.uxsight.com/photo_new/20260825/d/ux_a26082500ux1160_ux_d03.jpg":["scene","#bbbab9"],"https://dtc-a.uxsight.com/photo_new/20220422/d/ux_a22042200ux0642_ux_d02.jpg":["studio","#eeeae7"],"https://dtc-a.uxsight.com/photo_new/20250724/d/ux_a25072400ux0467_ux_d01.jpg":["scene","#b6a69d"],"https://dtc-a.uxsight.com/photo_new/20230912/d/ux_a23091200ux1156_ux_d03.jpg":["studio","#efece9"],"https://dtc-a.uxsight.com/photo_new/20240612/d/ux_a24061200ux1440_ux_d01.jpg":["studio","#ccc8d6"],"https://dtc-a.uxsight.com/photo_new/20250307/d/ux_a25030700ux2663_ux_d02.jpg":["studio","#d0cdc8"],"https://dtc-a.uxsight.com/photo_new/20260710/d/ux_a26071000ux1377_ux_d01.jpg":["studio","#b8ab9f"],"https://dtc-a.uxsight.com/photo_new/20250224/d/ux_a25022400ux3067_ux_d03.jpg":["scene","#af9783"],"https://dtc-a.uxsight.com/photo_new/20241218/d/ux_a24121800ux3357_ux_d01.jpg":["scene","#645958"],"https://dtc-a.uxsight.com/photo_new/20250929/d/ux_a25092900ux0409_ux_d02.jpg":["scene","#b8b7b9"],"https://dtc-a.uxsight.com/photo_new/20260904/g/ux_a26090400ux2144_ux_g03.jpg":["studio","#5a4f49"],"https://dtc-a.uxsight.com/photo_new/20230302/g/ux_a23030200ux0792_ux_g03.jpg":["studio","#ffffff"],"https://dtc-a.uxsight.com/dtc/product/20230907/a23090700ux0274_d008.jpg":["studio","#f4f4f4"],"https://dtc-a.uxsight.com/photo_new/20251126/d/ux_a25112600ux1105_ux_d01.jpg":["studio","#bab9ba"],"https://dtc-a.uxsight.com/photo_new/20250325/g/ux_a25032500ux2339_ux_g03.jpg":["studio","#dee0e1"],"https://dtc-a.uxsight.com/photo_new/20260129/g/ux_a26012900ux1151_ux_g03.jpg":["scene","#9a755f"],"https://dtc-a.uxsight.com/photo_new/20250225/g/ux_a25022500ux1777_ux_g03.jpg":["studio","#d9d4d6"],"https://dtc-a.uxsight.com/photo_new/20241225/g/ux_a24122500ux1136_ux_g03.jpg":["scene","#a18b6e"],"https://dtc-a.uxsight.com/dtc/product/20240412/a24041200ux0490_d008.jpg":["studio","#f5f5f5"],"https://dtc-a.uxsight.com/photo_new/20260123/d/ux_a26012300ux0063_ux_d01.jpg":["scene","#b6b3af"],"https://dtc-a.uxsight.com/photo_new/20260409/d/ux_a26040900ux1027_ux_d03.jpg":["studio","#dfd4d1"],"https://dtc-a.uxsight.com/photo_new/20241119/d/ux_a24111900ux0638_ux_d01.jpg":["studio","#e7e3e0"],"https://dtc-a.uxsight.com/photo_new/20230512/d/ux_a23051200ux0520_ux_d01.jpg":["studio","#efd6c3"],"https://dtc-a.uxsight.com/photo_new/20251003/d/ux_a25100300ux0037_ux_d03.jpg":["studio","#ebe4ed"],"https://dtc-a.uxsight.com/photo_new/20241115/d/ux_a24111500ux1215_ux_d01.jpg":["scene","#948a81"],"https://dtc-a.uxsight.com/photo_new/20251017/d/ux_a25101700ux1505_ux_d01.jpg":["scene","#b6b8b8"],"https://dtc-a.uxsight.com/photo_new/20250822/d/ux_a25082200ux0902_ux_d02.jpg":["scene","#b8b1ad"],"https://dtc-a.uxsight.com/photo_new/20230407/d/ux_a23040700ux0249_ux_d01.jpg":["studio","#f7f6f8"],"https://dtc-a.uxsight.com/photo_new/20251112/d/ux_a25111200ux1170_ux_d02.jpg":["scene","#aba6a0"],"https://dtc-a.uxsight.com/dtc/product/20160718/a16071800ux0132_d008.jpg":["scene","#e8e1db"],"https://dtc-a.uxsight.com/photo_new/20241121/d/ux_a24112100ux2741_ux_d01.jpg":["studio","#b2b3b4"],"https://dtc-a.uxsight.com/photo_new/20260710/d/ux_a26071000ux1386_ux_d01.jpg":["studio","#b3a59b"],"https://dtc-a.uxsight.com/photo_new/20260603/g/ux_a26060300ux1120_ux_g03.jpg":["scene","#927765"],"https://dtc-a.uxsight.com/photo_new/20260325/d/ux_a26032500ux0355_ux_d03.jpg":["scene","#9b938a"],"https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1f7y4f7o8O1b4e2n5e5o0C9z6s.jpg?v=1794451649":["scene","#8d8981"],"https://cdn.shopify.com/s/files/1/0748/9457/3625/files/wr.jpg?v=1794191610":["scene","#434241"],"https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1R7d2m5F57290W7j4t1M272E8J.jpg?v=1762744661":["scene","#c5c5cc"],"https://cdn.shopify.com/s/files/1/0748/9457/3625/files/42e78b1dc0e8d98b74897a7dd81df23e_11e5dd03-6ff0-4948-8f6c-117e63dfb9f3.jpg?v=1795226700":["scene","#b2a69b"],"https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1E7x3g5n6w3e755x395g5j1b0w.jpg?v=1796198783":["scene","#c0bebb"],"https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1g7O9X264d8l4C646w6P931B9I.jpg?v=1796285465":["scene","#7e7a7a"],"https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1H6M9F6W6q7P5D1t422J96387w.jpg?v=1793450080":["scene","#c9c3ab"],"https://cdn.shopify.com/s/files/1/0748/9457/3625/files/2_6bb55c19-056d-49ae-afec-66fa79c91adf.jpg?v=1795660428":["studio","#c1c1c5"],"https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1X7C8f6T6a9Z614w0k3u7g6d3Q.jpg?v=1787880650":["studio","#908882"],"https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1n7T9Q1b4s4U0e9v0i8Q2I7O1J.jpg?v=1793449863":["scene","#99968e"],"https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1T7a6b7J9T3u8W8l159Q7f658x.jpg?v=1794535948":["scene","#afada9"],"https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1N7u972l6x3B9T0i836F063T6U.jpg?v=1793780441":["studio","#c8c2bd"],"https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1D7Q696o1x141g1c0C798d6H3I.jpg?v=1795147404":["studio","#bcb5ac"],"https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1A7R7K9N7P792c4a7N5g5D7c6K.jpg?v=1794277833":["studio","#b7b9be"],"https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1W7A9n6Z1s1e9m9T7D4m8G0C3S.jpg?v=1796293718":["scene","#807475"],"https://cdn.shopify.com/s/files/1/0748/9457/3625/files/12792O4M3o8L2H0z3I6P2R2U5a.jpg?v=1795157820":["scene","#aaa9a9"],"https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1a7g9s7L5x912A0Z170Q01553r.jpg?v=1798017211":["scene","#acb5c7"],"https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1u789v4n3X6H6h8V3u0K8T0E1V.jpg?v=1794986425":["scene","#d2cece"],"https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1G7h8X6O3q268I2d5k1R2V8l6f.jpg?v=1787709334":["scene","#988d84"],"https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1I715b8z6X0m4C1S8G3u9s2U3y.jpg?v=1793845548":["scene","#959392"],"https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1f7K494H3k4e0y9P2u6s0D2a7f.jpg?v=1795151535":["scene","#cea28f"],"https://cdn.shopify.com/s/files/1/0748/9457/3625/files/42e78b1dc0e8d98b74897a7dd81df23e_f3b3be85-8e78-4d89-b90b-b3ebebc60719.jpg?v=1783072933":["scene","#675758"],"https://cdn.shopify.com/s/files/1/0748/9457/3625/files/6391ace427ade714b70fb966024ae804_746ffb3c-6c66-4571-9340-a0b2651de35c.jpg?v=1779355413":["scene","#cfc8ce"],"https://cdn.shopify.com/s/files/1/0748/9457/3625/files/LZR20202A3_4.jpg?v=1796955252":["scene","#827660"],"https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1n7M8U7T9T0g0k8K472u5j6E41.jpg?v=1797668089":["scene","#cec6bf"],"https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1G7A9Q2D5Q5s2v6b8l2N0Q1u8I.jpg?v=1794195574":["scene","#eeeeee"],"https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1_175715ef-c604-4305-a4ce-0b754432f627.jpg?v=1779699360":["studio","#827374"],"https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1A7w8o3G7g6G4A1m4V4z673r0W.jpg?v=1794451546":["scene","#ad9a87"],"https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1i7j758n3L2L074t0x3P725k1C.jpg?v=1778727552":["scene","#6e7f92"],"https://cdn.shopify.com/s/files/1/0748/9457/3625/files/Y9RO__EMUSMFWV3XWX7C.jpg?v=1760003207":["scene","#c1c2c6"],"https://www.italojewelry.com/media/catalog/product/c/0/c00601205-1.jpg":["clean","#ffffff"],"https://www.italojewelry.com/media/catalog/product/2/4/242565-1.jpg":["clean","#ffffff"],"https://www.italojewelry.com/media/catalog/product/2/6/261010_1.jpg":["studio","#fcfcfb"],"https://www.italojewelry.com/media/catalog/product/2/8/281002-1.jpg":["studio","#fcfcfc"],"https://www.italojewelry.com/media/catalog/product/1/_/1_4_1.jpg":["clean","#ffffff"],"https://www.italojewelry.com/media/catalog/product/w/b/wb7046-1.jpg":["clean","#ffffff"],"https://www.italojewelry.com/media/catalog/product/2/9/291502-1.jpg":["studio","#fafafa"],"https://www.italojewelry.com/media/catalog/product/2/4/242063-silver.jpg":["clean","#ffffff"],"https://www.italojewelry.com/media/catalog/product/1/_/1_168.jpg":["clean","#ffffff"],"https://www.italojewelry.com/media/catalog/product/1/_/1_285_1.jpg":["studio","#fbfbfb"],"https://www.italojewelry.com/media/catalog/product/1/_/1_6_5.jpg":["clean","#ffffff"],"https://www.italojewelry.com/media/catalog/product/w/b/wb7003-1.jpg":["clean","#ffffff"],"https://www.glasseslit.com/Public/img/products/200872/C3_0.jpg":["clean","#ffffff"],"https://www.glasseslit.com/Public/img/products/400178/C2_0.jpg":["clean","#ffffff"],"https://www.glasseslit.com/Public/img/products/100373/C3_0.jpg":["clean","#ffffff"],"https://www.glasseslit.com/Public/img/products/200676/C2_0.jpg":["clean","#ffffff"],"https://www.glasseslit.com/Public/img/products/J00326/sliver_0.jpg":["clean","#fefefe"],"https://www.glasseslit.com/Public/img/products/200969/C3_0.jpg":["studio","#ffffff"],"https://www.glasseslit.com/Public/img/products/400237/C2_0.jpg":["clean","#ffffff"],"https://www.glasseslit.com/Public/img/products/100143/C2_0.jpg":["clean","#ffffff"],"https://www.glasseslit.com/Public/img/products/B00428/C64_0.jpg":["clean","#fefefe"],"https://www.glasseslit.com/Public/img/products/B00811/C1_0.jpg":["clean","#fefefe"],"https://www.glasseslit.com/Public/img/products/200901/C2_0.jpg":["clean","#ffffff"],"https://www.glasseslit.com/Public/img/products/100285/pink_0.jpg":["clean","#ffffff"],"https://static-pepper.dealabs.com/threads/raw/pHBn8/3494208_1/re/768x768/qt/80/3494208_1.jpg":["clean","#fefefe"],"https://static.pepper.com/threads/raw/GGZFn/433948_1/re/768x768/qt/80/433948_1.jpg":["scene","#d8bec8"],"https://static.pepper.pl/threads/raw/fSGIr/1422905_1/re/768x768/qt/80/1422905_1.jpg":["scene","#f6f6f6"],"https://static.slickdealscdn.com/attachment/2/0/5/3/8/1/8/4/600x600/23098371.thumb":["scene","#e0e0e0"],"https://images.hotukdeals.com/threads/raw/IOMYW/5075885_1/re/768x768/qt/80/5075885_1.jpg":["studio","#fefefe"],"https://static.chollometro.com/threads/raw/jPXeL/2133650_1/re/768x768/qt/80/2133650_1.jpg":["studio","#fcfcfb"],"https://static-pepper.dealabs.com/threads/raw/nRvs8/3494177_1/re/768x768/qt/80/3494177_1.jpg":["scene","#d9dadb"],"https://images.hotukdeals.com/threads/raw/dsm4M/5075880_1/re/768x768/qt/80/5075880_1.jpg":["scene","#c7cccb"],"https://static-pepper.dealabs.com/threads/raw/XmxDw/3494185_1/re/768x768/qt/80/3494185_1.jpg":["studio","#f3f4f3"],"https://static.mydealz.de/threads/raw/5cvvp/2902823_1/re/768x768/qt/80/2902823_1.jpg":["clean","#ffffff"],"https://static.mydealz.de/threads/raw/KZq6m/2902772_1/re/768x768/qt/80/2902772_1.jpg":["studio","#85addb"],"https://static.pepper.pl/threads/raw/qbkdm/1422896_1/re/768x768/qt/80/1422896_1.jpg":["scene","#8b8982"],"https://static-pepper.dealabs.com/threads/raw/b6swC/3494178_1/re/768x768/qt/80/3494178_1.jpg":["scene","#e3e5e4"],"https://static.mydealz.de/threads/raw/nD8if/2902814_1/re/768x768/qt/80/2902814_1.jpg":["scene","#e6e6e7"],"https://images.hotukdeals.com/threads/raw/Qzxtc/5075866_1/re/768x768/qt/80/5075866_1.jpg":["studio","#e0e1e1"],"https://images.hotukdeals.com/threads/raw/laX9x/5075864_1/re/768x768/qt/80/5075864_1.jpg":["scene","#eedacc"],"https://images.hotukdeals.com/threads/raw/uXhGG/5075863_1/re/768x768/qt/80/5075863_1.jpg":["scene","#d7dad9"],"https://images.hotukdeals.com/threads/raw/nt0kA/5075611_1/re/768x768/qt/80/5075611_1.jpg":["studio","#d8d5cb"],"https://static.chollometro.com/threads/raw/t9Qip/2133467_1/re/768x768/qt/80/2133467_1.jpg":["studio","#c1beb9"],"https://static-pepper.dealabs.com/threads/raw/siXRF/3494051_1/re/768x768/qt/80/3494051_1.jpg":["scene","#8e6c4f"],"https://static.slickdealscdn.com/attachment/3/2/8/3/7/2/3/1/600x600/23097558.thumb":["clean","#ffffff"],"https://static-pepper.dealabs.com/threads/raw/Hcd6k/3493844_1/re/768x768/qt/80/3493844_1.jpg":["studio","#ffffff"],"https://static.pepper.pl/threads/raw/cM0EY/1422859_1/re/768x768/qt/80/1422859_1.jpg":["scene","#969595"],"https://static.slickdealscdn.com/attachment/2/0/5/3/8/1/8/4/600x600/23097270.thumb":["studio","#f9f9f9"],"https://static.mydealz.de/threads/raw/s80Tl/2859712_1/re/768x768/qt/80/2859712_1.jpg":["studio","#fafafa"],"https://images.hotukdeals.com/threads/raw/2uUZ6/5075829_1/re/768x768/qt/80/5075829_1.jpg":["scene","#f0eeee"],"https://static.mydealz.de/threads/raw/gmWy6/2902764_1/re/768x768/qt/80/2902764_1.jpg":["scene","#7d5a4d"],"https://images.hotukdeals.com/threads/raw/fQYWi/5075804_1/re/768x768/qt/80/5075804_1.jpg":["scene","#707059"],"https://static.preisjaeger.at/threads/raw/n8Qi4/374981_1/re/768x768/qt/80/374981_1.jpg":["studio","#fefefe"],"https://static.pepper.pl/threads/raw/UAcgd/1422834_1/re/768x768/qt/80/1422834_1.jpg":["studio","#ffffff"],"https://static-pepper.dealabs.com/threads/raw/L3m7t/3494089_1/re/768x768/qt/80/3494089_1.jpg":["clean","#fefefe"],"https://images.hotukdeals.com/threads/raw/KpZcx/5075753_1/re/768x768/qt/80/5075753_1.jpg":["scene","#dedcca"],"https://static.slickdealscdn.com/attachment/1/3/5/8/6/2/3/600x600/23096037.thumb":["studio","#ffffff"],"https://static.slickdealscdn.com/attachment/1/3/5/8/6/2/3/600x600/23095965.thumb":["clean","#ffffff"],"https://static.slickdealscdn.com/attachment/3/5/6/1/9/1/6/5/600x600/23095614.thumb":["scene","#dbdedf"],"https://static.slickdealscdn.com/attachment/1/3/5/8/6/2/3/600x600/23094795.thumb":["clean","#ffffff"],"https://static.pepper.com/threads/raw/l2QSy/433913_1/re/768x768/qt/80/433913_1.jpg":["scene","#dcd1ca"],"https://images.hotukdeals.com/threads/raw/6Ymti/5075726_1/re/768x768/qt/80/5075726_1.jpg":["scene","#543f30"],"https://static.slickdealscdn.com/attachment/1/3/5/8/6/2/3/600x600/23094294.thumb":["studio","#fdfdfd"],"https://static.slickdealscdn.com/attachment/1/3/5/8/6/2/3/600x600/23094267.thumb":["clean","#ffffff"],"https://images.hotukdeals.com/threads/raw/f4vmS/5075709_1/re/768x768/qt/80/5075709_1.jpg":["scene","#b4b3b4"],"https://images.hotukdeals.com/threads/raw/aM7tn/5075703_1/re/768x768/qt/80/5075703_1.jpg":["scene","#bdbbb9"],"https://images.hotukdeals.com/threads/raw/mnYw4/5075700_1/re/768x768/qt/80/5075700_1.jpg":["scene","#e6e5e2"],"https://images.hotukdeals.com/threads/raw/aAnQx/5075694_1/re/768x768/qt/80/5075694_1.jpg":["scene","#dfdede"],"https://images.hotukdeals.com/threads/raw/7vm8D/5075688_1/re/768x768/qt/80/5075688_1.jpg":["scene","#aeaaa6"],"https://static.slickdealscdn.com/attachment/2/3/8/5/4/6/4/0/600x600/23093868.thumb":["scene","#8c9f9d"],"https://static.mydealz.de/threads/raw/eEutu/2902717_1/re/768x768/qt/80/2902717_1.jpg":["clean","#ffffff"],"https://static-pepper.dealabs.com/threads/raw/T2sAD/3494024_1/re/768x768/qt/80/3494024_1.jpg":["clean","#ffffff"],"https://static.pepper.pl/threads/raw/zqrWF/1422759_1/re/768x768/qt/80/1422759_1.jpg":["scene","#f4f4f4"],"https://images.hotukdeals.com/threads/raw/lMOH7/5075671_1/re/768x768/qt/80/5075671_1.jpg":["clean","#ffffff"],"https://static.pepper.pl/threads/raw/0Lx35/1422750_1/re/768x768/qt/80/1422750_1.jpg":["scene","#eae7e3"],"https://images.hotukdeals.com/threads/raw/g4yJ1/5075642_1/re/768x768/qt/80/5075642_1.jpg":["studio","#fdfdfd"],"https://images.hotukdeals.com/threads/raw/OXbrb/5075640_1/re/768x768/qt/80/5075640_1.jpg":["scene","#dad3cf"],"https://static.mydealz.de/threads/raw/HuY7t/2902675_1/re/768x768/qt/80/2902675_1.jpg":["scene","#af948c"],"https://static.mydealz.de/threads/raw/GJ64A/2902671_1/re/768x768/qt/80/2902671_1.jpg":["scene","#969393"],"https://static-pepper.dealabs.com/threads/raw/AsCXe/3493966_1/re/768x768/qt/80/3493966_1.jpg":["studio","#f0f0f0"],"https://images.hotukdeals.com/threads/raw/x5L5F/5075628_1/re/768x768/qt/80/5075628_1.jpg":["studio","#f3f4f4"],"https://images.hotukdeals.com/threads/raw/UpmP8/5075623_1/re/768x768/qt/80/5075623_1.jpg":["studio","#fdfdfd"],"https://static.slickdealscdn.com/attachment/3/0/3/6/3/4/6/600x600/23094660.thumb":["studio","#ffffff"],"https://static.mydealz.de/threads/raw/LBjAY/2902644_1/re/768x768/qt/80/2902644_1.jpg":["scene","#49413a"],"https://static.pepper.pl/threads/raw/hhAO4/1422699_1/re/768x768/qt/80/1422699_1.jpg":["scene","#e1e1e1"],"https://static-pepper.dealabs.com/threads/raw/92vCm/3493929_1/re/768x768/qt/80/3493929_1.jpg":["studio","#f2f2f2"],"https://static.pepper.pl/threads/raw/aQtiA/1422695_1/re/768x768/qt/80/1422695_1.jpg":["studio","#ffffff"],"https://static.pepper.pl/threads/raw/w0g2m/1422684_1/re/768x768/qt/80/1422684_1.jpg":["studio","#fefefe"],"https://static.pepper.pl/threads/raw/VwuMB/1422682_1/re/768x768/qt/80/1422682_1.jpg":["studio","#fefefe"],"https://static.mydealz.de/threads/raw/n8juV/2902624_1/re/768x768/qt/80/2902624_1.jpg":["scene","#886f5c"],"https://static.pepper.pl/threads/raw/pyX9F/1422666_1/re/768x768/qt/80/1422666_1.jpg":["scene","#d7d7d7"],"https://static.mydealz.de/threads/raw/3iCvI/2902596_1/re/768x768/qt/80/2902596_1.jpg":["studio","#fafafa"],"https://static.pepper.pl/threads/raw/ZXvMS/1422657_1/re/768x768/qt/80/1422657_1.jpg":["scene","#f7ecef"],"https://static-pepper.dealabs.com/threads/raw/06gDF/3493864_1/re/768x768/qt/80/3493864_1.jpg":["scene","#dad6d6"],"https://static.pepper.pl/threads/raw/eSpMU/1422632_1/re/768x768/qt/80/1422632_1.jpg":["scene","#dcdfe3"],"https://static.pepper.pl/threads/raw/ZazBV/1422627_1/re/768x768/qt/80/1422627_1.jpg":["scene","#e7e7e7"],"https://static.slickdealscdn.com/attachment/2/3/7/7/3/4/6/2/600x600/23091183.thumb":["studio","#f6f6f6"],"https://static.slickdealscdn.com/attachment/2/3/7/7/3/4/6/2/600x600/23091156.thumb":["clean","#fefefe"],"https://static.mydealz.de/threads/raw/KNVZ9/2902567_1/re/768x768/qt/80/2902567_1.jpg":["clean","#ffffff"],"https://images.hotukdeals.com/threads/raw/XgPZa/5075502_1/re/768x768/qt/80/5075502_1.jpg":["scene","#c2c3c2"],"https://images.hotukdeals.com/threads/raw/Y5D10/5075500_1/re/768x768/qt/80/5075500_1.jpg":["studio","#f3f3f3"],"https://static.pepper.pl/threads/raw/PbsHZ/1422609_1/re/768x768/qt/80/1422609_1.jpg":["scene","#dbd1d1"],"https://static.pepper.pl/threads/raw/BbEsH/1422601_1/re/768x768/qt/80/1422601_1.jpg":["studio","#fefefe"],"https://static.mydealz.de/threads/raw/FCbtd/2902520_1/re/768x768/qt/80/2902520_1.jpg":["scene","#c1c0ba"],"https://images.hotukdeals.com/threads/raw/OrJGz/5075432_1/re/768x768/qt/80/5075432_1.jpg":["clean","#fefefe"],"https://static.mydealz.de/threads/raw/WXqrZ/2902491_1/re/768x768/qt/80/2902491_1.jpg":["clean","#ffffff"],"https://static.mydealz.de/threads/raw/5dTJq/2902486_1/re/768x768/qt/80/2902486_1.jpg":["scene","#dad9da"],"https://images.hotukdeals.com/threads/raw/pV6yr/5075405_1/re/768x768/qt/80/5075405_1.jpg":["scene","#83828e"],"https://static.mydealz.de/merchants/raw/avatar/541_3/re/768x768/qt/80/541_3.jpg":["studio","#3844be"],"https://static.pepper.pl/threads/raw/gNNc3/1422486_1/re/768x768/qt/80/1422486_1.jpg":["scene","#346174"],"https://images.hotukdeals.com/threads/raw/ZMjJR/5075390_1/re/768x768/qt/80/5075390_1.jpg":["scene","#f9f9f9"],"https://images.hotukdeals.com/threads/raw/b1bMA/5075375_1/re/768x768/qt/80/5075375_1.jpg":["scene","#947e22"],"https://static-pepper.dealabs.com/threads/raw/8FGOX/3493733_1/re/768x768/qt/80/3493733_1.jpg":["studio","#eeeeee"],"https://images.hotukdeals.com/threads/raw/bOIV3/5075372_1/re/768x768/qt/80/5075372_1.jpg":["scene","#784e32"],"https://static.mydealz.de/threads/raw/okzuf/2902442_1/re/768x768/qt/80/2902442_1.jpg":["clean","#ffffff"],"https://static-pepper.dealabs.com/threads/raw/vX7El/3493710_1/re/768x768/qt/80/3493710_1.jpg":["studio","#f1f1f1"],"https://static-pepper.dealabs.com/threads/raw/ouxdo/3493696_1/re/768x768/qt/80/3493696_1.jpg":["studio","#f9f9fa"],"https://static.mydealz.de/threads/raw/4Bg9R/2902395_1/re/768x768/qt/80/2902395_1.jpg":["scene","#7b7c81"],"https://static.mydealz.de/threads/raw/wYI4B/2902381_1/re/768x768/qt/80/2902381_1.jpg":["scene","#e2e1e2"],"https://static.pepper.pl/threads/raw/g2VYu/1422391_1/re/768x768/qt/80/1422391_1.jpg":["studio","#fefefe"],"https://images.hotukdeals.com/threads/raw/sLYoE/5075244_1/re/768x768/qt/80/5075244_1.jpg":["clean","#ffffff"],"https://static.mydealz.de/threads/raw/W8zCe/2902357_1/re/768x768/qt/80/2902357_1.jpg":["scene","#b3b7bc"],"https://images.hotukdeals.com/threads/raw/bmbEi/5075241_1/re/768x768/qt/80/5075241_1.jpg":["studio","#fdfdfd"],"https://images.hotukdeals.com/threads/raw/FFZ9r/5075238_1/re/768x768/qt/80/5075238_1.jpg":["clean","#fefefe"],"https://static.mydealz.de/threads/raw/ikcOO/2902329_1/re/768x768/qt/80/2902329_1.jpg":["scene","#acb3ba"],"https://static.slickdealscdn.com/attachment/1/3/5/8/6/2/3/600x600/23087952.thumb":["studio","#f0f0ee"],"https://images.hotukdeals.com/threads/raw/uFi7d/5075176_1/re/768x768/qt/80/5075176_1.jpg":["studio","#babab8"],"https://static.slickdealscdn.com/attachment/2/7/3/2/8/0/9/4/600x600/23087031.thumb":["clean","#ffffff"],"https://images.hotukdeals.com/threads/raw/ATrhX/5075154_1/re/768x768/qt/80/5075154_1.jpg":["clean","#fdfdfd"],"https://static.preisjaeger.at/threads/raw/CJKUG/374954_1/re/768x768/qt/80/374954_1.jpg":["scene","#aa9e9d"],"https://static.slickdealscdn.com/attachment/1/7/4/4/2/6/0/600x600/23086752.thumb":["studio","#ffffff"],"https://images.hotukdeals.com/threads/raw/AnRwF/5075149_1/re/768x768/qt/80/5075149_1.jpg":["studio","#e2e4eb"],"https://static.slickdealscdn.com/attachment/3/0/4/6/9/6/600x600/23086149.thumb":["studio","#ffffff"],"https://images.hotukdeals.com/threads/raw/LWJ3X/5075101_1/re/768x768/qt/80/5075101_1.jpg":["scene","#7e3c46"],"https://images.hotukdeals.com/threads/raw/VV3qB/5075096_1/re/768x768/qt/80/5075096_1.jpg":["clean","#fefefe"],"https://images.hotukdeals.com/threads/raw/vWm8v/5075095_1/re/768x768/qt/80/5075095_1.jpg":["studio","#f7f7f7"],"https://static-pepper.dealabs.com/threads/raw/ICT7I/3493542_1/re/768x768/qt/80/3493542_1.jpg":["scene","#a4a5a4"],"https://static.mydealz.de/threads/raw/dIixA/2902282_1/re/768x768/qt/80/2902282_1.jpg":["scene","#d9d4cd"],"https://static.mydealz.de/threads/raw/CUP3Q/2902274_1/re/768x768/qt/80/2902274_1.jpg":["scene","#b1b1b2"],"https://images.hotukdeals.com/threads/raw/xeGEt/5075014_1/re/768x768/qt/80/5075014_1.jpg":["scene","#dedbd9"],"https://static.slickdealscdn.com/attachment/6/7/9/8/5/600x600/23084487.thumb":["scene","#f9f9f9"],"https://images.hotukdeals.com/threads/raw/M9sGa/5074983_1/re/768x768/qt/80/5074983_1.jpg":["studio","#eeeeee"],"https://static.mydealz.de/threads/raw/HpC8p/2902235_1/re/768x768/qt/80/2902235_1.jpg":["studio","#fefefe"],"https://static.mydealz.de/threads/raw/fcqZO/2902212_1/re/768x768/qt/80/2902212_1.jpg":["scene","#a08d7b"],"https://static.slickdealscdn.com/attachment/3/2/8/3/7/2/3/1/600x600/23083926.thumb":["clean","#ffffff"],"https://images.hotukdeals.com/threads/raw/FtuLJ/5074874_1/re/768x768/qt/80/5074874_1.jpg":["studio","#fefefe"],"https://static.slickdealscdn.com/attachment/3/1/5/8/8/9/6/3/600x600/23083701.thumb":["studio","#fafafa"],"https://images.hotukdeals.com/threads/raw/uppFi/5074853_1/re/768x768/qt/80/5074853_1.jpg":["studio","#ededed"],"https://images.hotukdeals.com/threads/raw/BCQCb/5074823_1/re/768x768/qt/80/5074823_1.jpg":["scene","#b8b8b8"],"https://images.hotukdeals.com/threads/raw/Ywa1v/5074802_1/re/768x768/qt/80/5074802_1.jpg":["scene","#dce0e5"],"https://static.slickdealscdn.com/attachment/8/6/7/1/9/600x600/23082441.thumb":["clean","#ffffff"],"https://images.hotukdeals.com/threads/raw/XecyM/5074744_1/re/768x768/qt/80/5074744_1.jpg":["studio","#fdfafb"],"https://images.hotukdeals.com/threads/raw/6PhgI/5074688_1/re/768x768/qt/80/5074688_1.jpg":["scene","#efd7da"],"https://images.hotukdeals.com/threads/raw/XRSZy/5074664_1/re/768x768/qt/80/5074664_1.jpg":["clean","#fefefe"],"https://images.hotukdeals.com/threads/raw/a8ADx/5074599_1/re/768x768/qt/80/5074599_1.jpg":["scene","#b1afab"],"https://images.hotukdeals.com/threads/raw/TOVgp/5074595_1/re/768x768/qt/80/5074595_1.jpg":["scene","#ab9c94"],"https://images.hotukdeals.com/threads/raw/A2xAE/5074541_1/re/768x768/qt/80/5074541_1.jpg":["scene","#243c59"],"https://static.slickdealscdn.com/attachment/3/2/8/3/7/2/3/1/600x600/23081991.thumb":["clean","#ffffff"],"https://static.mydealz.de/threads/raw/rUCoI/2901976_1/re/768x768/qt/80/2901976_1.jpg":["scene","#a08d7b"],"https://images.hotukdeals.com/threads/raw/RFV5Q/5074407_1/re/768x768/qt/80/5074407_1.jpg":["scene","#e8e9e8"],"https://images.hotukdeals.com/threads/raw/t1u9V/5074378_1/re/768x768/qt/80/5074378_1.jpg":["scene","#f6ece1"],"https://static.slickdealscdn.com/attachment/1/3/5/8/6/2/3/600x600/23080608.thumb":["studio","#f0f0ee"],"https://images.hotukdeals.com/threads/raw/SVr99/5074331_1/re/768x768/qt/80/5074331_1.jpg":["studio","#ededed"],"https://images.hotukdeals.com/threads/raw/hsZQc/5074288_1/re/768x768/qt/80/5074288_1.jpg":["scene","#f2d9d9"],"https://static.slickdealscdn.com/attachment/1/1/4/9/0/0/1/2/600x600/23078478.thumb":["scene","#e3e3e3"],"https://images.hotukdeals.com/threads/raw/4fxhV/5074277_1/re/768x768/qt/80/5074277_1.jpg":["clean","#fefefe"],"https://images.hotukdeals.com/threads/raw/vcKz2/5074231_1/re/768x768/qt/80/5074231_1.jpg":["studio","#f5f5f5"],"https://static.pepper.com/threads/raw/cLvgI/433774_1/re/768x768/qt/80/433774_1.jpg":["scene","#f3f2f2"],"https://static.slickdealscdn.com/attachment/1/3/5/8/6/2/3/600x600/23077401.thumb":["studio","#f0f0ee"],"https://images.hotukdeals.com/threads/raw/tL9ex/5074153_1/re/768x768/qt/80/5074153_1.jpg":["clean","#ffffff"],"https://images.hotukdeals.com/threads/raw/CoFz0/5074036_1/re/768x768/qt/80/5074036_1.jpg":["studio","#e1e2e0"],"https://images.hotukdeals.com/threads/raw/83czJ/5073988_1/re/768x768/qt/80/5073988_1.jpg":["studio","#fcfcfc"],"https://images.hotukdeals.com/threads/raw/CLHsn/5073987_1/re/768x768/qt/80/5073987_1.jpg":["studio","#fafafb"],"https://static.pepper.com/threads/raw/t9xsi/433742_1/re/768x768/qt/80/433742_1.jpg":["scene","#e8dbd1"],"https://static.mydealz.de/threads/raw/TZOpT/2901588_1/re/768x768/qt/80/2901588_1.jpg":["clean","#ffffff"],"https://images.hotukdeals.com/threads/raw/2Bd2h/5073948_1/re/768x768/qt/80/5073948_1.jpg":["scene","#394a3c"],"https://static.pepper.pl/threads/raw/4ACtd/1421587_1/re/768x768/qt/80/1421587_1.jpg":["studio","#eff3f7"],"https://static.slickdealscdn.com/attachment/1/3/5/8/6/2/3/600x600/23068683.thumb":["studio","#f0f0ee"],"https://static.slickdealscdn.com/attachment/4/2/8/1/6/600x600/23070039.thumb":["studio","#fefefe"],"https://static.slickdealscdn.com/attachment/3/5/6/4/5/1/8/7/600x600/23068008.thumb":["clean","#ffffff"],"https://static.slickdealscdn.com/attachment/3/4/6/9/8/5/5/0/600x600/23067252.thumb":["studio","#f6f6f5"],"https://static.slickdealscdn.com/attachment/2/3/4/4/9/600x600/23064471.thumb":["studio","#ffffff"],"https://static.mydealz.de/threads/raw/EEDrk/2901288_1/re/768x768/qt/80/2901288_1.jpg":["studio","#f9fafa"],"https://images.hotukdeals.com/threads/raw/GtgGl/5073439_1/re/768x768/qt/80/5073439_1.jpg":["clean","#ffffff"],"https://images.hotukdeals.com/threads/raw/ouhVy/5073285_1/re/768x768/qt/80/5073285_1.jpg":["scene","#d1c6c5"],"https://static.slickdealscdn.com/attachment/3/2/8/3/7/2/3/1/600x600/23060823.thumb":["clean","#ffffff"],"https://static.pepper.com/threads/raw/7n8DM/433620_1/re/768x768/qt/80/433620_1.jpg":["scene","#f5f5f5"],"https://images.hotukdeals.com/threads/raw/80pLB/5073052_1/re/768x768/qt/80/5073052_1.jpg":["clean","#ffffff"],"https://static.mydealz.de/threads/raw/EXiu4/2901045_1/re/768x768/qt/80/2901045_1.jpg":["studio","#f2f5e9"],"https://static.slickdealscdn.com/attachment/9/3/0/4/6/1/9/600x600/23059155.thumb":["clean","#ffffff"],"https://static.mydealz.de/threads/raw/XxcFw/2901018_1/re/768x768/qt/80/2901018_1.jpg":["scene","#3c3c3c"],"https://static.slickdealscdn.com/attachment/2/0/5/3/8/1/8/4/600x600/23058186.thumb":["scene","#d1d1d1"],"https://images.hotukdeals.com/threads/raw/Pp5nC/5072877_1/re/768x768/qt/80/5072877_1.jpg":["scene","#e8e6e3"],"https://static.slickdealscdn.com/attachment/3/0/4/6/9/4/2/0/600x600/23054007.thumb":["studio","#ffffff"],"https://images.hotukdeals.com/threads/raw/qgZvd/5072763_1/re/768x768/qt/80/5072763_1.jpg":["scene","#bdbebf"],"https://static.slickdealscdn.com/attachment/8/3/9/2/600x600/23051643.thumb":["scene","#ebeae9"],"https://static.slickdealscdn.com/attachment/5/7/4/5/9/6/3/600x600/23050383.thumb":["clean","#fdfdfd"],"https://static.pepper.com/threads/raw/oXQh1/433549_1/re/768x768/qt/80/433549_1.jpg":["studio","#f1f0f0"],"https://images.hotukdeals.com/threads/raw/NxxlR/5072621_1/re/768x768/qt/80/5072621_1.jpg":["studio","#dbd6dc"],"https://static.mydealz.de/threads/raw/Vxsxb/2900717_1/re/768x768/qt/80/2900717_1.jpg":["clean","#fefefe"],"https://static.mydealz.de/threads/raw/euad7/2900711_1/re/768x768/qt/80/2900711_1.jpg":["scene","#c0c1c5"],"https://static.pepper.pl/threads/raw/Suviv/1420892_1/re/768x768/qt/80/1420892_1.jpg":["studio","#f6fafd"],"https://static.pepper.com/threads/raw/UMeYg/433521_1/re/768x768/qt/80/433521_1.jpg":["clean","#ffffff"],"https://static.slickdealscdn.com/attachment/2/0/5/3/8/1/8/4/600x600/23047581.thumb":["studio","#fefefe"],"https://static.slickdealscdn.com/attachment/2/0/5/3/8/1/8/4/600x600/23047401.thumb":["clean","#ffffff"],"https://static.slickdealscdn.com/attachment/2/0/5/3/8/1/8/4/600x600/23047320.thumb":["clean","#ffffff"],"https://static.slickdealscdn.com/attachment/2/0/5/3/8/1/8/4/600x600/23047179.thumb":["clean","#ffffff"],"https://images.hotukdeals.com/threads/raw/4qpdR/5072234_1/re/768x768/qt/80/5072234_1.jpg":["studio","#fefefe"],"https://static.slickdealscdn.com/attachment/1/3/5/8/6/2/3/600x600/23045721.thumb":["studio","#efefef"],"https://images.hotukdeals.com/threads/raw/9w8Hl/5072209_1/re/768x768/qt/80/5072209_1.jpg":["scene","#ad978e"],"https://static.slickdealscdn.com/attachment/3/0/4/6/9/4/2/0/600x600/23044599.thumb":["studio","#ebefee"],"https://static.slickdealscdn.com/attachment/2/3/4/4/9/600x600/23043330.thumb":["scene","#e8e8e7"],"https://static.pepper.pl/threads/raw/O94ff/1420546_1/re/768x768/qt/80/1420546_1.jpg":["scene","#eeedec"],"https://images.hotukdeals.com/threads/raw/1Cntf/5071941_1/re/768x768/qt/80/5071941_1.jpg":["scene","#b4b7bb"],"https://static.mydealz.de/threads/raw/MdQVS/2900344_1/re/768x768/qt/80/2900344_1.jpg":["scene","#b7c9d1"],"https://static.slickdealscdn.com/attachment/9/3/0/4/6/1/9/600x600/23040180.thumb":["scene","#d6d3d1"],"https://static.mydealz.de/threads/raw/V9iKA/2900327_1/re/768x768/qt/80/2900327_1.jpg":["studio","#f1f1f2"],"https://static.slickdealscdn.com/attachment/2/0/6/3/2/1/7/4/600x600/23038971.thumb":["studio","#fdfdfe"],"https://static.slickdealscdn.com/attachment/3/1/1/9/6/7/1/6/600x600/23038122.thumb":["clean","#ffffff"],"https://static.slickdealscdn.com/attachment/2/1/7/8/3/1/2/4/600x600/23036790.thumb":["clean","#fefefe"],"https://static.slickdealscdn.com/attachment/1/1/7/1/5/2/7/600x600/23034036.thumb":["studio","#e2dedb"],"https://static.slickdealscdn.com/attachment/3/2/8/3/7/2/3/1/600x600/23033199.thumb":["studio","#fefefe"],"https://static.pepper.com/threads/raw/1kEHz/433290_1/re/768x768/qt/80/433290_1.jpg":["scene","#f1efee"],"https://static.pepper.pl/threads/raw/oPvNn/1420084_1/re/768x768/qt/80/1420084_1.jpg":["studio","#ffffff"],"https://static.slickdealscdn.com/attachment/2/1/7/8/3/1/2/4/600x600/23026896.thumb":["studio","#fbf7f7"],"https://static.slickdealscdn.com/attachment/3/0/4/6/9/4/2/0/600x600/23024592.thumb":["clean","#ffffff"],"https://static.pepper.com/threads/raw/CW3H2/433229_1/re/768x768/qt/80/433229_1.jpg":["studio","#eaeef1"],"https://static.pepper.com/threads/raw/bsBAo/433226_1/re/768x768/qt/80/433226_1.jpg":["scene","#e1c3bb"],"https://static.pepper.com/threads/raw/9o614/433135_1/re/768x768/qt/80/433135_1.jpg":["studio","#fefefe"],"https://static.slickdealscdn.com/attachment/3/5/9/0/8/1/7/9/600x600/23012040.thumb":["clean","#fffffe"],"https://static.pepper.pl/threads/raw/mnYTP/1419063_1/re/768x768/qt/80/1419063_1.jpg":["studio","#ccd0dd"],"https://images.hotukdeals.com/threads/raw/KO7NE/5069994_1/re/768x768/qt/80/5069994_1.jpg":["studio","#edeff0"],"https://static-pepper.dealabs.com/threads/raw/IiY7B/3489899_1/re/768x768/qt/80/3489899_1.jpg":["scene","#42351b"],"https://static.slickdealscdn.com/attachment/1/3/0/3/8/5/5/9/600x600/23007075.thumb":["studio","#f9f9f9"],"https://images.hotukdeals.com/threads/raw/Julg5/5069512_1/re/768x768/qt/80/5069512_1.jpg":["scene","#e6eaef"],"https://images.hotukdeals.com/threads/raw/5tAjI/5068781_1/re/768x768/qt/80/5068781_1.jpg":["studio","#e7e7e7"],"https://images.hotukdeals.com/threads/raw/Zq1EK/5068679_1/re/768x768/qt/80/5068679_1.jpg":["scene","#efefef"],"https://static.preisjaeger.at/threads/raw/6LopG/374629_1/re/768x768/qt/80/374629_1.jpg":["clean","#fdfdfd"],"https://images.hotukdeals.com/threads/raw/pwkqE/5068596_1/re/768x768/qt/80/5068596_1.jpg":["scene","#eaeaea"],"https://static.pepper.pl/threads/raw/xCynD/1417856_1/re/768x768/qt/80/1417856_1.jpg":["scene","#ecebea"],"https://images.hotukdeals.com/threads/raw/tjWeq/5068338_1/re/768x768/qt/80/5068338_1.jpg":["scene","#aba6a3"],"https://static.slickdealscdn.com/attachment/2/3/4/4/9/600x600/22977870.thumb":["scene","#ede4e6"],"https://static.pepper.pl/threads/raw/TOZAQ/1417435_1/re/768x768/qt/80/1417435_1.jpg":["studio","#e7e7ea"],"https://images.hotukdeals.com/threads/raw/a0NOl/5067716_1/re/768x768/qt/80/5067716_1.jpg":["scene","#96959c"],"https://static.pepper.pl/threads/raw/OP1h9/1417137_1/re/768x768/qt/80/1417137_1.jpg":["scene","#ece4e3"],"https://images.hotukdeals.com/threads/raw/t7sjc/5067306_1/re/768x768/qt/80/5067306_1.jpg":["scene","#e5e1e2"],"https://static.mydealz.de/threads/raw/Bt6Jz/2896844_1/re/768x768/qt/80/2896844_1.jpg":["studio","#fefefe"],"https://static.mydealz.de/threads/raw/wULp3/2896599_1/re/768x768/qt/80/2896599_1.jpg":["scene","#dcebf4"],"https://images.hotukdeals.com/threads/raw/yKRxl/5066698_1/re/768x768/qt/80/5066698_1.jpg":["scene","#ececec"],"https://static.slickdealscdn.com/attachment/9/5/6/6/2/2/0/600x600/22957239.thumb":["studio","#ffffff"],"https://static.pepper.pl/threads/raw/yx0Hx/1416443_1/re/768x768/qt/80/1416443_1.jpg":["clean","#fefefe"],"https://static.pepper.pl/threads/raw/dPmXG/1416221_1/re/768x768/qt/80/1416221_1.jpg":["clean","#fffeff"],"https://static.slickdealscdn.com/attachment/9/3/0/4/6/1/9/600x600/22945959.thumb":["scene","#dce0e5"],"https://static.pepper.pl/threads/raw/2VjZJ/1415975_1/re/768x768/qt/80/1415975_1.jpg":["studio","#f2f2f2"],"https://static.slickdealscdn.com/attachment/2/3/4/4/9/600x600/22938435.thumb":["scene","#e3e3e3"],"https://static-pepper.dealabs.com/threads/raw/anNrh/3486330_1/re/768x768/qt/80/3486330_1.jpg":["scene","#f7f0ef"],"https://static.pepper.pl/threads/raw/tZi8R/1415667_1/re/768x768/qt/80/1415667_1.jpg":["studio","#ece9e6"],"https://static-pepper.dealabs.com/threads/raw/zNvKc/3485978_1/re/768x768/qt/80/3485978_1.jpg":["scene","#7a6f69"],"https://images.hotukdeals.com/threads/raw/m5l1o/5065032_1/re/768x768/qt/80/5065032_1.jpg":["scene","#e1e7e7"],"https://static-pepper.dealabs.com/threads/raw/AgNkH/3485908_1/re/768x768/qt/80/3485908_1.jpg":["scene","#e6e3dd"],"https://static.slickdealscdn.com/attachment/3/0/4/6/9/4/2/0/600x600/22926975.thumb":["studio","#eeeeee"],"https://static.pepper.pl/threads/raw/fUt2k/1415267_1/re/768x768/qt/80/1415267_1.jpg":["scene","#eae8ec"],"https://images.hotukdeals.com/threads/raw/HIe74/5064762_1/re/768x768/qt/80/5064762_1.jpg":["scene","#f4eeef"],"https://static.preisjaeger.at/threads/raw/ZyyGx/374429_1/re/768x768/qt/80/374429_1.jpg":["scene","#596e62"]};
+const imageStyleCache = store.get("imageStyles5", {});
 function imageStyleOf(deal) {
-  if (deal.image_style === "clean" || deal.image_style === "model")
+  if (["clean", "studio", "scene"].includes(deal.image_style))
     return deal.image_style;
-  const cached = imageStyleCache[deal.image];
-  if (cached === "clean" || cached === "model") return cached;
+  const cached = imageStyleCache[deal.image] ||
+    (IMAGE_STYLE_SEED[deal.image]
+      ? {s: IMAGE_STYLE_SEED[deal.image][0],
+         bg: IMAGE_STYLE_SEED[deal.image][1]} : null);
+  if (cached && ["clean", "studio", "scene"].includes(cached.s))
+    return cached.s;
+  if (["clean", "studio", "scene"].includes(cached)) return cached;
   return "unknown";
+}
+/* Front-of-site rule (Aso, 2026-12-28): the beginning shows only
+   clean images, still varied. "clean" = verified near-white photo
+   that blends into the neutral panel; "studio" = uniform
+   studio/model background (corners agree) contained whole on its
+   sampled background colour. Busy scene/room/table photos never
+   lead: they are excluded from browse grids (search and the
+   detail sheet still show them full-bleed, naturally). Unknown
+   (not yet classified / CORS) sits behind every verified clean
+   or studio photo, so the first screen is clean while the scan
+   runs; known-clean partner sources lead the unknowns. */
+function isDisplayableImage(deal) {
+  const st = imageStyleOf(deal);
+  return st === "clean" || st === "studio";
+}
+function imageTier(deal) {
+  const st = imageStyleOf(deal);
+  if (st === "clean" || st === "studio") return 0;
+  if (st === "scene") return 2;
+  return 1;
+}
+function knownCleanSource(deal) {
+  return deal.partner &&
+    ["Glasseslit", "Italojewelry"].includes(deal.store);
+}
+function tierFirst(list) {
+  return list.slice().sort((a, b) =>
+    imageTier(a) - imageTier(b) ||
+    (knownCleanSource(b) ? 1 : 0) - (knownCleanSource(a) ? 1 : 0));
+}
+/* Studio panel colour = median corner colour of the photo, so the
+   contained whole photo sits on its own background tone with no
+   visible inner rectangle and no fade halo. */
+function mediaBgAttr(deal) {
+  const cached = imageStyleCache[deal.image] ||
+    (IMAGE_STYLE_SEED[deal.image]
+      ? {s: IMAGE_STYLE_SEED[deal.image][0],
+         bg: IMAGE_STYLE_SEED[deal.image][1]} : null);
+  if (cached && cached.s === "studio" &&
+      /^#[0-9a-f]{6}$/i.test(cached.bg || ""))
+    return ` style="background:${cached.bg}"`;
+  return "";
 }
 function varyImageStyles(list) {
   if (list.length < 3) return list;
@@ -1033,12 +1087,13 @@ function varyImageStyles(list) {
     const head = imageStyleOf(pool[0]);
     if (last && head === last && run >= 1) {
       const alt = pool.findIndex((d, i) =>
-        i > 0 && i <= 10 && imageStyleOf(d) !== last);
+        i > 0 && i <= 10 && imageStyleOf(d) !== last &&
+        isDisplayableImage(d));
       if (alt > 0 && (run >= 2 || alt <= 4)) idx = alt;
     }
     const deal = pool.splice(idx, 1)[0];
     const style = imageStyleOf(deal);
-    if (style === "unknown") run = 0;
+    if (!isDisplayableImage(deal)) run = 0;
     else if (style === last) run++;
     else { last = style; run = 1; }
     out.push(deal);
@@ -1054,46 +1109,83 @@ function classifyOneImage(deal) {
       clearTimeout(timer);
       try {
         const canvas = document.createElement("canvas");
-        canvas.width = canvas.height = 32;
+        canvas.width = canvas.height = 64;
         const ctx = canvas.getContext("2d", {willReadFrequently: true});
-        ctx.drawImage(img, 0, 0, 32, 32);
-        const px = ctx.getImageData(0, 0, 32, 32).data;
-        const lum = [];
-        for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
-          if (!((x < 7 || x > 24) && (y < 7 || y > 24))) continue;
-          const i = (y * 32 + x) * 4;
-          lum.push(0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2]);
+        ctx.drawImage(img, 0, 0, 64, 64);
+        const px = ctx.getImageData(0, 0, 64, 64).data;
+        const lumAt = (x, y) => {
+          const i = (y * 64 + x) * 4;
+          return 0.2126 * px[i] + 0.7152 * px[i + 1] +
+            0.0722 * px[i + 2];
+        };
+        const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
+        const sd = a => { const m = mean(a); return Math.sqrt(
+          a.reduce((x, y) => x + (y - m) * (y - m), 0) / a.length); };
+        const median = a => a.slice().sort((x, y) => x - y)[a.length >> 1];
+        /* Four corner blocks: a studio/model background has corners
+           that agree with each other (hair or an arm may spoil one
+           corner, so three agreeing corners are enough); a room /
+           table scene has corners that disagree strongly. */
+        const blocks = [];
+        for (const y0 of [0, 50]) for (const x0 of [0, 50]) {
+          const lums = [], chans = [[], [], []];
+          for (let y = y0; y < y0 + 14; y++)
+            for (let x = x0; x < x0 + 14; x++) {
+              lums.push(lumAt(x, y));
+              const i = (y * 64 + x) * 4;
+              chans.forEach((c, k) => c.push(px[i + k]));
+            }
+          blocks.push({m: mean(lums), sd: sd(lums),
+            rgb: chans.map(mean)});
         }
-        const mean = lum.reduce((a, b) => a + b, 0) / lum.length;
-        const sd = Math.sqrt(lum.reduce((a, b) =>
-          a + (b - mean) * (b - mean), 0) / lum.length);
-        /* Edges too: a white-corner photo with a grey edge band
-           would still draw a rectangle when multiplied. */
-        const edge = [];
-        for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
-          if (!(x < 2 || x > 29 || y < 2 || y > 29)) continue;
-          const i = (y * 32 + x) * 4;
-          edge.push(0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2]);
+        const cornerLums = [], edgeLums = [];
+        for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) {
+          if ((x < 14 || x > 49) && (y < 14 || y > 49))
+            cornerLums.push(lumAt(x, y));
+          if (x < 3 || x > 60 || y < 3 || y > 60)
+            edgeLums.push(lumAt(x, y));
         }
-        const edgeMean = edge.reduce((a, b) => a + b, 0) / edge.length;
-        /* Only verified near-white photos may blend into the
-           neutral panel; everything else fills the panel whole,
-           so no frame-inside-a-frame can ever appear. */
-        resolve(mean >= 252 && sd <= 10 && edgeMean >= 250
-          ? "clean" : "model");
+        const medMean = median(blocks.map(b => b.m));
+        const agreeing = blocks.filter(b =>
+          Math.abs(b.m - medMean) <= 26).length;
+        const agreeBlocks = blocks.filter(b =>
+          Math.abs(b.m - medMean) <= 26);
+        const bg = "#" + [0, 1, 2].map(k =>
+          Math.round(median(agreeBlocks.map(b => b.rgb[k])))
+            .toString(16).padStart(2, "0")).join("");
+        let style = "scene";
+        if (mean(cornerLums) >= 252 && sd(cornerLums) <= 10 &&
+            mean(edgeLums) >= 250) style = "clean";
+        else if (agreeing >= 3 &&
+            median(blocks.map(b => b.sd)) <= 20) style = "studio";
+        resolve({s: style, bg});
       } catch (e) { resolve(null); }
     };
     img.onerror = () => { clearTimeout(timer); resolve(null); };
     img.src = deal.image_original || deal.image;
   });
 }
+/* Tag each media panel with the photo's real orientation so CSS
+   can fill portrait studio/model shots edge-to-edge (slight crop,
+   natural) and contain wide studio product shots whole. */
+document.addEventListener("load", e => {
+  const img = e.target;
+  if (!img || img.tagName !== "IMG" || !img.naturalWidth) return;
+  const panel = img.closest(
+    ".deal-media,.featured-media,.detail-media,.hero-media,.collage a");
+  if (!panel) return;
+  const wide = img.naturalWidth / img.naturalHeight > 0.95;
+  panel.classList.toggle("media-wide", wide);
+  panel.classList.toggle("media-portrait", !wide);
+}, true);
 let imageStyleScanStarted = false;
 function classifyImageStyles() {
   if (imageStyleScanStarted || !state.deals.length) return;
   imageStyleScanStarted = true;
   const candidates = state.deals
     .filter(d => d.image && !imageStyleCache[d.image])
-    .sort(bestDealsCompare).slice(0, 96);
+    .sort((a, b) => (b.partner ? 1 : 0) - (a.partner ? 1 : 0) ||
+      bestDealsCompare(a, b)).slice(0, 240);
   if (!candidates.length) return;
   let next = 0, changed = 0;
   const worker = async () => {
@@ -1105,31 +1197,33 @@ function classifyImageStyles() {
   };
   Promise.all(Array.from({length: 6}, worker)).then(() => {
     const keys = Object.keys(imageStyleCache);
-    if (keys.length > 400)
-      keys.slice(0, keys.length - 400)
+    if (keys.length > 600)
+      keys.slice(0, keys.length - 600)
         .forEach(k => delete imageStyleCache[k]);
-    store.set("imageStyles3", imageStyleCache);
-    /* Apply at once only while the visitor is still at the top of
-       the homepage; otherwise the cached rhythm applies on the
-       next entry, so nobody loses their place mid-scroll. */
-    if (changed && isUnfilteredHomepage() && state.page === 1 &&
-        window.scrollY < 80) renderBrowse();
+    store.set("imageStyles5", imageStyleCache);
+    /* Apply at once only while the visitor is still at the top;
+       otherwise the clean-first order applies on the next entry,
+       so nobody loses their place mid-scroll. */
+    if (changed && state.page === 1 && window.scrollY < 80)
+      renderBrowse();
   }).catch(() => {});
 }
 function rotateHomepageGrid(list) {
   /* Partner products rotate among themselves each entry and are
      mixed through the rotating top discounted community deals,
      so every entry and pull-refresh shows a different mix. */
-  const partner = varyImageStyles(
-    mixPartnerStores(rotatedDeals(list.filter(d => d.partner), "partner")));
+  const partner = varyImageStyles(tierFirst(
+    mixPartnerStores(rotatedDeals(list.filter(d => d.partner), "partner"))));
   const rest = list.filter(d => !d.partner);
   const discounted = rest.filter(hasVerifiedDiscount);
   const plain = rest.filter(d => !hasVerifiedDiscount(d));
-  const community = [...varyImageStyles(
+  const community = tierFirst([...varyImageStyles(
       [...rotatedDeals(discounted.slice(0, 60), "grid"),
        ...discounted.slice(60)]),
-    ...varyImageStyles(plain)];
-  return interleavePartner(partner, community);
+    ...varyImageStyles(plain)]);
+  /* Clean/studio first (partner interleave and rotation preserved
+     inside that front block), unknowns behind them. */
+  return tierFirst(interleavePartner(partner, community));
 }
 /* Deals after every filter except the quick tab, so tab counts
    always match what tapping the tab will show. */
@@ -1164,14 +1258,18 @@ function filteredDeals() {
      for "ending" — store end times are not known). Best deals and
      Under 300 keep the chosen sort (default: discount + known
      brand + country-first ranking). */
+  /* Browse grids show clean/studio photos only; busy scene photos
+     stay reachable through search and their detail sheet. */
+  if (!state.query) list = list.filter(d => imageTier(d) < 2);
   if (state.tab === "newToday" || state.tab === "endingSoon") {
     const dir = state.tab === "newToday" ? -1 : 1;
     list.sort((a, b) => dir *
       ((a.published_at || "").localeCompare(b.published_at || "")) ||
       dealRankScore(b) - dealRankScore(a));
     if (state.tab === "newToday")
-      list = interleavePartner(mixPartnerStores(list.filter(d => d.partner)),
-        list.filter(d => !d.partner));
+      list = tierFirst(interleavePartner(
+        tierFirst(mixPartnerStores(list.filter(d => d.partner))),
+        tierFirst(list.filter(d => !d.partner))));
     return list;
   }
   const by = {
@@ -1190,9 +1288,10 @@ function filteredDeals() {
      best-deals sort. Explicit sorts stay exactly as chosen. */
   if (isUnfilteredHomepage()) list = rotateHomepageGrid(list);
   else if (state.sort === "discount")
-    list = interleavePartner(
-      varyImageStyles(mixPartnerStores(list.filter(d => d.partner))),
-      varyImageStyles(list.filter(d => !d.partner)));
+    list = tierFirst(interleavePartner(
+      varyImageStyles(tierFirst(
+        mixPartnerStores(list.filter(d => d.partner)))),
+      varyImageStyles(tierFirst(list.filter(d => !d.partner)))));
   return list;
 }
 
@@ -1365,7 +1464,8 @@ function renderBrowse() {
     const brands = new Set(savedDeals.map(d => d.brand).filter(Boolean));
     forYou = state.deals
       .filter(d => !state.saved.has(d.url) && d.image &&
-        (brands.has(d.brand) || depts.has(d.department)))
+        (brands.has(d.brand) || depts.has(d.department)) &&
+        imageTier(d) < 2)
       .sort((a, b) => (hasVerifiedDiscount(b) ? 1 : 0) - (hasVerifiedDiscount(a) ? 1 : 0) ||
         (brands.has(b.brand) ? 1 : 0) - (brands.has(a.brand) ? 1 : 0) ||
         effectiveDiscountPct(b) - effectiveDiscountPct(a) ||
@@ -1645,9 +1745,9 @@ let heroIndex = 0, heroCount = 0, heroTimer = null;
 let heroPaused = false, heroSignature = "";
 function heroDeals() {
   const feat = featuredDeal();
-  const pool = state.deals.filter(d => d.image && d.price != null &&
-    hasVerifiedDiscount(d) && (!feat || d.url !== feat.url))
-    .sort(bestDealsCompare);
+  const pool = tierFirst(state.deals.filter(d => d.image &&
+    d.price != null && hasVerifiedDiscount(d) && imageTier(d) < 2 &&
+    (!feat || d.url !== feat.url)).sort(bestDealsCompare));
   /* Rotate the strongest discounted known-brand pool by visit/day;
      the rest remains as fallback so the slider still fills. */
   const knownPool = pool.filter(isKnownBrand);
@@ -1663,9 +1763,9 @@ function heroDeals() {
   /* One partner product leads the slider (tracked link, rotates
      per entry); the remaining slides stay strongest discounted
      known-brand deals. */
-  const partnerPool = rotatedDeals(state.deals.filter(d =>
-    d.partner && d.image && d.price != null &&
-    (!feat || d.url !== feat.url)), "hero-partner");
+  const partnerPool = tierFirst(rotatedDeals(state.deals.filter(d =>
+    d.partner && d.image && d.price != null && imageTier(d) < 2 &&
+    (!feat || d.url !== feat.url)), "hero-partner"));
   if (partnerPool.length) take(partnerPool[0]);
   orderedPool.filter(isKnownBrand).forEach(take);
   if (picked.length < 4) orderedPool.forEach(take);
@@ -1724,7 +1824,7 @@ function renderHeroTicker(show) {
           ${oldPriceHtml(d)}
         </div>
       </div>
-      <div class="hero-media media-${imageStyleOf(d)}"><img ${imgAttrs(d, true)}></div>
+      <div class="hero-media media-${imageStyleOf(d)}"${mediaBgAttr(d)}><img ${imgAttrs(d, true)}></div>
     </article>`;
   }).join("");
   $("heroDots").innerHTML = deals.map((d, n) =>
@@ -2016,7 +2116,8 @@ function totalsByCurrency(items) {
    would show as rectangles inside the card. */
 function flatLayPool(filter) {
   const rank = d => imageStyleOf(d) === "clean" ? 0
-    : imageStyleOf(d) === "unknown" ? 1 : 2;
+    : imageStyleOf(d) === "studio" ? 1
+    : imageStyleOf(d) === "unknown" ? 2 : 3;
   return pricedPool(filter).sort((a, b) =>
     rank(a) - rank(b) || bestDealsCompare(a, b));
 }
@@ -2052,7 +2153,7 @@ function renderSuggested() {
     <article class="suggested-card">
       <span class="style-count">${esc(t().styleLabel)} ${i + 1} / ${list.length}</span>
       <div class="collage">${o.items.map((d, j) =>
-        `<a class="${j === 0 ? "collage-main" : "collage-side"} media-${imageStyleOf(d)}" href="${esc(d.url)}" target="_blank" rel="noopener nofollow">
+        `<a class="${j === 0 ? "collage-main" : "collage-side"} media-${imageStyleOf(d)}"${mediaBgAttr(d)} href="${esc(d.url)}" target="_blank" rel="noopener nofollow">
            <img src="${esc(d.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></a>`).join("")}
       </div>
       <details class="suggested-details">
