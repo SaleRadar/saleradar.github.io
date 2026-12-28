@@ -1403,3 +1403,21 @@ img.fit-fade{
   padding:0!important;
   mix-blend-mode:var(--img-blend,multiply);
   filter:brightness(var(--img-bright,1))}
+
+/* ===== Fixed image size, whole photo always (Aso, 2026-12-28) =====
+   One constant measurement for every card: the same tall 5:7 panel
+   on every deal/featured card, whatever photo a future import
+   brings. The WHOLE photo is always shown inside it
+   (object-fit:contain — no cover crop anywhere a visitor sees a
+   product, hero/detail/outfit/department circles included) with
+   breathing room on every side, so a model's hair can never touch
+   or be cut by the panel edge. New images inherit this rule
+   automatically; nothing per-image to set. */
+.deal-media,.featured-media{aspect-ratio:5/7!important}
+.deal-media img,.featured-media img,.detail-media img,.hero-media img,
+.collage img,.board-slot img,.picker-item img,.dept-circle-img img{
+  object-fit:contain!important;object-position:center!important;
+  padding:4%!important;box-sizing:border-box!important}
+.deal-media-clean img,.featured-media.media-clean img,
+.detail-media.media-clean img,.hero-media.media-clean img,
+.collage .media-clean img{padding:7% 5%!important}
