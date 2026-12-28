@@ -1370,3 +1370,36 @@ img.fit-fade{
   object-fit:cover;object-position:center 42%;padding:0!important;
   mix-blend-mode:var(--img-blend,multiply);
   filter:brightness(var(--img-bright,1))}
+
+/* ===== Taller, more luxurious image panels (Aso, 2026-12-28) =====
+   Card images go from 4:5 to a taller 5:7 portrait field, like
+   the reference retail cards: more height, more breathing room,
+   a fancier feel. Unified neutral background, whole product
+   contained and no inner rectangle stay exactly as v49. */
+.deal-media,.featured-media{aspect-ratio:5/7}
+.deal-media-clean img,
+.featured-media.media-clean img{padding:7% 5%!important}
+
+/* ===== Models always complete, never cropped (Aso, 2026-12-28) =====
+   A model must appear whole: head, body and garment, nothing cut.
+   Portrait studio/model photos were cover-cropped to fill the
+   taller 5:7 panel, which cut the striped-dress model's head.
+   Now EVERY product photo is contained whole (no cover anywhere
+   a visitor sees a product): light studio backgrounds are
+   normalised + multiplied into the one neutral panel, dark or
+   coloured studio backgrounds sit contained on their own sampled
+   background colour (JS inline style), so no inner rectangle and
+   no missing head. Taller panels, unified backgrounds, mixed
+   front and Outlet labels stay exactly as v50. */
+.deal-media img,.featured-media img,.detail-media img,.hero-media img,
+.collage img,.board-slot img,.picker-item img{
+  object-fit:contain!important;object-position:center!important}
+.deal-media-studio.media-portrait img,
+.featured-media.media-studio.media-portrait img,
+.detail-media.media-studio.media-portrait img,
+.hero-media.media-studio.media-portrait img,
+.collage .media-studio.media-portrait img{
+  object-fit:contain!important;object-position:center!important;
+  padding:0!important;
+  mix-blend-mode:var(--img-blend,multiply);
+  filter:brightness(var(--img-bright,1))}
