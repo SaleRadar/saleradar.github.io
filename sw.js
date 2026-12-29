@@ -4,7 +4,7 @@
    get on reopen — the cache is only the offline/slow-network
    fallback. Deals data is network-first too. Static assets (icons,
    manifest) are stale-while-revalidate. */
-const CACHE = "saleradar-v52";
+const CACHE = "saleradar-v55";
 const SHELL = [
   "./", "./index.html", "./assets/style.css", "./assets/app.js",
   "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png",
@@ -44,7 +44,8 @@ function isDataRequest(url) {
   return url.pathname.endsWith("/data/deals.json") ||
     url.pathname.endsWith("/data/curation.json") ||
     url.pathname.endsWith("/data/affiliates.json") ||
-    url.pathname.endsWith("/data/codes.json");
+    url.pathname.endsWith("/data/codes.json") ||
+    url.pathname.endsWith("/data/amazon-picks.json");
 }
 
 function isCoreRequest(event, url) {

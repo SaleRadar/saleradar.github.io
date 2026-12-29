@@ -1059,15 +1059,18 @@ const IMAGE_STYLE_SEED = {"https://dtc-a.uxsight.com/photo_new/20251114/g/ux_a25
    in the picture, and Aso's rule is a model appears complete,
    head never cut — so these sit behind the grids like scene
    photos (search/detail still show the whole photo, contained). */
-const HEAD_CROPPED_SEED = new Set(["https://dtc-a.uxsight.com/photo_new/20251114/g/ux_a25111400ux1028_ux_g03.jpg", "https://dtc-a.uxsight.com/photo_new/20241024/g/ux_a24102400ux2149_ux_g03.jpg", "https://dtc-a.uxsight.com/photo_new/20250307/d/ux_a25030700ux2663_ux_d02.jpg", "https://dtc-a.uxsight.com/photo_new/20251003/d/ux_a25100300ux0037_ux_d03.jpg", "https://dtc-a.uxsight.com/photo_new/20241121/d/ux_a24112100ux2741_ux_d01.jpg", "https://cdn.shopify.com/s/files/1/0748/9457/3625/files/2_6bb55c19-056d-49ae-afec-66fa79c91adf.jpg?v=1795660428", "https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1X7C8f6T6a9Z614w0k3u7g6d3Q.jpg?v=1787880650", "https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1N7u972l6x3B9T0i836F063T6U.jpg?v=1793780441", "https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1D7Q696o1x141g1c0C798d6H3I.jpg?v=1795147404", "https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1A7R7K9N7P792c4a7N5g5D7c6K.jpg?v=1794277833", "https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1_175715ef-c604-4305-a4ce-0b754432f627.jpg?v=1779699360", "https://static.slickdealscdn.com/attachment/9/5/6/6/2/2/0/600x600/22957239.thumb", "https://static.chollometro.com/threads/raw/7K5qG/2134446_1/re/768x768/qt/80/2134446_1.jpg", "https://static.slickdealscdn.com/attachment/3/4/6/9/8/5/5/0/600x600/23104101.thumb", "https://images.hotukdeals.com/threads/raw/plMpQ/5076276_1/re/768x768/qt/80/5076276_1.jpg", "https://static.pepper.com/threads/raw/TY1C2/434012_1/re/768x768/qt/80/434012_1.jpg", "https://images.hotukdeals.com/threads/raw/S2qXj/5076185_1/re/768x768/qt/80/5076185_1.jpg", "https://static.pepper.pl/threads/raw/tbdgk/1423104_1/re/768x768/qt/80/1423104_1.jpg", "https://images.hotukdeals.com/threads/raw/EGL4O/5076141_1/re/768x768/qt/80/5076141_1.jpg", "https://static.mydealz.de/threads/raw/8Sbde/2902960_1/re/768x768/qt/80/2902960_1.jpg", "https://static.slickdealscdn.com/attachment/2/3/4/4/9/600x600/23064471.thumb", "https://static.pepper.pl/threads/raw/TOZAQ/1417435_1/re/768x768/qt/80/1417435_1.jpg"]);
+const HEAD_CROPPED_SEED = new Set(["https://onlinewarehousesale.com/cdn/shop/files/12052101.jpg?crop=region&crop_height=1638&crop_left=0&crop_top=181&crop_width=1638&v=1725837233&width=1638", "https://product-assets.rinascente.it/54/15212/5415212047777_01_BB8S7M_.jpg", "https://dtc-a.uxsight.com/photo_new/20251114/g/ux_a25111400ux1028_ux_g03.jpg", "https://dtc-a.uxsight.com/photo_new/20241024/g/ux_a24102400ux2149_ux_g03.jpg", "https://dtc-a.uxsight.com/photo_new/20250307/d/ux_a25030700ux2663_ux_d02.jpg", "https://dtc-a.uxsight.com/photo_new/20251003/d/ux_a25100300ux0037_ux_d03.jpg", "https://dtc-a.uxsight.com/photo_new/20241121/d/ux_a24112100ux2741_ux_d01.jpg", "https://cdn.shopify.com/s/files/1/0748/9457/3625/files/2_6bb55c19-056d-49ae-afec-66fa79c91adf.jpg?v=1795660428", "https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1X7C8f6T6a9Z614w0k3u7g6d3Q.jpg?v=1787880650", "https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1N7u972l6x3B9T0i836F063T6U.jpg?v=1793780441", "https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1D7Q696o1x141g1c0C798d6H3I.jpg?v=1795147404", "https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1A7R7K9N7P792c4a7N5g5D7c6K.jpg?v=1794277833", "https://cdn.shopify.com/s/files/1/0748/9457/3625/files/1_175715ef-c604-4305-a4ce-0b754432f627.jpg?v=1779699360", "https://static.slickdealscdn.com/attachment/9/5/6/6/2/2/0/600x600/22957239.thumb", "https://static.chollometro.com/threads/raw/7K5qG/2134446_1/re/768x768/qt/80/2134446_1.jpg", "https://static.slickdealscdn.com/attachment/3/4/6/9/8/5/5/0/600x600/23104101.thumb", "https://images.hotukdeals.com/threads/raw/plMpQ/5076276_1/re/768x768/qt/80/5076276_1.jpg", "https://static.pepper.com/threads/raw/TY1C2/434012_1/re/768x768/qt/80/434012_1.jpg", "https://images.hotukdeals.com/threads/raw/S2qXj/5076185_1/re/768x768/qt/80/5076185_1.jpg", "https://static.pepper.pl/threads/raw/tbdgk/1423104_1/re/768x768/qt/80/1423104_1.jpg", "https://images.hotukdeals.com/threads/raw/EGL4O/5076141_1/re/768x768/qt/80/5076141_1.jpg", "https://static.mydealz.de/threads/raw/8Sbde/2902960_1/re/768x768/qt/80/2902960_1.jpg", "https://static.slickdealscdn.com/attachment/2/3/4/4/9/600x600/23064471.thumb", "https://static.pepper.pl/threads/raw/TOZAQ/1417435_1/re/768x768/qt/80/1417435_1.jpg"]);
 const imageStyleCache = store.get("imageStyles5", {});
 function imageStyleOf(deal) {
   if (["clean", "studio", "scene"].includes(deal.image_style))
     return deal.image_style;
-  const cached = imageStyleCache[deal.image] ||
-    (IMAGE_STYLE_SEED[deal.image]
+  /* Audited seed verdicts are authoritative: a later in-browser
+     scan/cache must never promote a known scene photo (e.g. the
+     orange Allegra blazer street scene) into the clean front. */
+  const cached = (IMAGE_STYLE_SEED[deal.image]
       ? {s: IMAGE_STYLE_SEED[deal.image][0],
-         bg: IMAGE_STYLE_SEED[deal.image][1]} : null);
+         bg: IMAGE_STYLE_SEED[deal.image][1]}
+      : imageStyleCache[deal.image]) || null;
   if (cached && ["clean", "studio", "scene"].includes(cached.s)) {
     /* Near-white "studio" photos (e.g. Italojewelry necklaces on
        #fcfcfc) contained with padding on their sampled panel
@@ -1273,7 +1276,9 @@ function classifyImageStyles() {
   if (imageStyleScanStarted || !state.deals.length) return;
   imageStyleScanStarted = true;
   const candidates = state.deals
-    .filter(d => d.image && !imageStyleCache[d.image])
+    .filter(d => d.image && !imageStyleCache[d.image] &&
+      !IMAGE_STYLE_SEED[d.image] && !HEAD_CROPPED_SEED.has(d.image) &&
+      !["clean", "studio", "scene"].includes(d.image_style))
     .sort((a, b) => (b.partner ? 1 : 0) - (a.partner ? 1 : 0) ||
       bestDealsCompare(a, b)).slice(0, 240);
   if (!candidates.length) return;
@@ -3187,11 +3192,12 @@ async function loadData() {
   if (window.__DEALS__) {           /* single-file preview */
     payload = window.__DEALS__;
   } else {
-    const [dealsRes, curRes, affRes, codeRes] = await Promise.allSettled([
+    const [dealsRes, curRes, affRes, codeRes, amazonRes] = await Promise.allSettled([
       fetch("data/deals.json", {cache: "no-cache"}),
       fetch("data/curation.json", {cache: "no-cache"}),
       fetch("data/affiliates.json", {cache: "no-cache"}),
       fetch("data/codes.json", {cache: "no-cache"}),
+      fetch("data/amazon-picks.json", {cache: "no-cache"}),
     ]);
     if (codeRes.status === "fulfilled" && codeRes.value.ok) {
       const cd = await codeRes.value.json().catch(() => null);
@@ -3214,6 +3220,15 @@ async function loadData() {
     $("emptyState").querySelector("p").textContent = t().loadError;
     return;
   }
+  let amazonPicks = [];
+  if (typeof amazonRes !== "undefined" && amazonRes.status === "fulfilled" && amazonRes.value.ok) {
+    const ap = await amazonRes.value.json().catch(() => null);
+    const now = Date.now();
+    if (ap && Array.isArray(ap.deals))
+      amazonPicks = ap.deals.filter(d => d && (!d.expires_at || new Date(d.expires_at).getTime() > now));
+  }
+  if (payload && Array.isArray(payload.deals) && amazonPicks.length)
+    payload = {...payload, deals: [...amazonPicks, ...payload.deals]};
   const hidden = new Set([...(curation.hidden || [])]);
   const featured = new Set([...(curation.featured || [])]);
   state.generatedAt = payload.generated_at || null;
