@@ -3189,10 +3189,12 @@ function hideExpiredDeals(deals) {
 }
 async function loadData() {
   let payload = null, curation = {hidden: [], featured: []};
+  let amazonRes = null;
   if (window.__DEALS__) {           /* single-file preview */
     payload = window.__DEALS__;
   } else {
-    const [dealsRes, curRes, affRes, codeRes, amazonRes] = await Promise.allSettled([
+    let dealsRes, curRes, affRes, codeRes;
+    [dealsRes, curRes, affRes, codeRes, amazonRes] = await Promise.allSettled([
       fetch("data/deals.json", {cache: "no-cache"}),
       fetch("data/curation.json", {cache: "no-cache"}),
       fetch("data/affiliates.json", {cache: "no-cache"}),
@@ -3221,7 +3223,7 @@ async function loadData() {
     return;
   }
   let amazonPicks = [];
-  if (typeof amazonRes !== "undefined" && amazonRes.status === "fulfilled" && amazonRes.value.ok) {
+  if (amazonRes && amazonRes.status === "fulfilled" && amazonRes.value.ok) {
     const ap = await amazonRes.value.json().catch(() => null);
     const now = Date.now();
     if (ap && Array.isArray(ap.deals))
@@ -3234,6 +3236,10 @@ async function loadData() {
   state.generatedAt = payload.generated_at || null;
   state.deals = hideExpiredDeals(payload.deals
     .filter(d => !hidden.has(d.id) && !hidden.has(d.url) && !isImplausibleDeal(d))
+    /* A discount % with no higher old price is unverified (e.g. parsed
+       from "75% longer lashes"): never badge or rank by it. */
+    .map(d => (d.discount_pct && !(d.old_price > d.price))
+      ? {...d, discount_pct: null} : d)
     .map(d => ({...d, featured: featured.has(d.id) || featured.has(d.url)})));
   state.countries = new Set(state.deals.map(d => d.country)).size;
   /* Brand landing pages link here with ?brand=Name */
