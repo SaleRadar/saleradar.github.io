@@ -1136,6 +1136,14 @@ def extract_price(title, excerpt, default_currency):
             if amount is not None:
                 currency = CURRENCY_BY_SYMBOL.get(
                     symbol.lower(), default_currency)
+                # A set/model number read as a price (LEGO 72150
+                # shown as \u00a372,150, 2027-01-01) is not a price:
+                # keep scanning for the real amount in the title.
+                eur = amount / {"EUR": 1, "GBP": 0.83648, "USD": 1.0704,
+                                "PLN": 4.4383, "SEK": 11.2830}.get(
+                                    currency, 1)
+                if eur > 10000:
+                    continue
                 return amount, currency
     return None, default_currency
 
@@ -1279,17 +1287,19 @@ def extract_old_price_explicit(texts, price, discount_pct, currency):
                 if any(word in context for word in _THRESHOLD_CONTEXT):
                     continue
                 implied = round((1 - price / amount) * 100)
-                if abs(implied - discount_pct) <= 1 and implied <= 92:
+                if abs(implied - discount_pct) <= 1 and implied <= 89:
                     return amount
     return None
 
 
 def sane_old_price(price, old_price):
-    """A before-price must be a plausible discount: 3-92% off."""
+    """A before-price must be a plausible discount: 3-89% off.
+    -90%+ community claims (L'Or\u00e9al serum bundle, 2027-01-01)
+    are unverified and never shown."""
     if not price or not old_price or old_price <= price:
         return None
     implied = round((1 - price / old_price) * 100)
-    return old_price if 3 <= implied <= 92 else None
+    return old_price if 3 <= implied <= 89 else None
 
 
 # Titles the source itself marks as over (checked on title only,
@@ -1564,6 +1574,16 @@ def parse_feed(xml_bytes, source):
             if old_price is not None:
                 discount_pct = extract_discount(
                     title, excerpt, price, old_price)
+        # "Up to 40% off" sale-wide posts cannot carry a bigger
+        # badge or before-price (Shark FlexStyle -79% / \u00a3884.99,
+        # 2027-01-01): drop both, keep the stated price.
+        up_to = re.search(
+            r"(?:up to|bis zu|jusqu'\u00e0|hasta(?: el)?|tot|upp till|do)"
+            r"\s?-?(\d{1,2})\s?%", title, re.IGNORECASE)
+        if up_to and discount_pct and discount_pct > int(up_to.group(1)) + 2:
+            old_price, discount_pct = None, None
+        if discount_pct and discount_pct >= 90:
+            old_price, discount_pct = None, None
         deals.append(
             {
                 "id": re.sub(r"[^A-Za-z0-9]+", "-", link).strip("-")[-80:],

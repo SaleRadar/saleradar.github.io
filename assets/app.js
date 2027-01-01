@@ -470,10 +470,38 @@ function eurValue(deal) {
 const LUXURY_WATCH_BRANDS = ["longines","rolex","omega","cartier","breitling","tag heuer","tissot","rado","hamilton","oris","iwc","jaeger","patek","audemars","hublot","panerai","zenith","grand seiko"];
 function isImplausibleDeal(deal) {
   const eur = eurValue(deal);
-  if (eur == null || eur >= 100) return false;
+  if (eur == null) return false;
+  /* Absurd parsed prices (e.g. a LEGO set number 72150 read as
+     \u00a372,150) are extraction errors, never real fashion/beauty
+     deals: hide them rather than show a wrong price. */
+  if (eur > 10000) return true;
+  /* Big-ticket gear at pocket-change prices (e.g. a Zwift Ride or
+     e-bike read as \u20ac1.08) is a parsing error too. */
+  if (eur < 5 && /\b(bike|e-bike|ebike|treadmill|zwift|rower|elliptical)\b/i.test((deal.brand || "") + " " + (deal.title || ""))) return true;
+  if (eur >= 100) return false;
   const text = ((deal.brand || "") + " " + (deal.title || "")).toLowerCase();
   const isWatch = /\b(watch|klocka|montre|uhr|reloj|orologio|zegarek)\b/.test(text) || text.includes("\u0633\u0627\u0639\u0629");
   return isWatch && LUXURY_WATCH_BRANDS.some(b => text.includes(b));
+}
+/* Discount honesty guard (2027-01-01): a community post that says
+   "up to 40% off" cannot carry a -79% badge with an invented
+   \u00a3884.99 before-price (Shark FlexStyle), and a non-partner
+   -90%+ claim (e.g. L'Or\u00e9al serum bundle "normally \u20ac120")
+   is unverified. Strip the badge AND the before-price, keep the
+   real stated price; partner-feed discounts are feed-verified and
+   untouched. A discount with no higher old price is stripped too. */
+const UP_TO_PCT_RE = /(?:up to|bis zu|jusqu'\u00e0|hasta(?: el)?|tot|upp till|do)\s?-?(\d{1,2})\s?%/i;
+function sanitizeDealDiscount(deal) {
+  if (!deal.discount_pct) return deal;
+  if (!(deal.old_price > deal.price))
+    return {...deal, discount_pct: null};
+  if (deal.partner) return deal;
+  const m = UP_TO_PCT_RE.exec(deal.title || "");
+  if (m && deal.discount_pct > Number(m[1]) + 2)
+    return {...deal, discount_pct: null, old_price: null};
+  if (deal.discount_pct >= 90)
+    return {...deal, discount_pct: null, old_price: null};
+  return deal;
 }
 function isConverted(deal) {
   return deal.price != null && deal.currency !== displayCurrency() && !!FX_PER_EUR[deal.currency];
@@ -562,8 +590,14 @@ function isOutletDeal(deal) {
 }
 function tabMatches(tab, deal) {
   if (tab === "newToday") return isNew(deal);
-  if (tab === "endingSoon")
-    return !!deal.published_at && !isNaN(new Date(deal.published_at).getTime());
+  if (tab === "endingSoon") {
+    /* Deals leave SaleRadar after 14 days, so "ending soon" is the
+       second week of a deal's life \u2014 not every deal with a date
+       (which showed the whole catalogue, count included). */
+    if (!deal.published_at) return false;
+    const t = new Date(deal.published_at).getTime();
+    return !isNaN(t) && (Date.now() - t) >= 7 * 24 * 3600 * 1000;
+  }
   if (tab === "under300") return isUnder300(deal);
   if (tab === "outlet") return isOutletDeal(deal);
   return true;
@@ -3238,8 +3272,7 @@ async function loadData() {
     .filter(d => !hidden.has(d.id) && !hidden.has(d.url) && !isImplausibleDeal(d))
     /* A discount % with no higher old price is unverified (e.g. parsed
        from "75% longer lashes"): never badge or rank by it. */
-    .map(d => (d.discount_pct && !(d.old_price > d.price))
-      ? {...d, discount_pct: null} : d)
+    .map(d => sanitizeDealDiscount(d))
     .map(d => ({...d, featured: featured.has(d.id) || featured.has(d.url)})));
   state.countries = new Set(state.deals.map(d => d.country)).size;
   /* Brand landing pages link here with ?brand=Name */
