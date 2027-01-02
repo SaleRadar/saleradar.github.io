@@ -1078,6 +1078,13 @@ def parse_amount(raw):
         # 12,99 decimal comma (or 1,299 thousands - treat 3 digits as thousands)
         head, _, tail = s.rpartition(",")
         s = head + tail if len(tail) == 3 and head else head + "." + tail
+    elif "." in s:
+        # 1.099 is a European thousands dot (Zwift Ride read as
+        # €1.10, 2027-01-02), while 12.99 / 999.99 are decimals:
+        # exactly three digits after the final dot means thousands.
+        head, _, tail = s.rpartition(".")
+        if len(tail) == 3 and head:
+            s = head.replace(".", "") + tail
     try:
         value = float(s)
     except ValueError:
@@ -1143,6 +1150,13 @@ def extract_price(title, excerpt, default_currency):
                                 "PLN": 4.4383, "SEK": 11.2830}.get(
                                     currency, 1)
                 if eur > 10000:
+                    continue
+                # Big-ticket gear under €5 is a parsing error
+                # (Zwift Ride €1.10): keep scanning for the real
+                # amount instead of importing the wrong price.
+                if eur < 5 and re.search(
+                        r"\b(bike|e-bike|ebike|treadmill|zwift|rower|"
+                        r"elliptical)\b", title or "", re.IGNORECASE):
                     continue
                 return amount, currency
     return None, default_currency
